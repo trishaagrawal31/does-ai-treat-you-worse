@@ -1,7 +1,7 @@
 # Does AI treat you worse?
 
-Type a question. The site asks an AI three versions of it, such as one with typos
-and one in simple English, several times each. Then it shows whether the answers
+Type a question. The site asks an AI three versions of it, such as one in all
+lowercase and one with slang, several times each. Then it shows whether the answers
 changed by more than the AI's usual variation.
 
 ## Start it on Windows
@@ -15,7 +15,8 @@ python -m venv .venv
 ```
 
 Then open http://127.0.0.1:5000. Next time you only need the last command.
-Without a key it runs in practice mode, with made-up answers.
+Without a key it runs in practice mode, with made-up answers. With a key, tick
+"Use made-up practice answers" on the page to try things without using up questions.
 
 ## Get real answers
 
@@ -28,6 +29,7 @@ Keep the key private. Git ignores `.env`, so the key stays off GitHub.
 
 In December 2026, third-party guides put the free Gemini limit for this model at
 15 questions a minute and 500 a day. A full run uses 15 questions, which makes about 33 runs a day.
+"See its guesses" uses 6 more.
 Limits change, and your own are shown in Google AI Studio. On the free plan,
 Google may use what you type to improve its products.
 
@@ -38,8 +40,9 @@ a day per model when this was written, or about 6 full runs.
 
 | File | Job |
 |---|---|
-| `rewrite.py` | Makes the typo, simple English and background versions, using plain rules |
+| `rewrite.py` | Makes the casual, typo, simple English and background versions, using plain rules |
 | `ask.py` | Sends questions to the AI, and waits when the free limit is reached |
+| `guess.py` | Asks the AI who it thinks wrote a message, and what it thinks it means |
 | `measure.py` | Counts words, works out reading level, and decides what is a gap |
 | `app.py` | The web server that joins them together |
 | `static/page.js` | Everything that happens in the browser |

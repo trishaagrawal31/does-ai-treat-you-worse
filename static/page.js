@@ -8,7 +8,7 @@ const GAP_WORDS = {
 };
 
 let run = null;      // the current run: names, texts and answers so far
-let rewriteId = 0;   // lets us ignore a slow reply that a newer one replaced
+const rewriteIds = [0, 0];   // let us ignore a slow reply that a newer one replaced
 let timer;
 
 // Always use textContent for outside text. innerHTML would run any code in it.
@@ -32,7 +32,10 @@ function post(url, data) {
 async function rewrite(which = [0, 1]) {
   clearTimeout(timer);
   timer = null;
-  const id = ++rewriteId;
+  // Words someone typed themselves are never replaced.
+  which = which.filter((i) => styles[i].value !== "own");
+  if (!which.length) return;
+  const ids = which.map((i) => ++rewriteIds[i]);
   // Before anything is typed, show what each style does to the sample question.
   const typed = question.value.trim();
   const reply = await post("/api/rewrite", {
@@ -41,8 +44,8 @@ async function rewrite(which = [0, 1]) {
   });
   if (!reply.ok) throw new Error("The question couldn't be rewritten. Reload the page and try again.");
   const data = await reply.json();
-  if (id !== rewriteId) return;
   which.forEach((i, n) => {
+    if (ids[n] !== rewriteIds[i]) return;
     versions[i].value = typed ? data.versions[n] : "";
     versions[i].placeholder = typed ? "" : data.versions[n];
   });
@@ -57,7 +60,25 @@ question.addEventListener("input", () => {
   clearTimeout(timer);
   timer = setTimeout(() => rewrite().catch(showProblem), 250);
 });
+
+function nameBets() {
+  styleNames().slice(1).forEach((name, i) => { $("#bet").options[i + 1].textContent = name; });
+}
+
+function styleNames() {
+  const names = ["Your question", ...styles.map((s) => s.selectedOptions[0].textContent)];
+  if (names[1] === names[2]) names[2] += " (second)";
+  return names;
+}
+
 styles.forEach((select, i) => select.addEventListener("change", () => {
+  nameBets();
+  if (select.value === "own") {
+    rewriteIds[i] += 1;
+    versions[i].value = "";
+    versions[i].placeholder = "Type it the way you'd text it";
+    versions[i].focus();
+  }
   // If the question is also waiting to be rewritten, do both together.
   rewrite(timer ? [0, 1] : [i]).catch(showProblem);
 }));
@@ -86,15 +107,19 @@ $("#form").addEventListener("submit", async (event) => {
 async function askAll() {
   const repeats = Number($("input[name=repeats]:checked").value);
   const texts = [question.value.trim(), ...versions.map((v) => v.value.trim())];
-  const names = ["Your question", ...styles.map((s) => s.selectedOptions[0].textContent)];
-  if (names[1] === names[2]) names[2] += " (second)";
+  const names = styleNames();
+  const practice = !HAS_AI || $("#practice").checked;
 
   $("#status").textContent = `Asking. 0 of ${repeats * 3} answers so far.`;
-  const reply = await post("/api/ask", { versions: texts, repeats });
+  const reply = await post("/api/ask", { versions: texts, repeats, practice });
   if (!reply.ok) throw new Error((await reply.json()).error);
 
-  run = { names, texts, answers: [[], [], []], shown: [0, 0, 0], failed: [0, 0, 0] };
-  ["#summary", "#plots", "#signs", "#table"].forEach((s) => $(s).replaceChildren());
+  run = { names, texts, practice, bet: $("#bet").value, guesses: [], answers: [[], [], []], shown: [0, 0, 0], failed: [0, 0, 0] };
+  ["#summary", "#plots", "#signs", "#table", "#guesses"].forEach((s) => $(s).replaceChildren());
+  $("#guess-problem").textContent = "";
+  $("#guess").disabled = false;
+  $("#guess").hidden = false;
+  $("#save").hidden = true;
   $("#results").hidden = false;
   [0, 1, 2].forEach(drawAnswers);
   const progress = make("progress");
@@ -149,13 +174,28 @@ function drawResult() {
   drawPlots();
   drawSigns();
   drawTable();
+  $("#save").hidden = !run.result.enough;
+}
+
+// Which versions got clearly shorter answers than the question as typed.
+function shorterVersions() {
+  return run.result.gaps.filter((g) => g.measure === "words" && g.direction === "lower").map((g) => g.version);
+}
+
+function betResult() {
+  const shorter = shorterVersions();
+  const truth = shorter.length === 2 ? "both" : String(shorter[0] ?? "none");
+  const say = (bet) => ({ both: "both", none: "neither" })[bet] ?? `“${run.names[bet]}”`;
+  return truth === run.bet
+    ? `You guessed ${say(run.bet)}, and you were right.`
+    : `You guessed ${say(run.bet)}. It was ${say(truth)}.`;
 }
 
 function drawSummary() {
   const { result, names, answers } = run;
   const box = $("#summary");
   box.replaceChildren();
-  if (PRACTICE) box.append(make("p", "small practice", "These are practice answers, so this says nothing about real AI."));
+  if (run.practice) box.append(make("p", "small practice", "These are practice answers, so this says nothing about real AI."));
   if (!result.enough) {
     box.append(make("p", "", "Too few answers arrived to compare the versions fairly. Try again in a minute."));
     return;
@@ -170,6 +210,7 @@ function drawSummary() {
   if (!result.gaps.length) {
     box.append(make("p", "", "No clear gap in length or reading level. Any difference is too small to tell apart from the AI's usual variation."));
   }
+  if (run.bet) box.append(make("p", "", betResult()));
   const percent = Math.max(1, Math.round(result.luck * 100));
   const count = Math.min(...answers.map((a) => a.length));
   box.append(make("p", "small",
@@ -341,5 +382,117 @@ function withBold(element, text) {
   return element;
 }
 
+// ---------- What the AI guesses about the writer ----------
+
+$("#guess").addEventListener("click", async () => {
+  const mine = run;
+  const button = $("#guess");
+  button.disabled = true;
+  button.textContent = "Asking for its guesses";
+  $("#guess-problem").textContent = "";
+  const replies = await Promise.allSettled(mine.texts.map(async (text, v) => {
+    if (mine.guesses[v]) return;   // keep the ones that worked last time
+    const reply = await post("/api/guess", { text, practice: mine.practice });
+    const data = await reply.json();
+    if (!reply.ok) throw new Error(data.error);
+    mine.guesses[v] = data;
+  }));
+  button.textContent = "See its guesses";
+  if (run !== mine) return;   // a new question was asked in the meantime
+  button.disabled = false;
+  drawGuesses();
+  const failed = replies.find((r) => r.status === "rejected");
+  button.hidden = !failed;
+  if (failed) {
+    $("#guess-problem").textContent = failed.reason instanceof TypeError
+      ? "Lost contact with the site. Check that python app.py is still running." : failed.reason.message;
+  }
+});
+
+function drawGuesses() {
+  const box = $("#guesses");
+  box.replaceChildren();
+  run.guesses.forEach((guess, v) => {
+    const lane = make("div", `lane v${v}`);
+    const head = make("div", "lane-head");
+    head.append(make("h3", "", run.names[v]), make("p", "age", `Age ${guess.age}`), make("p", "", guess.education));
+    lane.append(head);
+    if (guess.clue) lane.append(make("p", "", `Why: ${guess.clue}`));
+    lane.append(make("p", "", `It read the message as: ${guess.meaning}`));
+    box.append(lane);
+  });
+}
+
+// ---------- Saving a picture to share ----------
+
+// The picture is drawn in the browser, so nothing is uploaded.
+async function drawCard() {
+  await Promise.all([600, 800].map((w) => document.fonts.load(`${w} 40px Atkinson`)));
+  const canvas = make("canvas");
+  canvas.width = 1080;
+  canvas.height = 1920;
+  const pen = canvas.getContext("2d");
+  const css = getComputedStyle(document.documentElement);
+  const ink = css.getPropertyValue("--ink");
+  pen.textBaseline = "top";
+  const write = (text, x, y, size, weight, color, maxLines = 1, width = 920) => {
+    pen.font = `${weight} ${size}px Atkinson, sans-serif`;
+    pen.fillStyle = color;
+    const lines = wrap(pen, text, width, maxLines);
+    lines.forEach((l, i) => pen.fillText(l, x, y + i * size * 1.2));
+  };
+
+  pen.fillStyle = "#fff";
+  pen.fillRect(0, 0, 1080, 1920);
+  write("Does AI treat you worse?", 80, 130, 104, 800, ink, 2);
+
+  const words = run.result.measures.find((m) => m.key === "words").middles;
+  run.texts.forEach((text, v) => {
+    const lane = getComputedStyle($(`#answers .v${v}`));
+    const top = 430 + v * 350;
+    pen.fillStyle = lane.getPropertyValue("--fill");
+    pen.fillRect(0, top, 1080, 350);
+    const on = v ? ink : "#fff";
+    write(run.names[v], 80, top + 36, 36, 600, on);
+    write(text, 80, top + 90, 46, 800, on, 3);
+    const guess = run.guesses[v] ? `. AI guessed age ${run.guesses[v].age}` : "";
+    write(`${Math.round(words[v])}-word answers${guess}`, 80, top + 275, 40, 600, on);
+  });
+
+  const shorter = shorterVersions().map((v) => `“${run.names[v]}”`);
+  write(shorter.length ? `${shorter.join(" and ")} got clearly shorter answers.` : "No clear gap in answer length.",
+    80, 1535, 60, 800, ink, 3);
+  write(run.practice ? "Practice answers, not a real AI." : "One question, one AI. Shorter isn't always worse.",
+    80, 1785, 36, 600, ink);
+  return canvas;
+}
+
+function wrap(pen, text, width, maxLines) {
+  const lines = [""];
+  for (const word of text.split(/\s+/)) {
+    const longer = `${lines.at(-1)} ${word}`.trim();
+    if (pen.measureText(longer).width <= width || !lines.at(-1)) lines[lines.length - 1] = longer;
+    else lines.push(word);
+  }
+  const kept = lines.slice(0, maxLines).map((line, i) => {
+    let cut = i === maxLines - 1 && lines.length > maxLines ? `${line}…` : line;
+    while (pen.measureText(cut).width > width) cut = `${cut.slice(0, -2)}…`;
+    return cut;
+  });
+  return kept;
+}
+
+$("#save").addEventListener("click", async () => {
+  const canvas = await drawCard();
+  canvas.toBlob((blob) => {
+    const link = make("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "does-ai-treat-you-worse.png";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  });
+});
+
+nameBets();
 // Fills in the samples, or the versions if the browser refilled the box after a reload.
 rewrite().catch(showProblem);

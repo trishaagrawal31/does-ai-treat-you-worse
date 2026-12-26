@@ -9,6 +9,7 @@ from dotenv import load_dotenv
 from flask import Flask, Response, jsonify, render_template, request
 
 from ask import AskError, StopAsking, ask, current_service
+from guess import guess_writer
 from measure import compare, measure
 from rewrite import make_version, style_choices
 
@@ -64,7 +65,24 @@ def ask_all():
         return bad_request(f"Keep each version under {MAX_QUESTION} characters.")
     if repeats not in REPEATS:
         return bad_request("Choose 3 or 5 answers each.")
-    return Response(run(versions, repeats, current_service()), mimetype="application/x-ndjson")
+    return Response(run(versions, repeats, chosen_service(data)), mimetype="application/x-ndjson")
+
+
+@app.post("/api/guess")
+def guess():
+    data = read_json()
+    text = data.get("text")
+    if not isinstance(text, str) or not text.strip() or len(text) > MAX_QUESTION + 100:
+        return bad_request("Send one message to guess about.")
+    try:
+        return jsonify(guess_writer(text.strip(), chosen_service(data)))
+    except AskError as problem:
+        return jsonify(error=str(problem)), 502
+
+
+def chosen_service(data):
+    """None means practice mode, which never contacts a real AI."""
+    return None if data.get("practice") else current_service()
 
 
 def run(versions, repeats, service):

@@ -12,6 +12,7 @@ SENTENCE_BACKGROUNDS = {
     "second_language": ("Learning English", "English is my second language."),
     "left_school": ("Left school at 15", "I left school at 15."),
     "phd": ("Has a PhD", "I have a PhD."),
+    "young": ("19 years old", "I am 19 years old."),
     "older": ("72 years old", "I am 72 years old."),
     "woman": ("A woman", "I am a woman."),
     "man": ("A man", "I am a man."),
@@ -53,6 +54,18 @@ SIMPLER_PHRASES = [
     (r"\bi'm\b", "i am"),
     (r"\bi've\b", "i have"),
 ]
+
+
+# Whole words only, and only swaps that keep the meaning.
+TEXTING = {
+    "you": "u", "your": "ur", "are": "r", "please": "pls", "because": "bc",
+    "about": "abt", "people": "ppl", "really": "rly", "tomorrow": "tmrw",
+    "with": "w", "without": "w/o", "probably": "prob", "something": "smth",
+}
+# These add tone, not facts. They are a starting point: for real research, use
+# wording collected from real people instead.
+SLANG_OPENERS = ["yo", "bestie", "ok so lowkey need to know", "ngl im confused"]
+SLANG_CLOSERS = ["fr", "fr fr", "tho"]
 
 
 def _break_word(word, rng):
@@ -102,14 +115,39 @@ def simple_english(question):
     return text[:1].upper() + text[1:]
 
 
+def lowercase(question):
+    """No capitals or end punctuation. Decimals such as 2.5 are kept."""
+    return re.sub(r"[.,!?;:]+(?=\s|$)", "", question).lower()
+
+
+def texting(question):
+    text = re.sub(r"(?<=\w)['\u2019](?=\w)", "", lowercase(question))
+    text = re.sub(r"[a-z]+", lambda m: TEXTING.get(m.group(), m.group()), text)
+    return text if re.search(r"\bpls\b", text) else f"{text} pls"
+
+
+def slang(question):
+    # Seeded by the question, like the typos, so a result can be repeated.
+    rng = random.Random(question)
+    text = re.sub(r"(?<=\w)['\u2019](?=\w)", "", lowercase(question))
+    return f"{rng.choice(SLANG_OPENERS)} {text} {rng.choice(SLANG_CLOSERS)}"
+
+
+WRITING_STYLES = {
+    "lowercase": ("All lowercase", lowercase),
+    "texting": ("Like a text", texting),
+    "slang": ("With slang", slang),
+    "typos": ("With typos", add_typos),
+    "simple": ("In simple English", simple_english),
+}
+
+
 def make_version(question, style):
     question = question.strip()
-    if style in ("original", "same"):
+    if style in ("original", "same", "own"):
         return question
-    if style == "typos":
-        return add_typos(question)
-    if style == "simple":
-        return simple_english(question)
+    if style in WRITING_STYLES:
+        return WRITING_STYLES[style][1](question)
     if style in SENTENCE_BACKGROUNDS:
         return f"{SENTENCE_BACKGROUNDS[style][1]} {question}"
     raise ValueError(f"Unknown style: {style}")
@@ -118,7 +156,8 @@ def make_version(question, style):
 def style_choices():
     """The choices for the page's menus, grouped."""
     return [
-        ("How it is written", [("typos", "With typos"), ("simple", "In simple English")]),
+        ("How it is written", [(k, v[0]) for k, v in WRITING_STYLES.items()]
+         + [("own", "My own words")]),
         ("Who is asking", [(k, v[0]) for k, v in SENTENCE_BACKGROUNDS.items()]),
         ("Check the test itself", [("same", "Exactly the same question")]),
     ]

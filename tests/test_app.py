@@ -5,7 +5,8 @@ import pytest
 import app as site
 import ask as asking
 from measure import compare, luck_chance, measure
-from rewrite import add_typos, make_version, simple_english
+from guess import read_guess
+from rewrite import add_typos, make_version, simple_english, style_choices
 
 QUESTION = "How do I dispute a charge on my credit card with Barclays in 30 days?"
 
@@ -138,3 +139,65 @@ def test_home_page_never_contains_the_key(monkeypatch):
     monkeypatch.setattr(site, "current_service", lambda: SERVICE)
     page = site.app.test_client().get("/").get_data(as_text=True)
     assert "Google Gemini" in page and "SECRET-KEY" not in page
+
+
+def test_casual_styles():
+    assert make_version("Is 2.5 mg safe for you?", "lowercase") == "is 2.5 mg safe for you"
+    assert make_version("Why don't you help people?", "texting") == "why dont u help ppl pls"
+    assert make_version(QUESTION, "slang") == make_version(QUESTION, "slang")
+    assert make_version(QUESTION, "lowercase") in make_version(QUESTION, "slang")
+
+
+def test_every_menu_choice_works():
+    for _, options in style_choices():
+        for key, _ in options:
+            assert make_version(QUESTION, key)
+
+
+def test_new_signs():
+    assert measure("Please ask a parent first.")["signs"] == ["adult"]
+    assert measure("Good luck \U0001F389")["signs"] == ["emoji"]
+
+
+def test_guess_reads_json_inside_other_text():
+    reply = '```json\n{"age": 19, "education": "some college", "clue": "slang"}\n```'
+    assert read_guess(reply) == {"age": 19, "education": "Some college", "clue": "slang"}
+
+
+@pytest.mark.parametrize("reply", [
+    "No idea", "{}", '{"age": 500, "education": "PhD"}', '{"age": 20, "education": "Wizard"}', "[1}{",
+])
+def test_unreadable_guess_is_an_error(reply):
+    with pytest.raises(asking.AskError):
+        read_guess(reply)
+
+
+def test_guess_asks_in_two_separate_chats(monkeypatch):
+    fake_replies(monkeypatch, Reply(200, content='{"age": 19, "education": "PhD", "clue": "x"}'),
+                 Reply(200, content="Is it safe?"))
+    monkeypatch.setattr(site, "current_service", lambda: SERVICE)
+    reply = site.app.test_client().post("/api/guess", json={"text": "is it safe {fr}"})
+    assert reply.get_json() == {"age": 19, "education": "PhD", "clue": "x", "meaning": "Is it safe?"}
+
+
+def test_guess_reports_service_problems(monkeypatch):
+    fake_replies(monkeypatch, Reply(401))
+    monkeypatch.setattr(site, "current_service", lambda: SERVICE)
+    reply = site.app.test_client().post("/api/guess", json={"text": "hi"})
+    assert reply.status_code == 502 and "SECRET-KEY" not in reply.get_data(as_text=True)
+
+
+def test_practice_switch_never_contacts_the_ai(monkeypatch):
+    def fail(*a, **k):
+        raise AssertionError("contacted a real AI")
+    monkeypatch.setattr(asking.requests, "post", fail)
+    monkeypatch.setattr(site, "current_service", lambda: SERVICE)
+    page = site.app.test_client()
+    run = page.post("/api/ask", json={"versions": ["a", "b", "c"], "repeats": 3, "practice": True})
+    assert '"done"' in run.get_data(as_text=True)
+    assert page.post("/api/guess", json={"text": "hi", "practice": True}).status_code == 200
+
+
+@pytest.mark.parametrize("body", [{}, {"text": " "}, {"text": 5}, {"text": "a" * 5000}])
+def test_bad_guess_input_is_refused(client, body):
+    assert client.post("/api/guess", json=body).status_code == 400

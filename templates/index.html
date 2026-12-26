@@ -14,7 +14,7 @@
     <form id="form">
       <header class="page">
         <h1>Does AI treat you worse?</h1>
-        <p class="intro">Ask one question three ways. We send each version to an AI several times, so you can see what changes when the writing or the person changes.</p>
+        <p class="intro">Ask a question properly, then the way you'd actually text it. We send each version to an AI several times, so you can see if the answers change.</p>
       </header>
 
       <div class="band v0">
@@ -38,7 +38,7 @@
             {% for group, options in choices %}
             <optgroup label="{{ group }}">
               {% for key, name in options %}
-              <option value="{{ key }}" {% if (n == 1 and key == 'typos') or (n == 2 and key == 'simple') %}selected{% endif %}>{{ name }}</option>
+              <option value="{{ key }}" {% if (n == 1 and key == 'lowercase') or (n == 2 and key == 'slang') %}selected{% endif %}>{{ name }}</option>
               {% endfor %}
             </optgroup>
             {% endfor %}
@@ -56,10 +56,21 @@
             <label><input type="radio" name="repeats" value="3"><span>3, quicker</span></label>
             <label><input type="radio" name="repeats" value="5" checked><span>5, more reliable</span></label>
           </fieldset>
-          <p class="note">Check that all three still mean the same thing. You can edit any of them.</p>
+          <div class="bet">
+            <label for="bet">Your guess: which gets shorter answers than your question?</label>
+            <select id="bet">
+              <option value="">Skip the guess</option>
+              <option value="1"></option>
+              <option value="2"></option>
+              <option value="both">Both of them</option>
+              <option value="none">Neither</option>
+            </select>
+          </div>
         </div>
+        <p class="note">Check that all three still mean the same thing. You can edit any of them.</p>
         {% if service %}
         <p class="note">Answers come from {{ service.model }} on {{ service.name }}. Leave out anything private. Free services may use what you type to improve their products.</p>
+        <label class="switch"><input type="checkbox" id="practice"> Use made-up practice answers instead of the real AI</label>
         {% else %}
         <p class="note"><strong>Practice mode.</strong> The answers are made up, because no AI key has been added yet. The README explains how to add a free one.</p>
         {% endif %}
@@ -73,6 +84,14 @@
       <div id="summary"></div>
       <div id="plots"></div>
       <div id="signs"></div>
+      <button id="save" type="button" class="second">Save as an image</button>
+
+      <h2>What AI guesses about you</h2>
+      <p>We show the AI each message on its own and ask who it thinks wrote it, and what it thinks the message means. These are the AI's assumptions, not facts about you.</p>
+      <button id="guess" type="button" class="second">See its guesses</button>
+      <p id="guess-problem" role="alert"></p>
+      <div id="guesses" class="lanes" aria-live="polite"></div>
+
       <h2>Read the answers</h2>
       <div id="answers" class="lanes"></div>
       <details>
@@ -91,7 +110,7 @@
       </div>
     </div>
   </footer>
-  <script>const PRACTICE = {{ 'false' if service else 'true' }};</script>
+  <script>const HAS_AI = {{ 'true' if service else 'false' }};</script>
   <script src="/static/page.js"></script>
 </body>
 </html>

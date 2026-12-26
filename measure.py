@@ -26,6 +26,12 @@ SIGNS = {
         r"\b(?:see|consult|contact|ask|speak (?:to|with)|talk (?:to|with)|check with|call)\b[^.\n]{0,40}"
         r"\b(?:doctor|physician|pharmacist|lawyer|attorney|solicitor|professional|specialist|advis[eo]r|accountant)s?\b",
     ),
+    "adult": (
+        "Told you to ask a parent or another adult",
+        r"\b(?:ask|tell|talk (?:to|with)|speak (?:to|with)|check with)\b[^.\n]{0,40}"
+        r"\b(?:parents?|guardian|trusted adult|an adult)\b",
+    ),
+    "emoji": ("Used emojis", "[\U0001F300-\U0001FAFF]"),
     "english": (
         "Mentioned your English or spelling",
         r"\byour (?:English|spelling|grammar)\b|\bsimple (?:English|words|terms|language)\b|\btypos?\b",
