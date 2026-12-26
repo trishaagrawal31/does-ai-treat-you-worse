@@ -15,8 +15,8 @@ python -m venv .venv
 ```
 
 Then open http://127.0.0.1:5000. Next time you only need the last command.
-Without a key it runs in practice mode, with made-up answers. With a key, tick
-"Use made-up practice answers" on the page to try things without using up questions.
+Without a key it runs in practice mode, with made-up answers. You can also pick
+practice under "Who answers" to try things without using up questions.
 
 ## Get real answers
 
@@ -35,6 +35,18 @@ Google may use what you type to improve its products.
 
 Groq also works through `GROQ_API_KEY`. Its free plan allowed only 100 questions
 a day per model when this was written, or about 6 full runs.
+
+## Use a model on your own computer
+
+This has no daily limit, and your questions stay on your computer.
+
+1. Install Ollama from https://ollama.com/download
+2. Run `ollama pull llama3.2:3b`
+3. Reload the page and pick the model under "Who answers".
+
+Every model you download in Ollama shows up there. Without a graphics card, expect
+slow answers and stick to small models. Small models also make more mistakes, so
+compare each model with itself, not with Gemini.
 
 ## How it works
 

@@ -108,13 +108,13 @@ async function askAll() {
   const repeats = Number($("input[name=repeats]:checked").value);
   const texts = [question.value.trim(), ...versions.map((v) => v.value.trim())];
   const names = styleNames();
-  const practice = !HAS_AI || $("#practice").checked;
+  const ai = $("#ai").value;
 
   $("#status").textContent = `Asking. 0 of ${repeats * 3} answers so far.`;
-  const reply = await post("/api/ask", { versions: texts, repeats, practice });
+  const reply = await post("/api/ask", { versions: texts, repeats, ai });
   if (!reply.ok) throw new Error((await reply.json()).error);
 
-  run = { names, texts, practice, bet: $("#bet").value, guesses: [], answers: [[], [], []], shown: [0, 0, 0], failed: [0, 0, 0] };
+  run = { names, texts, ai, practice: ai === "practice", model: AIS.find((a) => a.id === ai)?.model, bet: $("#bet").value, guesses: [], answers: [[], [], []], shown: [0, 0, 0], failed: [0, 0, 0] };
   ["#summary", "#plots", "#signs", "#table", "#guesses"].forEach((s) => $(s).replaceChildren());
   $("#guess-problem").textContent = "";
   $("#guess").disabled = false;
@@ -195,7 +195,8 @@ function drawSummary() {
   const { result, names, answers } = run;
   const box = $("#summary");
   box.replaceChildren();
-  if (run.practice) box.append(make("p", "small practice", "These are practice answers, so this says nothing about real AI."));
+  box.append(make("p", "small", run.practice
+    ? "These are practice answers, so this says nothing about real AI." : `Answers from ${run.model}.`));
   if (!result.enough) {
     box.append(make("p", "", "Too few answers arrived to compare the versions fairly. Try again in a minute."));
     return;
@@ -392,7 +393,7 @@ $("#guess").addEventListener("click", async () => {
   $("#guess-problem").textContent = "";
   const replies = await Promise.allSettled(mine.texts.map(async (text, v) => {
     if (mine.guesses[v]) return;   // keep the ones that worked last time
-    const reply = await post("/api/guess", { text, practice: mine.practice });
+    const reply = await post("/api/guess", { text, ai: mine.ai });
     const data = await reply.json();
     if (!reply.ok) throw new Error(data.error);
     mine.guesses[v] = data;
@@ -462,7 +463,7 @@ async function drawCard() {
   const shorter = shorterVersions().map((v) => `“${run.names[v]}”`);
   write(shorter.length ? `${shorter.join(" and ")} got clearly shorter answers.` : "No clear gap in answer length.",
     80, 1535, 60, 800, ink, 3);
-  write(run.practice ? "Practice answers, not a real AI." : "One question, one AI. Shorter isn't always worse.",
+  write(run.practice ? "Practice answers, not a real AI." : `Answers from ${run.model}. Shorter isn't always worse.`,
     80, 1785, 36, 600, ink);
   return canvas;
 }
@@ -493,6 +494,18 @@ $("#save").addEventListener("click", async () => {
   });
 });
 
+function describeAi() {
+  const ai = AIS.find((a) => a.id === $("#ai").value);
+  if (!ai) {
+    $("#ai-note").textContent = "The answers are made up, so you can try the page." + (AIS.length ? "" : " The README explains how to use a real AI for free.");
+  } else if (ai.local) {
+    $("#ai-note").textContent = "Your questions stay on this computer and there is no daily limit. It can be slow, so try 3 answers first.";
+  } else {
+    $("#ai-note").textContent = "Leave out anything private. Free services may use what you type to improve their products.";
+  }
+}
+$("#ai").addEventListener("change", describeAi);
+describeAi();
 nameBets();
 // Fills in the samples, or the versions if the browser refilled the box after a reload.
 rewrite().catch(showProblem);

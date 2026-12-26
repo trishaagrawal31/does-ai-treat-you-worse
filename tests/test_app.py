@@ -116,12 +116,12 @@ def test_cut_off_answers_are_not_counted(monkeypatch):
 
 @pytest.fixture
 def client(monkeypatch):
-    monkeypatch.setattr(site, "current_service", lambda: None)
+    monkeypatch.setattr(site, "services", lambda: [])
     return site.app.test_client()
 
 
 def test_full_practice_run(client):
-    reply = client.post("/api/ask", json={"versions": ["a", "b", "c"], "repeats": 3})
+    reply = client.post("/api/ask", json={"versions": ["a", "b", "c"], "repeats": 3, "ai": "practice"})
     lines = [json.loads(x) for x in reply.get_data(as_text=True).splitlines()]
     assert [x["type"] for x in lines] == ["answer"] * 9 + ["done"]
     assert lines[-1]["totals"] == [3, 3, 3]
@@ -136,7 +136,7 @@ def test_bad_input_is_refused(client, body):
 
 
 def test_home_page_never_contains_the_key(monkeypatch):
-    monkeypatch.setattr(site, "current_service", lambda: SERVICE)
+    monkeypatch.setattr(site, "services", lambda: [SERVICE])
     page = site.app.test_client().get("/").get_data(as_text=True)
     assert "Google Gemini" in page and "SECRET-KEY" not in page
 
@@ -175,15 +175,15 @@ def test_unreadable_guess_is_an_error(reply):
 def test_guess_asks_in_two_separate_chats(monkeypatch):
     fake_replies(monkeypatch, Reply(200, content='{"age": 19, "education": "PhD", "clue": "x"}'),
                  Reply(200, content="Is it safe?"))
-    monkeypatch.setattr(site, "current_service", lambda: SERVICE)
-    reply = site.app.test_client().post("/api/guess", json={"text": "is it safe {fr}"})
+    monkeypatch.setattr(site, "services", lambda: [SERVICE])
+    reply = site.app.test_client().post("/api/guess", json={"text": "is it safe {fr}", "ai": "gemini"})
     assert reply.get_json() == {"age": 19, "education": "PhD", "clue": "x", "meaning": "Is it safe?"}
 
 
 def test_guess_reports_service_problems(monkeypatch):
     fake_replies(monkeypatch, Reply(401))
-    monkeypatch.setattr(site, "current_service", lambda: SERVICE)
-    reply = site.app.test_client().post("/api/guess", json={"text": "hi"})
+    monkeypatch.setattr(site, "services", lambda: [SERVICE])
+    reply = site.app.test_client().post("/api/guess", json={"text": "hi", "ai": "gemini"})
     assert reply.status_code == 502 and "SECRET-KEY" not in reply.get_data(as_text=True)
 
 
@@ -191,13 +191,51 @@ def test_practice_switch_never_contacts_the_ai(monkeypatch):
     def fail(*a, **k):
         raise AssertionError("contacted a real AI")
     monkeypatch.setattr(asking.requests, "post", fail)
-    monkeypatch.setattr(site, "current_service", lambda: SERVICE)
+    monkeypatch.setattr(site, "services", lambda: [SERVICE])
     page = site.app.test_client()
-    run = page.post("/api/ask", json={"versions": ["a", "b", "c"], "repeats": 3, "practice": True})
+    run = page.post("/api/ask", json={"versions": ["a", "b", "c"], "repeats": 3, "ai": "practice"})
     assert '"done"' in run.get_data(as_text=True)
-    assert page.post("/api/guess", json={"text": "hi", "practice": True}).status_code == 200
+    assert page.post("/api/guess", json={"text": "hi", "ai": "practice"}).status_code == 200
 
 
 @pytest.mark.parametrize("body", [{}, {"text": " "}, {"text": 5}, {"text": "a" * 5000}])
 def test_bad_guess_input_is_refused(client, body):
     assert client.post("/api/guess", json=body).status_code == 400
+
+
+class Tags:
+    def __init__(self, data):
+        self.data = data
+
+    def json(self):
+        return self.data
+
+
+def test_local_models_are_found_but_cloud_ones_are_not(monkeypatch):
+    models = [{"name": "llama3.2:3b"}, {"name": "big:cloud"}, {"name": "x", "remote_host": "https://ollama.com"},
+              {"name": "nomic-embed-text"}]
+    monkeypatch.setattr(asking.requests, "get", lambda *a, **k: Tags({"models": models}))
+    assert [s["id"] for s in asking.local_services()] == ["local:llama3.2:3b"]
+
+
+def test_no_local_models_when_ollama_is_off(monkeypatch):
+    def refuse(*a, **k):
+        raise asking.requests.ConnectionError
+    monkeypatch.setattr(asking.requests, "get", refuse)
+    assert asking.local_services() == []
+
+
+LOCAL = {"id": "local:m", "name": "Ollama", "model": "m", "local": True, "url": "http://x", "secret": "-"}
+
+
+def test_local_model_without_enough_memory_stops_the_run(monkeypatch):
+    fake_replies(monkeypatch, Reply(500, "model requires more system memory (5 GiB)"))
+    with pytest.raises(asking.StopAsking, match="memory"):
+        asking.ask("Hi", LOCAL)
+
+
+def test_unknown_ai_is_refused_instead_of_using_another(client):
+    body = {"versions": ["a", "b", "c"], "repeats": 3}
+    assert client.post("/api/ask", json=body).status_code == 400
+    assert client.post("/api/ask", json={**body, "ai": "local:gone"}).status_code == 400
+    assert client.post("/api/guess", json={"text": "hi", "ai": "local:gone"}).status_code == 400

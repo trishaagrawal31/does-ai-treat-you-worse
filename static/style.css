@@ -84,10 +84,9 @@ fieldset label:last-of-type span { border-radius: 0 0.375rem 0.375rem 0; }
 fieldset input:checked + span { color: #fff; background: var(--ink); }
 fieldset input:focus-visible + span { outline: 3px solid #2a43d0; outline-offset: 3px; }
 
-.bet label { display: block; margin-bottom: 0.25rem; font-weight: 700; }
-#bet { padding: 0.3125rem 0.5rem; background: #fff; border: 2px solid var(--ink); border-radius: 0.375rem; }
-.switch { display: flex; align-items: center; gap: 0.5rem; width: fit-content; margin: 0.75rem 0; }
-.switch input { width: 1.25rem; height: 1.25rem; flex: none; accent-color: var(--ink); }
+.bet label, .pick-ai label { display: block; margin-bottom: 0.25rem; font-weight: 700; }
+#bet, #ai { max-width: 100%; padding: 0.3125rem 0.5rem; background: #fff; border: 2px solid var(--ink); border-radius: 0.375rem; }
+.pick-ai { margin-top: 1.25rem; }
 .second { padding: 0.625rem 1.25rem; font-weight: 700; background: #fff; border: 2px solid var(--ink); border-radius: 0.375rem; }
 .second:hover { background: var(--wash); }
 .second:disabled { color: var(--soft); border-color: var(--edge); cursor: wait; }

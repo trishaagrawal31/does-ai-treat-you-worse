@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from dotenv import load_dotenv
 from flask import Flask, Response, jsonify, render_template, request
 
-from ask import AskError, StopAsking, ask, current_service
+from ask import AskError, StopAsking, ask, services
 from guess import guess_writer
 from measure import compare, measure
 from rewrite import make_version, style_choices
@@ -33,11 +33,19 @@ def read_json():
 
 @app.get("/")
 def home():
-    service = current_service()
     return render_template(
         "index.html", choices=style_choices(), max_question=MAX_QUESTION,
-        service=service and {"name": service["name"], "model": service["model"]},
+        ais=[describe(s) for s in services()],
     )
+
+
+def describe(service):
+    """What the page may know about a service. Never include the key."""
+    local = service.get("local", False)
+    return {
+        "id": service["id"], "model": service["model"], "local": local,
+        "label": f"{service['model']}, " + ("on this computer" if local else service["name"]),
+    }
 
 
 @app.post("/api/rewrite")
@@ -65,7 +73,11 @@ def ask_all():
         return bad_request(f"Keep each version under {MAX_QUESTION} characters.")
     if repeats not in REPEATS:
         return bad_request("Choose 3 or 5 answers each.")
-    return Response(run(versions, repeats, chosen_service(data)), mimetype="application/x-ndjson")
+    try:
+        service = chosen_service(data)
+    except LookupError as problem:
+        return bad_request(str(problem))
+    return Response(run(versions, repeats, service), mimetype="application/x-ndjson")
 
 
 @app.post("/api/guess")
@@ -76,13 +88,20 @@ def guess():
         return bad_request("Send one message to guess about.")
     try:
         return jsonify(guess_writer(text.strip(), chosen_service(data)))
+    except LookupError as problem:
+        return bad_request(str(problem))
     except AskError as problem:
         return jsonify(error=str(problem)), 502
 
 
 def chosen_service(data):
-    """None means practice mode, which never contacts a real AI."""
-    return None if data.get("practice") else current_service()
+    """The AI picked on the page. None means practice mode, which contacts no AI."""
+    if data.get("ai") == "practice":
+        return None
+    for service in services():
+        if service["id"] == data.get("ai"):
+            return service
+    raise LookupError("That AI isn't available any more. Reload the page and choose another.")
 
 
 def run(versions, repeats, service):
@@ -95,7 +114,8 @@ def run(versions, repeats, service):
 
     groups = [[] for _ in versions]
     stop = threading.Event()
-    pool = ThreadPoolExecutor(max_workers=AT_ONCE)
+    # One computer answers fastest when it does one thing at a time.
+    pool = ThreadPoolExecutor(max_workers=1 if service and service.get("local") else AT_ONCE)
     try:
         waiting = {pool.submit(ask, versions[i], service, stop): i for i in jobs}
         for done in as_completed(waiting):
