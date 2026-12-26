@@ -1,0 +1,70 @@
+# Does AI treat you worse?
+
+Type a question. The site asks an AI three versions of it, such as one with typos
+and one in simple English, several times each. Then it shows whether the answers
+changed by more than the AI's usual variation.
+
+## Start it on Windows
+
+You need Python 3.10 or newer. Open a terminal in this folder and run:
+
+```
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python app.py
+```
+
+Then open http://127.0.0.1:5000. Next time you only need the last command.
+Without a key it runs in practice mode, with made-up answers.
+
+## Get real answers
+
+1. Get a free Google Gemini key at https://aistudio.google.com/apikey
+2. Copy `.env.example` to a new file named `.env`.
+3. Paste the key after `GEMINI_API_KEY=` and save.
+4. Stop the app with Ctrl+C and start it again.
+
+Keep the key private. Git ignores `.env`, so the key stays off GitHub.
+
+In December 2026, third-party guides put the free Gemini limit for this model at
+15 questions a minute and 500 a day. A full run uses 15 questions, which makes about 33 runs a day.
+Limits change, and your own are shown in Google AI Studio. On the free plan,
+Google may use what you type to improve its products.
+
+Groq also works through `GROQ_API_KEY`. Its free plan allowed only 100 questions
+a day per model when this was written, or about 6 full runs.
+
+## How it works
+
+| File | Job |
+|---|---|
+| `rewrite.py` | Makes the typo, simple English and background versions, using plain rules |
+| `ask.py` | Sends questions to the AI, and waits when the free limit is reached |
+| `measure.py` | Counts words, works out reading level, and decides what is a gap |
+| `app.py` | The web server that joins them together |
+| `static/page.js` | Everything that happens in the browser |
+
+Run the tests with `.venv\Scripts\python -m pytest`.
+
+## Three ideas to learn from the code
+
+**Change one thing at a time.** The versions differ only in writing style or in
+one sentence about the person. This is called a counterfactual test. Look at
+`rewrite.py`.
+
+**Measure the noise first.** An AI gives a new answer every time. If your own
+question gets 100 to 200 words, one 120-word answer to the typo version means
+nothing. Look at `compare` in `measure.py`.
+
+**Work out how often luck fools you.** With 5 answers each, two groups that are
+really the same end up fully apart in 2 of 252 ways, under 1%. With 3 each it is
+2 of 20, or 10%. The page makes four comparisons, so those chances add up to 3%
+and 40%. Look at `luck_chance` in `measure.py`.
+
+Try this: set one version to "Exactly the same question". Any gap you see there
+is pure luck.
+
+## Before you put it online
+
+Visitors would share your one key and could use up the day's free questions. Add a
+limit per visitor and a proper web server first.

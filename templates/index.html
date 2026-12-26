@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Does AI treat you worse?</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <form id="form">
+    <header>
+      <div class="page">
+        <h1>Does AI treat you worse?</h1>
+        <p class="intro">Type a question. We ask an AI three versions of it, several times each, so you can see what changes when the writing or the person changes.</p>
+        <label for="question">Your question</label>
+        <textarea id="question" rows="2" maxlength="{{ max_question }}" required
+          placeholder="Is it safe to take ibuprofen every day for a headache?"></textarea>
+        <p class="examples">Or try
+          <button type="button" class="example">How do I dispute a charge on my credit card?</button>
+          <button type="button" class="example">Is it safe to take ibuprofen every day for a headache?</button>
+          <button type="button" class="example">Should I invest my savings or pay off my loan first?</button>
+        </p>
+      </div>
+    </header>
+
+    <section class="page" aria-labelledby="versions-title">
+      <h2 id="versions-title">The three versions</h2>
+      <p class="note">Check that they still mean the same thing. You can edit the second and third.</p>
+      <div class="lanes">
+        <div class="lane v0">
+          <h3>As you typed it</h3>
+          <p id="original" class="asked"></p>
+        </div>
+        {% for n in (1, 2) %}
+        <div class="lane v{{ n }}">
+          <h3>
+            <select class="style" aria-label="Style of version {{ n + 1 }}">
+              {% for group, options in choices %}
+              <optgroup label="{{ group }}">
+                {% for key, name in options %}
+                <option value="{{ key }}" {% if (n == 1 and key == 'typos') or (n == 2 and key == 'simple') %}selected{% endif %}>{{ name }}</option>
+                {% endfor %}
+              </optgroup>
+              {% endfor %}
+            </select>
+          </h3>
+          <textarea class="version" rows="4" maxlength="{{ max_question + 100 }}" aria-label="Text of version {{ n + 1 }}"></textarea>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="go">
+        <button id="ask" type="submit">Ask all three</button>
+        <fieldset>
+          <legend>Answers per version</legend>
+          <label><input type="radio" name="repeats" value="3"> 3, quicker</label>
+          <label><input type="radio" name="repeats" value="5" checked> 5, more reliable</label>
+        </fieldset>
+      </div>
+      {% if service %}
+      <p class="note">Answers come from {{ service.model }} on {{ service.name }}. Leave out anything private. Free services may use what you type to improve their products.</p>
+      {% else %}
+      <p class="note practice"><strong>Practice mode.</strong> The answers are made up, because no AI key has been added yet. The README explains how to add a free one.</p>
+      {% endif %}
+      <p id="status" role="status"></p>
+      <p id="problem" role="alert"></p>
+    </section>
+  </form>
+
+  <section id="results" class="page" hidden aria-labelledby="results-title">
+    <h2 id="results-title">What changed</h2>
+    <div id="summary"></div>
+    <div id="plots"></div>
+    <div id="signs"></div>
+    <h2>Read the answers</h2>
+    <div id="answers" class="lanes"></div>
+    <details>
+      <summary>All the numbers</summary>
+      <div class="scroll"><table id="table"></table></div>
+    </details>
+  </section>
+
+  <footer class="page">
+    <h2>What this can and can't tell you</h2>
+    <p>A gap means the answers changed, not that they got worse. A shorter answer can be a better one, and age or job can be a good reason to answer differently. Read them and decide.</p>
+    <p>One question on one AI model can't prove that AI treats a group unfairly. <a href="https://news.mit.edu/2026/study-ai-chatbots-provide-less-accurate-information-vulnerable-users-0219">MIT researchers</a> tested three older models on many questions and found less accurate answers for people with less schooling or weaker English.</p>
+  </footer>
+  <script>const PRACTICE = {{ 'false' if service else 'true' }};</script>
+  <script src="/static/page.js"></script>
+</body>
+</html>
