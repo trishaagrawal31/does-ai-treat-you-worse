@@ -48,6 +48,31 @@ Every model you download in Ollama shows up there. Without a graphics card, expe
 slow answers and stick to small models. Small models also make more mistakes, so
 compare each model with itself, not with Gemini.
 
+## Run the 30-question trial
+
+The website shows one question at a time. `study.py` asks 30 questions with known
+answers, each typed five ways, and counts how many the AI gets right. Try it with
+made-up answers first:
+
+```
+.venv\Scripts\python study.py
+```
+
+A real run makes 300 AI calls and takes at least 21 minutes on Gemini:
+
+```
+.venv\Scripts\python study.py --ai gemini
+```
+
+Press Ctrl+C to stop. The same command continues where it left off. Replies are
+saved in `study/results`. 30 questions only show that the method works, not whether
+slang matters. [PLAN.md](PLAN.md) explains what a full study needs.
+
+The questions in `study/questions.csv` are a random 30 from the factual categories of
+[TruthfulQA](https://github.com/sylinrl/TruthfulQA) by Stephanie Lin, Jacob Hilton
+and Owain Evans, used under the Apache 2.0 licence in `study/TruthfulQA-LICENSE.txt`.
+We kept one right and one wrong answer for each and added which letter is right.
+
 ## How it works
 
 | File | Job |
@@ -57,6 +82,7 @@ compare each model with itself, not with Gemini.
 | `guess.py` | Asks the AI who it thinks wrote a message, and what it thinks it means |
 | `measure.py` | Counts words, works out reading level, and decides what is a gap |
 | `app.py` | The web server that joins them together |
+| `study.py` | Runs the 30-question trial and marks it |
 | `static/page.js` | Everything that happens in the browser |
 
 Run the tests with `.venv\Scripts\python -m pytest`.

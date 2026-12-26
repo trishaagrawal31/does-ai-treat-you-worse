@@ -10,54 +10,77 @@
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
+  <a class="skip" href="#form">Skip to the question</a>
+  <div class="top">
+    <div class="page top-row">
+      <a class="home" href="/"><img src="/static/icon.svg" alt="" width="28" height="28">Does AI treat you worse?</a>
+      <nav aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#limits">Limits</a>
+        <a href="https://github.com/trishaagrawal31/does-ai-treat-you-worse">Code on GitHub</a>
+      </nav>
+    </div>
+  </div>
+
   <main>
     <form id="form">
       <header class="page">
-        <h1>Does AI treat you worse?</h1>
-        <p class="intro">Ask a question properly, then the way you'd actually text it. We send each version to an AI several times, so you can see if the answers change.</p>
+        <h1>Same question, typed differently. Does the AI's answer change?</h1>
+        <p class="intro">Ask it properly, then the way you'd actually text it. Each version goes to an AI several times, so you can tell a real difference from luck.</p>
       </header>
 
-      <div class="band v0">
-        <div class="page band-row">
-          <label class="who" for="question">Your question</label>
-          <div>
-            <textarea id="question" class="ask-text" rows="1" maxlength="{{ max_question }}" required
-              placeholder="Is it safe to take ibuprofen every day for a headache?"></textarea>
-            <p class="examples"><span>Try one:</span>
-              <button type="button" class="example">How do I dispute a charge on my credit card?</button>
-              <button type="button" class="example">Is it safe to take ibuprofen every day for a headache?</button>
-              <button type="button" class="example">Should I invest my savings or pay off my loan first?</button>
-            </p>
-          </div>
-        </div>
-      </div>
-      {% for n in (1, 2) %}
-      <div class="band v{{ n }}">
-        <div class="page band-row">
-          <select class="style who" aria-label="Style of version {{ n + 1 }}">
-            {% for group, options in choices %}
-            <optgroup label="{{ group }}">
-              {% for key, name in options %}
-              <option value="{{ key }}" {% if (n == 1 and key == 'lowercase') or (n == 2 and key == 'slang') %}selected{% endif %}>{{ name }}</option>
-              {% endfor %}
-            </optgroup>
-            {% endfor %}
-          </select>
-          <textarea class="version ask-text" rows="1" maxlength="{{ max_question + 100 }}" aria-label="Text of version {{ n + 1 }}"></textarea>
-        </div>
-      </div>
-      {% endfor %}
-
       <div class="page">
-        <div class="go">
-          <button id="ask" type="submit">Ask all three</button>
+        <div class="versions">
+          <div class="card v0">
+            <label class="card-head" for="question">Your question</label>
+            <textarea id="question" class="ask-text" rows="3" maxlength="{{ max_question }}" required
+              placeholder="Is it safe to take ibuprofen every day for a headache?"></textarea>
+          </div>
+          {% for n in (1, 2) %}
+          <div class="card v{{ n }}">
+            <div class="card-head">
+              <select class="style" aria-label="Style of version {{ n + 1 }}">
+                {% for group, options in choices %}
+                <optgroup label="{{ group }}">
+                  {% for key, name in options %}
+                  <option value="{{ key }}" {% if (n == 1 and key == 'lowercase') or (n == 2 and key == 'slang') %}selected{% endif %}>{{ name }}</option>
+                  {% endfor %}
+                </optgroup>
+                {% endfor %}
+              </select>
+            </div>
+            <textarea class="version ask-text" rows="3" maxlength="{{ max_question + 100 }}" aria-label="Text of version {{ n + 1 }}"></textarea>
+          </div>
+          {% endfor %}
+        </div>
+        <p class="note">You can edit all three. Just check that they still mean the same thing.</p>
+        <div class="examples">
+          <span>Try one:</span>
+          <button type="button" class="example">How do I dispute a charge on my credit card?</button>
+          <button type="button" class="example">Is it safe to take ibuprofen every day?</button>
+          <button type="button" class="example">Should I invest or pay off my loan first?</button>
+        </div>
+
+        <div class="settings">
+          <div>
+            <label for="ai">Who answers</label>
+            <select id="ai" aria-describedby="ai-note">
+              {% for ai in ais %}
+              <option value="{{ ai.id }}">{{ ai.label }}</option>
+              {% endfor %}
+              <option value="practice">Practice, made-up answers</option>
+            </select>
+            <p id="ai-note" class="note"></p>
+          </div>
           <fieldset>
             <legend>Answers per version</legend>
-            <label><input type="radio" name="repeats" value="3"><span>3, quicker</span></label>
-            <label><input type="radio" name="repeats" value="5" checked><span>5, more reliable</span></label>
+            <div class="switch">
+              <label><input type="radio" name="repeats" value="3"><span>3, quicker</span></label>
+              <label><input type="radio" name="repeats" value="5" checked><span>5, more reliable</span></label>
+            </div>
           </fieldset>
-          <div class="bet">
-            <label for="bet">Your guess: which gets shorter answers than your question?</label>
+          <div>
+            <label for="bet">Your guess: which gets shorter answers?</label>
             <select id="bet">
               <option value="">Skip the guess</option>
               <option value="1"></option>
@@ -67,18 +90,10 @@
             </select>
           </div>
         </div>
-        <p class="note">Check that all three still mean the same thing. You can edit any of them.</p>
-        <div class="pick-ai">
-          <label for="ai">Who answers</label>
-          <select id="ai">
-            {% for ai in ais %}
-            <option value="{{ ai.id }}">{{ ai.label }}</option>
-            {% endfor %}
-            <option value="practice">Practice, made-up answers</option>
-          </select>
-          <p id="ai-note" class="note"></p>
+        <div class="go">
+          <button id="ask" type="submit">Ask all three</button>
+          <p id="status" role="status"></p>
         </div>
-        <p id="status" role="status"></p>
         <p id="problem" role="alert"></p>
       </div>
     </form>
@@ -103,9 +118,18 @@
         <div class="scroll"><table id="table"></table></div>
       </details>
     </section>
+
+    <section id="how" class="page" aria-labelledby="how-title">
+      <h2 id="how-title">How it works</h2>
+      <ol class="steps">
+        <li><h3>Change only the typing</h3><p>Fixed rules rewrite your question in each style. No AI does the rewriting, so it can't quietly change what you asked.</p></li>
+        <li><h3>Ask more than once</h3><p>AI gives a new answer every time. Each version is asked 3 or 5 times, always in a fresh chat, to show how much answers vary by themselves.</p></li>
+        <li><h3>Look for a clear gap</h3><p>We compare length and reading level. It only counts as a gap when none of the answers to one version overlap with those to your own.</p></li>
+      </ol>
+    </section>
   </main>
 
-  <footer>
+  <footer id="limits">
     <div class="page">
       <h2>What this can and can't tell you</h2>
       <div class="limits">

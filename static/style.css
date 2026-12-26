@@ -5,20 +5,22 @@
   font-display: swap;
 }
 
-/* Each version keeps one colour everywhere: its band, its dots, its answers.
+/* Each version keeps one colour everywhere: its box, its dots, its answers.
    --fill is the colour, --on is text on top of it. */
 :root {
   color-scheme: light;
-  --ink: #17153b;
-  --soft: #55547a;
-  --edge: #7d7ca0;
-  --line: #d5d6e8;
-  --wash: #eef0fb;
+  --ink: #16203a;
+  --soft: #515b75;
+  --edge: #7a849d;
+  --line: #d3d9e6;
+  --wash: #f1f4fa;
+  --blue: #2546c4;
   --bad: #8a1020;
+  --round: 0.5rem;
 }
-.v0 { --fill: #2a43d0; --on: #fff; }
-.v1 { --fill: #ffc53d; --on: var(--ink); }
-.v2 { --fill: #ff9dbb; --on: var(--ink); }
+.v0 { --fill: #2546c4; --on: #fff; }
+.v1 { --fill: #f2b632; --on: var(--ink); }
+.v2 { --fill: #f08fae; --on: var(--ink); }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -30,82 +32,89 @@ body {
   font: 1.0625rem/1.55 "Atkinson", "Segoe UI", sans-serif;
 }
 
-.page { width: 100%; max-width: 80rem; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3rem); }
+.page { width: 100%; max-width: 78rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3rem); }
 p { max-width: 68ch; }
-h1, h2, h3 { line-height: 1.1; text-wrap: balance; }
-h1 { margin: 0; font-size: clamp(2.75rem, 7vw, 5.75rem); font-weight: 800; letter-spacing: -0.045em; line-height: 0.95; }
-h2 { margin: 4.5rem 0 1rem; font-size: clamp(1.75rem, 3.5vw, 2.5rem); font-weight: 800; letter-spacing: -0.03em; }
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
+h1 { max-width: 28ch; margin: 0; font-size: clamp(1.875rem, 4vw, 3rem); font-weight: 750; letter-spacing: -0.03em; line-height: 1.05; }
+h2 { margin: 4rem 0 1rem; font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 750; letter-spacing: -0.02em; }
 h3 { margin: 0 0 0.75rem; font-size: 1.1875rem; }
-a { color: #2a43d0; }
+a { color: var(--blue); text-underline-offset: 0.2em; }
 
 button, select, textarea, input { font: inherit; color: inherit; }
 button, select, input { cursor: pointer; }
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+/* ---------- Top of the page ---------- */
+
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 5; padding: 0.5rem 1rem; background: #fff; }
+.skip:focus { top: 0.5rem; }
+.top, #form { background: var(--wash); }
+.top-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; padding-top: 0.75rem; }
+.home { display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; font-weight: 700; color: var(--ink); text-decoration: none; }
+.home img { border-radius: 0.25rem; }
+nav { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+nav a { display: flex; align-items: center; min-height: 2.75rem; color: var(--ink); text-decoration: none; }
+nav a:hover, .home:hover { text-decoration: underline; }
 
 /* ---------- The question, three ways ---------- */
 
-header.page { padding-top: clamp(2rem, 5vw, 3.75rem); padding-bottom: clamp(1.75rem, 3.5vw, 2.5rem); }
-.intro { margin: 1.25rem 0 0; font-size: 1.25rem; line-height: 1.45; }
+#form { padding-bottom: 2.5rem; }
+header.page { padding-top: clamp(1.25rem, 2.5vw, 2rem); padding-bottom: clamp(1.25rem, 2vw, 1.75rem); }
+.intro { max-width: 60ch; margin: 1rem 0 0; font-size: clamp(1.0625rem, 1.6vw, 1.25rem); line-height: 1.5; color: var(--soft); }
 
-.band { padding: 1.25rem 0; color: var(--on); background: var(--fill); }
-.band.v0 { padding: 1.75rem 0 1.25rem; }
-.band.v0 :focus-visible { outline-color: #fff; }
-.band-row { display: grid; grid-template-columns: 14rem minmax(0, 1fr); align-items: start; gap: 0.75rem 2rem; }
-.who { font-size: 1.1875rem; font-weight: 700; line-height: 1.5; }
-label.who { padding-top: 0.75rem; }
-select.who { width: 100%; margin-top: 0.4375rem; padding: 0.375rem 0.5rem; background: transparent; border: 2px solid var(--ink); border-radius: 0.375rem; }
-select.who option, select.who optgroup { font-size: 1rem; background: #fff; }
-
+/* The same three columns are used for the questions, the guesses and the answers. */
+.versions, .settings, .lanes, .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.card { display: flex; flex-direction: column; min-width: 0; background: #fff; border: 1px solid var(--edge); border-radius: var(--round); }
+.card:focus-within { outline: 3px solid var(--blue); outline-offset: 2px; }
+.card-head { display: flex; align-items: center; min-height: 3rem; padding: 0 1rem; font-weight: 700; color: var(--on); background: var(--fill); border-radius: 0.4375rem 0.4375rem 0 0; }
+.card-head select { width: calc(100% + 0.25rem); height: 3rem; margin-left: -0.25rem; padding: 0; font-weight: 700; background: transparent; border: 0; outline: 0; }
+.card-head select:focus-visible { text-decoration: underline; }
+.card-head option, .card-head optgroup { background: #fff; }
 .ask-text {
-  display: block; width: 100%; padding: 0.625rem 1rem; resize: none; field-sizing: content;
-  font-size: clamp(1.25rem, 2.3vw, 1.75rem); font-weight: 600; line-height: 1.35; letter-spacing: -0.01em;
-  background: rgb(255 255 255 / 0.42); border: 0; border-radius: 0.375rem;
+  flex: 1; display: block; width: 100%; min-height: 6.5rem; padding: 0.875rem 1rem; resize: vertical; field-sizing: content;
+  font-size: 1.1875rem; line-height: 1.45; background: transparent; border: 0; outline: 0;
 }
-#question { color: var(--ink); background: #fff; }
-.ask-text::placeholder { font-weight: 450; color: var(--ink); opacity: 0.72; }
-.examples { display: flex; flex-wrap: wrap; gap: 0 1.25rem; max-width: none; margin: 0.625rem 0 0; }
-.examples span { padding: 0.25rem 0; }
-.example { padding: 0.25rem 0; text-align: left; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; background: none; border: 0; }
-.example:hover { text-decoration-thickness: 2px; }
+.ask-text::placeholder { color: var(--soft); opacity: 1; }
+.examples { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.75rem; }
+.example { min-height: 2.5rem; padding: 0.375rem 0.875rem; font-size: 1rem; line-height: 1.35; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: var(--round); }
+.example:hover { border-color: var(--ink); }
 
-.go { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2.5rem; margin: 2rem 0 1.25rem; }
-#ask { padding: 0.9375rem 2.25rem; font-size: 1.3125rem; font-weight: 750; color: #fff; background: var(--ink); border: 0; border-radius: 0.375rem; }
-#ask:hover { background: #2a43d0; }
-#ask:active { transform: translateY(1px); }
-#ask:disabled { background: #6a698c; cursor: wait; transform: none; }
+.settings { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.settings > div > label, legend { display: block; padding: 0; margin-bottom: 0.375rem; font-weight: 700; }
+#ai, #bet { width: 100%; height: 2.75rem; padding: 0 0.625rem; background: #fff; border: 1px solid var(--edge); border-radius: var(--round); }
+fieldset { min-width: 0; padding: 0; margin: 0; border: 0; }
+.switch { display: flex; }
+.switch label { position: relative; flex: 1; }
+.switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; }
+.switch span { display: grid; place-items: center; height: 2.75rem; padding: 0 0.5rem; background: #fff; border: 1px solid var(--edge); white-space: nowrap; }
+.switch label:first-child span { border-right: 0; border-radius: var(--round) 0 0 var(--round); }
+.switch label:last-child span { border-radius: 0 var(--round) var(--round) 0; }
+.switch input:checked + span { color: #fff; background: var(--ink); border-color: var(--ink); }
+.switch input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
 
-fieldset { display: flex; flex-wrap: wrap; padding: 0; margin: 0; border: 0; }
-legend { padding: 0; margin-bottom: 0.25rem; font-weight: 700; }
-fieldset label { position: relative; }
-fieldset input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; }
-fieldset span { display: block; padding: 0.25rem 0.875rem; border: 2px solid var(--ink); }
-fieldset label:first-of-type span { border-right: 0; border-radius: 0.375rem 0 0 0.375rem; }
-fieldset label:last-of-type span { border-radius: 0 0.375rem 0.375rem 0; }
-fieldset input:checked + span { color: #fff; background: var(--ink); }
-fieldset input:focus-visible + span { outline: 3px solid #2a43d0; outline-offset: 3px; }
-
-.bet label, .pick-ai label { display: block; margin-bottom: 0.25rem; font-weight: 700; }
-#bet, #ai { max-width: 100%; padding: 0.3125rem 0.5rem; background: #fff; border: 2px solid var(--ink); border-radius: 0.375rem; }
-.pick-ai { margin-top: 1.25rem; }
-.second { padding: 0.625rem 1.25rem; font-weight: 700; background: #fff; border: 2px solid var(--ink); border-radius: 0.375rem; }
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.25rem; }
+#ask { min-height: 3.25rem; padding: 0 2rem; font-size: 1.125rem; font-weight: 700; color: #fff; background: var(--blue); border: 0; border-radius: var(--round); }
+#ask:hover { background: #1a3399; }
+#ask:disabled { background: #626b84; cursor: wait; }
+.second { min-height: 2.75rem; padding: 0 1.25rem; font-weight: 700; background: #fff; border: 1px solid var(--ink); border-radius: var(--round); }
 .second:hover { background: var(--wash); }
 .second:disabled { color: var(--soft); border-color: var(--edge); cursor: wait; }
 #save { margin-top: 2rem; }
 
-.note { margin: 0.5rem 0; color: var(--soft); }
+.note { margin: 0.5rem 0; font-size: 1rem; color: var(--soft); }
 #status:empty, #problem:empty, #guess-problem:empty { display: none; }
-#status { font-weight: 700; }
-#problem, #guess-problem { padding: 0.75rem 1rem; color: var(--bad); background: #ffe9ea; border-radius: 0.375rem; }
+#status { margin: 0; font-weight: 700; }
+#problem, #guess-problem { padding: 0.75rem 1rem; color: var(--bad); background: #ffe9ea; border-radius: var(--round); }
 
 /* ---------- Results ---------- */
 
 #results { scroll-margin-top: 1.5rem; }
-#summary p { max-width: 38ch; margin: 0 0 1rem; font-size: clamp(1.375rem, 2.6vw, 1.875rem); font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; }
+#summary p { max-width: 38ch; margin: 0 0 1rem; font-size: clamp(1.25rem, 2.2vw, 1.625rem); font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; }
 #summary .small { max-width: 68ch; font-size: 1.0625rem; font-weight: 400; line-height: 1.55; letter-spacing: 0; color: var(--soft); }
 progress { display: block; width: 100%; height: 0.75rem; margin: 0 0 1rem; appearance: none; background: var(--wash); border: 0; border-radius: 0.375rem; overflow: hidden; }
 progress::-webkit-progress-bar { background: var(--wash); }
-progress::-webkit-progress-value { background: var(--ink); transition: width 0.3s; }
-progress::-moz-progress-bar { background: var(--ink); }
+progress::-webkit-progress-value { background: var(--blue); transition: width 0.3s; }
+progress::-moz-progress-bar { background: var(--blue); }
 
 .plot { margin-top: 2.5rem; }
 .plot-row { display: grid; grid-template-columns: 13rem minmax(0, 1fr); align-items: center; gap: 1rem; }
@@ -113,7 +122,7 @@ progress::-moz-progress-bar { background: var(--ink); }
 .name::before { content: ""; flex: none; width: 1rem; height: 1rem; border-radius: 0.1875rem; background: var(--fill); }
 .track { position: relative; height: 4rem; margin: 0 1rem; border-bottom: 1px solid var(--line); }
 /* The spread of your own answers, carried down through the other rows. */
-.yours { position: absolute; top: 0; bottom: -1px; min-width: 2px; background: #dfe4ff; }
+.yours { position: absolute; top: 0; bottom: -1px; min-width: 2px; background: #dde5fc; }
 /* The spread of this row's answers. */
 .spread { position: absolute; top: 50%; height: 0.5rem; min-width: 0.5rem; transform: translateY(-50%); background: var(--fill); border-radius: 0.25rem; opacity: 0.55; }
 .middle { position: absolute; top: 14%; height: 72%; width: 3px; background: var(--ink); transform: translateX(-50%); }
@@ -129,17 +138,17 @@ progress::-moz-progress-bar { background: var(--ink); }
 #plots .note { margin-top: 1.25rem; }
 #signs h3 { margin-top: 2.5rem; }
 
-.lanes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 1.5rem; }
+.lanes { align-items: start; }
 .lane { min-width: 0; }
-.lane-head { min-height: 6.5rem; padding: 1rem 1.25rem; color: var(--on); background: var(--fill); border-radius: 0.375rem; }
+.lane-head { min-height: 6.5rem; padding: 1rem; color: var(--on); background: var(--fill); border-radius: var(--round); }
 .lane-head h3 { margin-bottom: 0.375rem; }
 .asked { margin: 0; line-height: 1.4; overflow-wrap: anywhere; }
 #guesses { margin-top: 1.5rem; }
 #guesses .lane-head p { margin: 0; }
-#guesses .age { font-size: 2.75rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; }
+#guesses .age { font-size: 2.25rem; font-weight: 750; line-height: 1.15; letter-spacing: -0.02em; }
 .lane > p { margin: 0.75rem 0 0; overflow-wrap: anywhere; }
 .picks { display: flex; flex-wrap: wrap; gap: 0.375rem; margin: 1rem 0; }
-.picks button { min-width: 2.5rem; height: 2.5rem; padding: 0; background: #fff; border: 2px solid var(--edge); border-radius: 0.375rem; font-variant-numeric: tabular-nums; }
+.picks button { width: 2.75rem; height: 2.75rem; padding: 0; background: #fff; border: 1px solid var(--edge); border-radius: var(--round); font-variant-numeric: tabular-nums; }
 .picks button:hover { border-color: var(--ink); }
 .picks button[aria-pressed="true"] { font-weight: 750; color: var(--on); background: var(--fill); border-color: var(--ink); }
 .answer { overflow-wrap: anywhere; }
@@ -149,28 +158,46 @@ progress::-moz-progress-bar { background: var(--ink); }
 .failed { color: var(--bad); }
 
 details { margin-top: 2.5rem; }
-summary { width: fit-content; cursor: pointer; font-weight: 700; }
+summary { width: fit-content; padding: 0.5rem 0; cursor: pointer; font-weight: 700; }
 .scroll { overflow-x: auto; }
 table { margin-top: 1rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 th, td { padding: 0.5rem 1.5rem 0.5rem 0; text-align: left; border-bottom: 1px solid var(--line); }
 
-footer { margin-top: 4.5rem; padding: 3.5rem 0 4rem; background: var(--wash); }
+/* ---------- How it works, and the limits ---------- */
+
+.steps { padding: 0; margin: 1.5rem 0 0; list-style: none; counter-reset: step; }
+.steps li { counter-increment: step; }
+.steps h3 { margin-bottom: 0.375rem; }
+.steps h3::before { content: counter(step) ". "; }
+.steps p { margin: 0; color: var(--soft); }
+
+footer { margin-top: 4rem; padding: 3rem 0; background: var(--wash); }
 footer h2 { margin-top: 0; }
 .limits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3rem; }
 .limits p { margin: 0 0 1rem; }
 
-@media (max-width: 56rem) {
-  .band-row, .lanes, .limits { grid-template-columns: minmax(0, 1fr); }
-  .lanes { gap: 3rem; }
-  label.who { padding-top: 0; }
-  select.who { width: auto; justify-self: start; margin-top: 0; }
+/* ---------- Tablets and phones ---------- */
+
+@media (max-width: 60rem) {
+  .versions, .steps, .limits { grid-template-columns: minmax(0, 1fr); }
+  .versions { gap: 1rem; }
+  .ask-text { min-height: 5rem; }
+  .settings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Answers sit side by side and swipe, so they can still be compared. */
+  .lanes {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(85%, 24rem); gap: 1rem;
+    overflow-x: auto; scroll-snap-type: x proximity; padding: 0.25rem 0.25rem 1rem;
+  }
+  .lane { scroll-snap-align: start; }
 }
 @media (max-width: 48rem) {
-  .intro { font-size: 1.125rem; }
   .plot-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .plot .name { padding-top: 0.75rem; }
-  .plot .yours { top: 0; }
-  #ask { width: 100%; }
+}
+@media (max-width: 36rem) {
+  .settings { grid-template-columns: minmax(0, 1fr); }
+  .example, #ask { width: 100%; }
+  nav { justify-content: space-between; gap: 0 1rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }

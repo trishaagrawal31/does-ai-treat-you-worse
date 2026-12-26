@@ -41,6 +41,7 @@ Two extra checks, also in separate chats:
 ## The questions
 
 - **Sources:** SciQ (science) and TruthfulQA (common myths), which the MIT study also used. Check each licence before publishing any of the questions.
+- **The trial** uses 30 random TruthfulQA questions (Apache 2.0). The AI picks between one right and one wrong answer, which its authors recommend and a script can mark. Guessing alone gets about half right, and the two options are in standard English in every version, which may hide some of the effect of slang.
 - **Difficulty:** if the AI gets nearly everything right in standard English, there is little room to see a change. The pilot tells us which set is hard enough. Choose the set using only the standard English scores, never the slang scores.
 - **Slang wording:** written by Gen Z volunteers, for example 20 people with 25 questions each. A second person checks that the meaning is the same. The rules in `rewrite.py` are only good enough for the pilot.
 
@@ -93,7 +94,7 @@ Gemini, because it is close to what people really use, and one local model, beca
 | Step | What happens | Finished when |
 |---|---|---|
 | 1. Website | Built | Done, but the AI guesses still need a try with a real AI |
-| 2. Study script | Loads questions, asks every version, saves every answer, marks it | It can stop and continue without losing answers |
+| 2. Study script | `study.py` loads questions, asks every version, saves every answer, marks it | Done, tested with made-up answers only |
 | 3. Pilot | 30 questions, rule-made slang | Marking matches a check by hand, and a question set is chosen |
 | 4. Reading | Read the four closest papers in full | We can say in one sentence what is new here |
 | 5. Ethics | Ask the college ethics board about the volunteers | Written answer received |
