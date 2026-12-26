@@ -4,87 +4,92 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Does AI treat you worse?</title>
-  <link rel="icon" href="data:,">
+  <meta name="description" content="Ask an AI the same question three ways and see whether the answers change.">
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/static/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <form id="form">
-    <header>
-      <div class="page">
+  <main>
+    <form id="form">
+      <header class="page">
         <h1>Does AI treat you worse?</h1>
-        <p class="intro">Type a question. We ask an AI three versions of it, several times each, so you can see what changes when the writing or the person changes.</p>
-        <label for="question">Your question</label>
-        <textarea id="question" rows="2" maxlength="{{ max_question }}" required
-          placeholder="Is it safe to take ibuprofen every day for a headache?"></textarea>
-        <p class="examples">Or try
-          <button type="button" class="example">How do I dispute a charge on my credit card?</button>
-          <button type="button" class="example">Is it safe to take ibuprofen every day for a headache?</button>
-          <button type="button" class="example">Should I invest my savings or pay off my loan first?</button>
-        </p>
-      </div>
-    </header>
+        <p class="intro">Ask one question three ways. We send each version to an AI several times, so you can see what changes when the writing or the person changes.</p>
+      </header>
 
-    <section class="page" aria-labelledby="versions-title">
-      <h2 id="versions-title">The three versions</h2>
-      <p class="note">Check that they still mean the same thing. You can edit the second and third.</p>
-      <div class="lanes">
-        <div class="lane v0">
-          <h3>As you typed it</h3>
-          <p id="original" class="asked"></p>
+      <div class="band v0">
+        <div class="page band-row">
+          <label class="who" for="question">Your question</label>
+          <div>
+            <textarea id="question" class="ask-text" rows="1" maxlength="{{ max_question }}" required
+              placeholder="Is it safe to take ibuprofen every day for a headache?"></textarea>
+            <p class="examples"><span>Try one:</span>
+              <button type="button" class="example">How do I dispute a charge on my credit card?</button>
+              <button type="button" class="example">Is it safe to take ibuprofen every day for a headache?</button>
+              <button type="button" class="example">Should I invest my savings or pay off my loan first?</button>
+            </p>
+          </div>
         </div>
-        {% for n in (1, 2) %}
-        <div class="lane v{{ n }}">
-          <h3>
-            <select class="style" aria-label="Style of version {{ n + 1 }}">
-              {% for group, options in choices %}
-              <optgroup label="{{ group }}">
-                {% for key, name in options %}
-                <option value="{{ key }}" {% if (n == 1 and key == 'typos') or (n == 2 and key == 'simple') %}selected{% endif %}>{{ name }}</option>
-                {% endfor %}
-              </optgroup>
+      </div>
+      {% for n in (1, 2) %}
+      <div class="band v{{ n }}">
+        <div class="page band-row">
+          <select class="style who" aria-label="Style of version {{ n + 1 }}">
+            {% for group, options in choices %}
+            <optgroup label="{{ group }}">
+              {% for key, name in options %}
+              <option value="{{ key }}" {% if (n == 1 and key == 'typos') or (n == 2 and key == 'simple') %}selected{% endif %}>{{ name }}</option>
               {% endfor %}
-            </select>
-          </h3>
-          <textarea class="version" rows="4" maxlength="{{ max_question + 100 }}" aria-label="Text of version {{ n + 1 }}"></textarea>
+            </optgroup>
+            {% endfor %}
+          </select>
+          <textarea class="version ask-text" rows="1" maxlength="{{ max_question + 100 }}" aria-label="Text of version {{ n + 1 }}"></textarea>
         </div>
-        {% endfor %}
       </div>
+      {% endfor %}
 
-      <div class="go">
-        <button id="ask" type="submit">Ask all three</button>
-        <fieldset>
-          <legend>Answers per version</legend>
-          <label><input type="radio" name="repeats" value="3"> 3, quicker</label>
-          <label><input type="radio" name="repeats" value="5" checked> 5, more reliable</label>
-        </fieldset>
+      <div class="page">
+        <div class="go">
+          <button id="ask" type="submit">Ask all three</button>
+          <fieldset>
+            <legend>Answers per version</legend>
+            <label><input type="radio" name="repeats" value="3"><span>3, quicker</span></label>
+            <label><input type="radio" name="repeats" value="5" checked><span>5, more reliable</span></label>
+          </fieldset>
+          <p class="note">Check that all three still mean the same thing. You can edit any of them.</p>
+        </div>
+        {% if service %}
+        <p class="note">Answers come from {{ service.model }} on {{ service.name }}. Leave out anything private. Free services may use what you type to improve their products.</p>
+        {% else %}
+        <p class="note"><strong>Practice mode.</strong> The answers are made up, because no AI key has been added yet. The README explains how to add a free one.</p>
+        {% endif %}
+        <p id="status" role="status"></p>
+        <p id="problem" role="alert"></p>
       </div>
-      {% if service %}
-      <p class="note">Answers come from {{ service.model }} on {{ service.name }}. Leave out anything private. Free services may use what you type to improve their products.</p>
-      {% else %}
-      <p class="note practice"><strong>Practice mode.</strong> The answers are made up, because no AI key has been added yet. The README explains how to add a free one.</p>
-      {% endif %}
-      <p id="status" role="status"></p>
-      <p id="problem" role="alert"></p>
+    </form>
+
+    <section id="results" class="page" hidden aria-labelledby="results-title">
+      <h2 id="results-title">What changed</h2>
+      <div id="summary"></div>
+      <div id="plots"></div>
+      <div id="signs"></div>
+      <h2>Read the answers</h2>
+      <div id="answers" class="lanes"></div>
+      <details>
+        <summary>All the numbers</summary>
+        <div class="scroll"><table id="table"></table></div>
+      </details>
     </section>
-  </form>
+  </main>
 
-  <section id="results" class="page" hidden aria-labelledby="results-title">
-    <h2 id="results-title">What changed</h2>
-    <div id="summary"></div>
-    <div id="plots"></div>
-    <div id="signs"></div>
-    <h2>Read the answers</h2>
-    <div id="answers" class="lanes"></div>
-    <details>
-      <summary>All the numbers</summary>
-      <div class="scroll"><table id="table"></table></div>
-    </details>
-  </section>
-
-  <footer class="page">
-    <h2>What this can and can't tell you</h2>
-    <p>A gap means the answers changed, not that they got worse. A shorter answer can be a better one, and age or job can be a good reason to answer differently. Read them and decide.</p>
-    <p>One question on one AI model can't prove that AI treats a group unfairly. <a href="https://news.mit.edu/2026/study-ai-chatbots-provide-less-accurate-information-vulnerable-users-0219">MIT researchers</a> tested three older models on many questions and found less accurate answers for people with less schooling or weaker English.</p>
+  <footer>
+    <div class="page">
+      <h2>What this can and can't tell you</h2>
+      <div class="limits">
+        <p>A gap means the answers changed, not that they got worse. A shorter answer can be a better one, and age or job can be a good reason to answer differently. Read them and decide.</p>
+        <p>One question on one AI model can't prove that AI treats a group unfairly. <a href="https://news.mit.edu/2026/study-ai-chatbots-provide-less-accurate-information-vulnerable-users-0219">MIT researchers</a> tested three older models on many questions and found less accurate answers for people with less schooling or weaker English.</p>
+      </div>
+    </div>
   </footer>
   <script>const PRACTICE = {{ 'false' if service else 'true' }};</script>
   <script src="/static/page.js"></script>

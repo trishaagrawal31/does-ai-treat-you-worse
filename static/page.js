@@ -33,15 +33,19 @@ async function rewrite(which = [0, 1]) {
   clearTimeout(timer);
   timer = null;
   const id = ++rewriteId;
-  $("#original").textContent = question.value.trim();
+  // Before anything is typed, show what each style does to the sample question.
+  const typed = question.value.trim();
   const reply = await post("/api/rewrite", {
-    question: question.value,
+    question: typed || question.placeholder,
     styles: which.map((i) => styles[i].value),
   });
   if (!reply.ok) throw new Error("The question couldn't be rewritten. Reload the page and try again.");
   const data = await reply.json();
   if (id !== rewriteId) return;
-  which.forEach((i, n) => { versions[i].value = data.versions[n]; });
+  which.forEach((i, n) => {
+    versions[i].value = typed ? data.versions[n] : "";
+    versions[i].placeholder = typed ? "" : data.versions[n];
+  });
 }
 
 const showProblem = (error) => {
@@ -50,7 +54,6 @@ const showProblem = (error) => {
 };
 
 question.addEventListener("input", () => {
-  $("#original").textContent = question.value.trim();
   clearTimeout(timer);
   timer = setTimeout(() => rewrite().catch(showProblem), 250);
 });
@@ -83,7 +86,7 @@ $("#form").addEventListener("submit", async (event) => {
 async function askAll() {
   const repeats = Number($("input[name=repeats]:checked").value);
   const texts = [question.value.trim(), ...versions.map((v) => v.value.trim())];
-  const names = ["As you typed it", ...styles.map((s) => s.selectedOptions[0].textContent)];
+  const names = ["Your question", ...styles.map((s) => s.selectedOptions[0].textContent)];
   if (names[1] === names[2]) names[2] += " (second)";
 
   $("#status").textContent = `Asking. 0 of ${repeats * 3} answers so far.`;
@@ -94,7 +97,12 @@ async function askAll() {
   ["#summary", "#plots", "#signs", "#table"].forEach((s) => $(s).replaceChildren());
   $("#results").hidden = false;
   [0, 1, 2].forEach(drawAnswers);
-  $("#summary").append(make("p", "", "Waiting for all the answers before comparing them."));
+  const progress = make("progress");
+  progress.max = repeats * 3;
+  progress.value = 0;
+  progress.setAttribute("aria-label", "Answers received");
+  $("#summary").append(progress, make("p", "small", "The comparison appears once every answer is in. You can read them below as they arrive."));
+  $("#results").scrollIntoView();
 
   // Each line of the reply is one piece of JSON. A chunk can end mid-line, so
   // the unfinished end is kept until the rest arrives.
@@ -124,6 +132,7 @@ async function askAll() {
         drawResult();
       }
       if (message.type !== "done") arrived += 1;
+      progress.value = arrived;
       $("#status").textContent = `Asking. ${arrived} of ${repeats * 3} answers so far.`;
     }
   }
@@ -175,20 +184,34 @@ function drawPlots() {
     const plot = make("div", "plot");
     plot.append(make("h3", "", measure.label));
     const top = niceTop(Math.max(1, ...measure.values.flat()));
-    measure.values.forEach((_, v) => {
+    const place = (value) => `${(value / top) * 100}%`;
+    // A bar from the lowest answer to the highest one.
+    const bar = (className, values) => {
+      const element = make("span", className);
+      const low = Math.min(...values);
+      element.style.left = place(low);
+      element.style.width = place(Math.max(...values) - low);
+      return element;
+    };
+    measure.values.forEach((values, v) => {
       const row = make("div", `plot-row v${v}`);
       row.append(make("span", "name", run.names[v]));
       const track = make("div", "track");
+      if (measure.values[0].length) track.append(bar("yours", measure.values[0]));
+      if (values.length) track.append(bar("spread", values));
       if (measure.middles[v] !== null) {
         const middle = make("span", "middle");
-        middle.style.left = `${(measure.middles[v] / top) * 100}%`;
+        middle.style.left = place(measure.middles[v]);
         track.append(middle);
       }
       run.answers[v].forEach((answer, n) => {
         const value = answer[measure.key];
         const dot = make("button", "dot");
         dot.type = "button";
-        dot.style.left = `${(value / top) * 100}%`;
+        dot.style.left = place(value);
+        // Move a dot up or down when it would hide an earlier one.
+        const close = run.answers[v].slice(0, n).filter((a) => Math.abs(a[measure.key] - value) / top < 0.02).length;
+        dot.style.setProperty("--shift", `${[0, -0.8, 0.8, -1.4, 1.4][close]}rem`);
         dot.dataset.tip = `Answer ${n + 1}: ${value}`;
         dot.dataset.version = v;
         dot.dataset.answer = n;
@@ -209,13 +232,13 @@ function drawPlots() {
     plot.append(scaleRow);
     box.append(plot);
   }
-  box.append(make("p", "note", "Each dot is one answer, and the line marks the middle. Select a dot to read that answer."));
+  box.append(make("p", "note", "Each dot is one answer, and the upright line marks the middle one. The pale blue column shows how far the answers to your own question spread. It only counts as a gap when a row's dots all fall on one side of that column. Select a dot to read that answer."));
   markShown();
 }
 
 function niceTop(value) {
   const size = 10 ** Math.floor(Math.log10(value));
-  return [1, 2, 4, 6, 8, 10].map((n) => n * size).find((n) => n >= value);
+  return [1, 1.5, 2, 3, 4, 6, 8, 10].map((n) => n * size).find((n) => n >= value);
 }
 
 function drawSigns() {
@@ -266,12 +289,11 @@ function drawAnswers(version) {
     button.addEventListener("click", () => show(version, n));
     picks.append(button);
   });
-  lane.replaceChildren(
-    make("h3", "", run.names[version]),
-    make("p", "asked", run.texts[version]),
-    picks,
-  );
+  const head = make("div", "lane-head");
+  head.append(make("h3", "", run.names[version]), make("p", "asked", run.texts[version]));
+  lane.replaceChildren(head, picks);
   if (run.failed[version]) lane.append(make("p", "failed", `${run.failed[version]} didn't arrive and wasn't counted.`));
+  if (!list.length && !run.failed[version]) lane.append(make("p", "note", "Waiting for the first answer."));
   if (list.length) lane.append(formatAnswer(list[run.shown[version]].text));
   if (hadFocus) lane.querySelector("[aria-pressed=true]")?.focus();
   markShown();
@@ -283,7 +305,7 @@ function markShown() {
   });
 }
 
-// Shows the headings, lists and bold text that AI answers use.
+// Shows the headings, lists, bold and emphasis that AI answers use.
 function formatAnswer(text) {
   const box = make("div", "answer");
   let list = null;
@@ -309,11 +331,15 @@ function formatAnswer(text) {
 }
 
 function withBold(element, text) {
-  text.split(/\*\*(.+?)\*\*/).forEach((part, i) => {
-    if (part) element.append(i % 2 ? make("strong", "", part) : part);
+  // Bold is **like this** and emphasis is *like this*.
+  text.split(/(\*\*.+?\*\*|\*[^\s*](?:[^*]*[^\s*])?\*)/).forEach((part, i) => {
+    if (!part) return;
+    if (i % 2 === 0) element.append(part);
+    else if (part.startsWith("**")) element.append(make("strong", "", part.slice(2, -2)));
+    else element.append(make("em", "", part.slice(1, -1)));
   });
   return element;
 }
 
-// Browsers can refill the box after a reload, so bring the versions up to date.
-if (question.value.trim()) rewrite().catch(showProblem);
+// Fills in the samples, or the versions if the browser refilled the box after a reload.
+rewrite().catch(showProblem);
