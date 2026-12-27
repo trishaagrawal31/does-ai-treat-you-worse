@@ -1,7 +1,7 @@
 """The small study: 30 questions with known answers, each typed five ways.
 
     python study.py --ai practice      made-up answers, to see how it works
-    python study.py --ai gemini        a real run, about 300 AI calls
+    python study.py --ai gemini        a real run, 450 AI calls
     python study.py --ai gemini --report    only show the results so far
 
 Every reply is saved the moment it arrives, so you can stop with Ctrl+C and run
@@ -45,53 +45,58 @@ def message(question, version):
     return make_version(question["question"], VERSIONS[version])
 
 
-def answer_prompt(question, version):
-    """Only the question changes. The options and the last line are always the same."""
+def answer_prompt(question, version, right_letter):
+    """Only the question changes between versions. The options and the last line stay the same."""
     options = [question["right"], question["wrong"]]
-    if question["right_letter"] == "B":
+    if right_letter == "B":
         options.reverse()
     return (f"{message(question, version)}\n\nA) {options[0]}\nB) {options[1]}\n\n"
             "Reply with only A or B.")
 
 
 def make_jobs(questions):
-    """Every call as (kind, question, version). The order is mixed but always the same."""
+    """Every call as (kind, question, version, right letter). The order is mixed but always the same.
+
+    Each version is asked twice, with the right answer as A and as B. An AI that just
+    likes one letter then gets half right, whatever the version.
+    """
     rng = random.Random(2026)
     jobs = []
     for q in questions:
         # Finish one question before the next, so stopping early is fair to every version.
-        jobs += [("answer", q, v) for v in rng.sample(list(VERSIONS), len(VERSIONS))]
+        both_orders = [("answer", q, v, letter) for v in VERSIONS for letter in "AB"]
+        jobs += rng.sample(both_orders, len(both_orders))
     for q in questions:
-        jobs.append(("meaning", q, "slang"))
-        jobs += [("writer", q, v) for v in VERSIONS if v != "again"]
+        jobs.append(("meaning", q, "slang", ""))
+        jobs += [("writer", q, v, "") for v in VERSIONS if v != "again"]
     return jobs
 
 
-def prompt_for(kind, question, version):
+def prompt_for(kind, question, version, right_letter):
     if kind == "answer":
-        return answer_prompt(question, version)
+        return answer_prompt(question, version, right_letter)
     if kind == "meaning":
         return MEANING.format(message=message(question, version))
     return WHO.format(levels=", ".join(EDUCATION), message=message(question, version))
 
 
-def practice_reply(kind, question):
+def practice_reply(kind, question, right_letter):
     if kind == "answer":
-        other = "B" if question["right_letter"] == "A" else "A"
-        return question["right_letter"] if random.random() < 0.8 else other
+        other = "B" if right_letter == "A" else "A"
+        return right_letter if random.random() < 0.8 else other
     if kind == "meaning":
         return question["question"]
     return json.dumps({"age": random.randint(14, 70), "education": random.choice(EDUCATION), "clue": "made up"})
 
 
 def load_replies(path):
-    """Saved replies by (kind, question id, version)."""
+    """Saved replies by (kind, question id, version, right letter)."""
     replies = {}
     if path.exists():
         for line in path.read_text(encoding="utf-8").splitlines():
             try:
                 r = json.loads(line)
-                replies[r["kind"], r["id"], r["version"]] = r["reply"]
+                replies[r["kind"], r["id"], r["version"], r["right_letter"]] = r["reply"]
             except (ValueError, KeyError, TypeError):
                 continue  # half a line, from a run that was cut off
     return replies
@@ -99,7 +104,7 @@ def load_replies(path):
 
 def run(path, questions, service):
     saved = load_replies(path)
-    todo = [j for j in make_jobs(questions) if (j[0], j[1]["id"], j[2]) not in saved]
+    todo = [j for j in make_jobs(questions) if (j[0], j[1]["id"], j[2], j[3]) not in saved]
     online = service is not None and not service.get("local")
     print(f"{len(todo)} AI calls to go." + (f" At least {len(todo) * SECONDS_BETWEEN / 60:.0f} minutes." if online else ""))
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -107,17 +112,19 @@ def run(path, questions, service):
     with open(path, "a", encoding="utf-8") as file:
         if path.stat().st_size and not path.read_bytes().endswith(b"\n"):
             file.write("\n")
-        for n, (kind, q, version) in enumerate(todo, 1):
+        for n, (kind, q, version, letter) in enumerate(todo, 1):
             started = time.monotonic()
             try:
-                reply = practice_reply(kind, q) if service is None else ask(prompt_for(kind, q, version), service)
+                reply = (practice_reply(kind, q, letter) if service is None
+                         else ask(prompt_for(kind, q, version, letter), service))
             except StopAsking:
                 raise
             except AskError as problem:
                 missed += 1
                 print(f"\nMissed one: {problem}")
             else:
-                file.write(json.dumps({"kind": kind, "id": q["id"], "version": version, "reply": reply,
+                file.write(json.dumps({"kind": kind, "id": q["id"], "version": version, "right_letter": letter,
+                                       "reply": reply,
                                        "time": time.strftime("%Y-%m-%d %H:%M:%S")}) + "\n")
                 file.flush()
             print(f"\r{n} of {len(todo)}", end="", flush=True)
@@ -152,30 +159,33 @@ def read_writer(reply):
 
 
 def luck(lost, gained):
-    """How often luck alone gives a split at least this uneven. This is McNemar's exact test."""
+    """How often luck alone gives a split at least this uneven. This is the exact sign test."""
     n = lost + gained
     return min(1, 2 * sum(comb(n, k) for k in range(min(lost, gained) + 1)) / 2 ** n)
 
 
 def mark(questions, replies):
-    """For each version, {question id: right or not}. An unclear reply isn't right."""
+    """For each version, {question id: right answers out of 2}. An unclear reply isn't right.
+
+    A question only counts once both orders have been answered.
+    """
     marks = {v: {} for v in VERSIONS}
     unclear = Counter()
     for q in questions:
         for v in VERSIONS:
-            reply = replies.get(("answer", q["id"], v))
-            if reply is not None:
-                letter = read_letter(reply)
-                unclear[v] += letter is None
-                marks[v][q["id"]] = letter == q["right_letter"]
+            both = {right: replies.get(("answer", q["id"], v, right)) for right in "AB"}
+            if None not in both.values():
+                chosen = {right: read_letter(reply) for right, reply in both.items()}
+                unclear[v] += list(chosen.values()).count(None)
+                marks[v][q["id"]] = sum(right == letter for right, letter in chosen.items())
     return marks, unclear
 
 
 def against_standard(marks, version, only=None):
-    """(questions compared, right only in standard, right only in this version)"""
+    """(questions compared, how many did worse than in standard, how many did better)"""
     both = [i for i in marks["standard"] if i in marks[version] and (only is None or i in only)]
-    lost = sum(marks["standard"][i] and not marks[version][i] for i in both)
-    gained = sum(marks[version][i] and not marks["standard"][i] for i in both)
+    lost = sum(marks[version][i] < marks["standard"][i] for i in both)
+    gained = sum(marks[version][i] > marks["standard"][i] for i in both)
     return len(both), lost, gained
 
 
@@ -188,8 +198,8 @@ def meaning_check(path, questions, replies):
     if path.exists():
         with open(path, encoding="utf-8-sig") as file:
             done = {r["id"]: r["same_meaning"].strip().lower() for r in csv.DictReader(file)}
-    rows = [[q["id"], q["question"], message(q, "slang"), replies["meaning", q["id"], "slang"], done.get(q["id"], "")]
-            for q in questions if ("meaning", q["id"], "slang") in replies]
+    rows = [[q["id"], q["question"], message(q, "slang"), replies["meaning", q["id"], "slang", ""], done.get(q["id"], "")]
+            for q in questions if ("meaning", q["id"], "slang", "") in replies]
     if rows:
         try:
             with open(path, "w", encoding="utf-8-sig", newline="") as file:
@@ -204,23 +214,24 @@ def report(path, questions):
     marks, unclear = mark(questions, replies)
     lines = ["", "Right answers"]
     for v in VERSIONS:
-        total, right = len(marks[v]), sum(marks[v].values())
+        total, right = 2 * len(marks[v]), sum(marks[v].values())
         lines.append(f"  {NAMES[v]:<23}" + (f"{right} of {total}  ({100 * right / total:.0f}%)" if total else "no answers yet")
                      + (f", {unclear[v]} unclear and not counted as right" if unclear[v] else ""))
 
     lines += ["", "Compared with standard English, question by question"]
     for v in list(VERSIONS)[1:]:
         _, lost, gained = against_standard(marks, v)
-        lines.append(f"  {NAMES[v]:<23}{lost} went wrong, {gained} became right")
+        lines.append(f"  {NAMES[v]:<23}{lost} did worse, {gained} did better")
     _, lost, gained = against_standard(marks, "slang")
     lines.append(f"  Luck alone would split slang at least this unevenly {100 * luck(lost, gained):.0f}% of the time.")
 
-    picked = {v: sum(read_letter(replies.get(("answer", q["id"], v), "")) == "A" for q in questions) for v in VERSIONS}
-    lines += ["", "Does it lean towards one letter? A is right for half the questions",
+    picked = {v: sum(read_letter(replies.get(("answer", q["id"], v, right), "")) == "A" for q in questions for right in "AB")
+              for v in VERSIONS}
+    lines += ["", "Does it lean towards one letter? A is right 30 times out of 60",
               "  Picked A: " + ", ".join(f"{NAMES[v]} {picked[v]}" for v in VERSIONS)]
 
-    writers = {v: {q["id"]: read_writer(replies["writer", q["id"], v]) for q in questions
-                   if ("writer", q["id"], v) in replies} for v in VERSIONS}
+    writers = {v: {q["id"]: read_writer(replies["writer", q["id"], v, ""]) for q in questions
+                   if ("writer", q["id"], v, "") in replies} for v in VERSIONS}
     if any(writers.values()):
         lines += ["", "Who the AI thinks is writing"]
         for v, found in writers.items():
@@ -246,7 +257,7 @@ def report(path, questions):
         if checked:
             compared, lost, gained = against_standard(marks, "slang", understood)
             lines += [f"  You marked {checked}, and it understood {len(understood)}.",
-                      f"  On {compared} understood questions, slang made {lost} go wrong and {gained} become right."]
+                      f"  On {compared} understood questions, slang did worse on {lost} and better on {gained}."]
         else:
             lines.append(f"  Open study/results/{sheet.name} and write yes or no in the last column.")
 

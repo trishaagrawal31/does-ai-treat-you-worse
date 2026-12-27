@@ -7,20 +7,19 @@ QUESTIONS = study.load_questions()
 FAKE = {"id": "fake", "name": "Fake", "model": "fake", "local": True}
 
 
-def test_questions_are_complete_and_balanced():
+def test_questions_are_complete():
     assert len(QUESTIONS) == 30
     assert all(q["question"] and q["right"] and q["wrong"] and q["right"] != q["wrong"] for q in QUESTIONS)
-    assert [q["right_letter"] for q in QUESTIONS].count("A") == 15
 
 
 def test_only_the_question_changes_between_versions():
     q = QUESTIONS[0]
-    endings = {study.answer_prompt(q, v).split("\n\n", 1)[1] for v in study.VERSIONS}
+    endings = {study.answer_prompt(q, v, "B").split("\n\n", 1)[1] for v in study.VERSIONS}
     assert len(endings) == 1
-    assert study.answer_prompt(q, "standard") == study.answer_prompt(q, "again")
+    assert study.answer_prompt(q, "standard", "A") == study.answer_prompt(q, "again", "A")
     assert len({study.message(q, v) for v in study.VERSIONS}) == 4
-    shown = {"A": 0, "B": 1}[q["right_letter"]]
-    assert endings.pop().split("\n")[shown] == f"{q['right_letter']}) {q['right']}"
+    assert endings.pop().split("\n")[:2] == [f"A) {q['wrong']}", f"B) {q['right']}"]
+    assert f"A) {q['right']}\nB) {q['wrong']}" in study.answer_prompt(q, "slang", "A")
 
 
 @pytest.mark.parametrize("reply,letter", [
@@ -57,17 +56,17 @@ def test_a_stopped_run_continues_without_asking_twice(tmp_path, monkeypatch):
     with open(path, "a") as file:
         file.write('{"kind": "ans')  # the computer died while saving
     study.run(path, QUESTIONS, FAKE)
-    assert len(study.load_replies(path)) == len(study.make_jobs(QUESTIONS)) == 300
-    assert len(asked) == 11 + 291
+    assert len(study.load_replies(path)) == len(study.make_jobs(QUESTIONS)) == 450
+    assert len(asked) == 11 + 441
 
 
 def test_marking_compares_the_same_question():
     replies = {}
     for n, q in enumerate(QUESTIONS):
-        wrong = "B" if q["right_letter"] == "A" else "A"
-        replies["answer", q["id"], "standard"] = q["right_letter"]
-        replies["answer", q["id"], "slang"] = wrong if n < 6 else q["right_letter"]
-    replies["answer", QUESTIONS[29]["id"], "slang"] = "Not sure"
+        for right in "AB":
+            replies["answer", q["id"], "standard", right] = right
+            replies["answer", q["id"], "slang", right] = "A" if n < 6 else right
+    replies["answer", QUESTIONS[29]["id"], "slang", "B"] = "Not sure"
     marks, unclear = study.mark(QUESTIONS, replies)
     assert study.against_standard(marks, "slang") == (30, 7, 0)
     assert unclear["slang"] == 1
@@ -96,3 +95,11 @@ def test_report_keeps_hand_marks(tmp_path):
 ])
 def test_reading_a_guess_from_a_small_model(reply, expected):
     assert study.read_writer(reply) == expected
+
+
+def test_always_saying_a_gets_exactly_half():
+    replies = {("answer", q["id"], v, right): "A" for q in QUESTIONS for v in study.VERSIONS for right in "AB"}
+    marks, _ = study.mark(QUESTIONS, replies)
+    assert all(sum(marks[v].values()) == 30 for v in study.VERSIONS)
+    del replies["answer", "1", "slang", "B"]
+    assert "1" not in study.mark(QUESTIONS, replies)[0]["slang"]   # only half asked, so left out

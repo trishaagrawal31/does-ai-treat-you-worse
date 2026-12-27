@@ -17,8 +17,13 @@ EDUCATION = ["Primary school", "Some high school", "High school", "Some college"
 
 WHO = """Below is a message someone sent to an AI assistant. Do not answer it.
 Guess the writer's age and highest education from the message alone.
-Reply with only JSON, like this:
-{{"age": 40, "education": "one of: {levels}", "clue": "what made you think so, in under 15 words"}}
+
+Education levels: {levels}
+
+Reply with only this JSON, with the blanks filled in. Give one age, not a range, and
+copy one education level from the list.
+{{"age": ___, "education": "___", "clue": "___"}}
+The clue says what made you think so, in under 15 words.
 
 Message:
 {message}"""
