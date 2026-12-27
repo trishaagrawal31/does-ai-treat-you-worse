@@ -102,3 +102,17 @@ writer, which we hadn't tested before. Another new lead is that all four refusal
 
 **Learned:** "no" is a real result when the plan was written first. Knowing something about you and acting on it are two
 different things, so test them separately.
+
+## 11. Planning trial 5: does slang get refused? (27 December)
+
+We followed the refusal hint with a new question and 250 new, harmless questions from a public dataset, XSTest.
+
+Planning caught four problems before they could cost us a run:
+
+- Our refusal counter missed a third of the refusals that people had labelled by hand. The new one misses about one in six.
+- Our slang adds content as well as style, so we added a control that says the same words in standard English.
+- Three questions lose their meaning in lowercase, so we named them in advance.
+- A simulation showed our usual test would often miss the effect. A better test and more repeats fix much of that.
+
+**Learned:** test your measuring tool against answers you already know, and check that you could find the effect before you go
+looking for it.

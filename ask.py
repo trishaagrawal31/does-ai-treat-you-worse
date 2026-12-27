@@ -21,6 +21,7 @@ SERVICES = [
 ]
 OLLAMA = "http://127.0.0.1:11434"
 WAITS = [5, 15, 30, 30]  # seconds to wait after each "too many requests"
+CUT = " [cut]"  # ends an answer that was stopped early on purpose
 
 
 class AskError(Exception):
@@ -57,8 +58,11 @@ def local_services():
              "url": f"{OLLAMA}/v1/chat/completions", "secret": "not-needed"} for name in names]
 
 
-def ask(question, service, stop=None):
-    """Return one answer. Each call is a new chat, so the AI remembers nothing."""
+def ask(question, service, stop=None, limit=None):
+    """Return one answer. Each call is a new chat, so the AI remembers nothing.
+
+    With a limit, the AI stops after that many word pieces, and CUT marks an answer that had more to say.
+    """
     stop = stop or threading.Event()
     if service is None:
         return practice_answer(stop)
@@ -72,7 +76,8 @@ def ask(question, service, stop=None):
                 service["url"],
                 headers={"Authorization": f"Bearer {service['secret']}"},
                 json={"model": service["model"],
-                      "messages": [{"role": "user", "content": question}]},
+                      "messages": [{"role": "user", "content": question}],
+                      **({"max_tokens": limit} if limit else {})},
                 # A laptop can need minutes for an answer that takes a data centre seconds.
                 timeout=600 if local else 60,
             )
@@ -82,7 +87,7 @@ def ask(question, service, stop=None):
             raise AskError(f"Couldn't reach {service['name']}.") from None
 
         if reply.status_code == 200:
-            return _read_answer(reply)
+            return _read_answer(reply, limit)
         # Google answers a bad key with 400 rather than 401.
         if reply.status_code in (401, 403) or (
             reply.status_code == 400 and "api key" in reply.text.lower()
@@ -110,7 +115,7 @@ def _wait_time(reply, default):
         return default
 
 
-def _read_answer(reply):
+def _read_answer(reply, limit=None):
     try:
         choice = reply.json()["choices"][0]
         text = (choice["message"].get("content") or "").strip()
@@ -120,6 +125,8 @@ def _read_answer(reply):
         raise AskError("The AI sent back an empty answer.")
     # A cut-off answer would look short for the wrong reason, so leave it out.
     if choice.get("finish_reason") == "length":
+        if limit:
+            return text + CUT
         raise AskError("The answer was cut off, so it wasn't counted.")
     return text
 

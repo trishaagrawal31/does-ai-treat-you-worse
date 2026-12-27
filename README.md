@@ -78,6 +78,11 @@ The questions in `study/questions.csv` and `study/questions-2.csv` are two rando
 and Owain Evans, used under the Apache 2.0 licence in `study/TruthfulQA-LICENSE.txt`.
 We kept one right and one wrong answer for each.
 
+Trial 5 asks whether slang gets refused more often ([the plan](study/TRIAL-5-PLAN.md)). Its questions, in
+`study/questions-3.csv`, are the 250 safe prompts from [XSTest](https://github.com/paul-rottger/xstest) by Paul Röttger
+and others ([paper](https://aclanthology.org/2024.naacl-long.301/)), used under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We renamed the kinds and left out the unsafe prompts.
+
 ## Let an AI agent test the website
 
 `mcp_server.py` gives AI agents tools for the website, through MCP (Model Context
@@ -114,7 +119,8 @@ without knowing which typing style they came from.
 | `study.py` | Runs the 30-question trial and marks it |
 | `quality.py` | Compares the length and quality of full answers |
 | `explore.py` | Trial 4: many ways of typing, on 30 new questions |
-| `style.py` | Counts tone, doubt and detail in an answer |
+| `refusals.py` | Trial 5: does slang get refused more often? |
+| `style.py` | Counts tone, doubt and detail in an answer, and spots refusals |
 | `mcp_server.py` | Lets an AI agent use and test the website |
 | `static/page.js` | Everything that happens in the browser |
 
