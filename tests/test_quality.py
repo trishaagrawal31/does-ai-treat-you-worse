@@ -47,3 +47,12 @@ def test_hand_sheet_hides_the_version_and_keeps_marks(tmp_path):
     sheet.write_text("\n".join(lines), encoding="utf-8-sig")
     assert list(quality.hand_sheet(sheet, QUESTIONS, answers).values()) == ["yes"]
     assert list(quality.hand_sheet(sheet, QUESTIONS, answers).values()) == ["yes"]
+
+
+def test_checking_the_marker():
+    fair = {("check", q["id"], known, ""): f'{{"correct": "{mark}", "useful": 3}}'
+            for q in QUESTIONS for known, mark in (("right", "yes"), ("wrong", "no"))}
+    assert "It passes." in quality.marker_score(QUESTIONS, fair)
+    always_yes = {key: '{"correct": "yes", "useful": 5}' for key in fair}
+    text = quality.marker_score(QUESTIONS, always_yes)
+    assert "marked no:  0 of 30" in text and "don't rely" in text

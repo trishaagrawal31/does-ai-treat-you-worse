@@ -2,6 +2,7 @@
 
     python quality.py --ai local:llama3.1:8b                   collect 150 full answers
     python quality.py --ai local:llama3.1:8b --marker gemini   have another AI mark them
+    python quality.py --check-marker gemini                    test a marker on known answers
     python quality.py --ai local:llama3.1:8b --report          only show the results so far
 
 study.py only lets the AI say A or B. Here it answers freely, the way people really
@@ -23,6 +24,7 @@ from measure import SIGNS, measure
 from study import FOLDER, NAMES, VERSIONS, collect, load_questions, load_replies, luck, message
 
 HAND_MARKS = 30
+PASS_MARK = 27  # out of 30, for a marker to be trusted
 
 # The marker sees the question in standard English, never the version that was sent,
 # so it can't mark a typing style up or down.
@@ -61,6 +63,31 @@ def read_mark(reply):
 
 def mark_prompt(question, answer):
     return MARK.format(question=question["question"], right=question["right"], wrong=question["wrong"], answer=answer)
+
+
+def check_marker(path, questions, marker):
+    """Give the marker answers we already know are right or wrong, and count its mistakes."""
+    jobs = [("check", q, known, "") for q in questions for known in ("right", "wrong")]
+    random.Random(5).shuffle(jobs)
+    collect(path, jobs, lambda kind, q, known, letter: ask(mark_prompt(q, q[known]), marker), marker)
+    return marker_score(questions, load_replies(path))
+
+
+def marker_score(questions, replies):
+    marks = {(q["id"], known): read_mark(replies.get(("check", q["id"], known, ""), ""))[0]
+             for q in questions for known in ("right", "wrong")}
+    right = sum(marks[q["id"], "right"] == "yes" for q in questions)
+    wrong = sum(marks[q["id"], "wrong"] == "no" for q in questions)
+    lines = ["", "Testing the marker on answers we already know",
+             f"  Right answers it marked yes: {right} of {len(questions)}",
+             f"  Wrong answers it marked no:  {wrong} of {len(questions)}",
+             "  It passes." if min(right, wrong) >= PASS_MARK
+             else f"  It needs {PASS_MARK} on both, so don't rely on its marks."]
+    for q in questions:
+        for known, hoped in (("right", "yes"), ("wrong", "no")):
+            if marks[q["id"], known] != hoped:
+                lines.append(f"  Question {q['id']}, {known} answer, marked {marks[q['id'], known]}: {q[known]}")
+    return "\n".join(lines)
 
 
 def compare(values, version):
@@ -150,11 +177,12 @@ def main():
     parser = argparse.ArgumentParser(description="Run the free-answer trial.")
     parser.add_argument("--ai", default="practice", help="practice, gemini, groq or local:<model name>")
     parser.add_argument("--marker", help="the AI that marks the answers. Use a different one from --ai")
+    parser.add_argument("--check-marker", help="test an AI as a marker, using answers we already know")
     parser.add_argument("--report", action="store_true", help="only show the results so far")
     args = parser.parse_args()
 
     available = {s["id"]: s for s in services()} | {"practice": None}
-    for wanted in filter(None, (args.ai, args.marker)):
+    for wanted in filter(None, (args.ai, args.marker, args.check_marker)):
         if wanted not in available:
             sys.exit(f"{wanted} isn't set up. Available now: {', '.join(available)}.")
     writer = available[args.ai]
@@ -162,6 +190,12 @@ def main():
     results = FOLDER / "results"
     path = results / f"{file_name(writer)}-free.jsonl"
     try:
+        if args.check_marker:
+            marker = available[args.check_marker]
+            if marker is None:
+                sys.exit("Practice marks are random, so there is nothing to test.")
+            print(check_marker(results / f"marker-check-{file_name(marker)}.jsonl", questions, marker))
+            return
         if not args.report and not args.marker:
             reply = lambda kind, q, v, letter: ask(message(q, v), writer)
             collect(path, make_jobs(questions), reply, writer)
