@@ -1,6 +1,6 @@
 # Research plan
 
-Draft, December 2026. Two 30-question trials have been run on one local model: see [the results](study/RESULTS.md).
+Draft, December 2026. Three 30-question trials have been run on one local model: see [the results](study/RESULTS.md).
 
 ## The question
 

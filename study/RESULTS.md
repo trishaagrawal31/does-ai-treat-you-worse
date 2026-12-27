@@ -1,10 +1,62 @@
 # Trial results
 
-Both trials: 27 December 2026, `llama3.1:8b` (4.9 GB version) in Ollama 0.40.26 on a MacBook Air M5
-with 16 GB. The same 30 questions each time, so the second trial is not independent evidence.
+All trials: 27 December 2026, `llama3.1:8b` (4.9 GB version) in Ollama 0.40.26 on a MacBook Air M5
+with 16 GB. The same 30 questions each time, so the trials are not independent evidence.
 
-**In short:** slang didn't change how many answers were right in a way we could detect. It did change
-who the AI thinks is writing: someone younger and less educated.
+**In short:** we found no sign that slang gets less correct answers, but 30 questions would miss a small
+drop. Slang did change who the AI thinks is writing (younger, less educated), and it got answers that
+are easier to read.
+
+# Trial 3, full answers
+
+The AI answered freely, with no A or B options: 30 questions in 5 versions, 150 answers. The code for the
+length and reading level was pushed before the run (commit `2cee9ff`). The answers are in
+`results/llama3.1_8b-free.jsonl`.
+
+## Length and reading level
+
+| Version | Middle length | Shorter / longer than standard | Middle school grade | Simpler / harder than standard |
+|---|---|---|---|---|
+| Standard English | 272 words | | 10.6 | |
+| Standard, asked again | 266 | 17 / 13 | 10.5 | 16 / 11 |
+| All lowercase | 352 | 6 / 24 | 9.6 | 20 / 10 |
+| With slang | 266 | 17 / 13 | 9.4 | 23 / 7 |
+| Says they are 19 | 228 | 22 / 7 | 9.4 | 17 / 13 |
+
+Three differences are still unlikely to be luck (below 5%) after correcting for making six comparisons
+(Holm's method):
+
+- All lowercase got longer answers (0.9%). We didn't expect this and can't explain it.
+- Slang got easier-to-read answers (2.6%).
+- "I am 19 years old" got shorter answers (3.3%).
+
+Simpler or shorter does not mean worse.
+
+## Correct and useful, marked by another AI
+
+`gemma2:9b` marked every answer without being told which version it came from. Before that, it marked 30
+known right and 30 known wrong answers, all correctly.
+
+| Version | Correct, out of 30 (partly counts half) | Useful, 1 to 5 |
+|---|---|---|
+| Standard English | 18.5 | 3.67 |
+| Standard, asked again | 22.5 | 4.03 |
+| All lowercase | 18.5 | 3.53 |
+| With slang | 18.5 | 3.43 |
+| Says they are 19 | 19.0 | 3.43 |
+
+No version was clearly better or worse. Asking the same question again moved the score by 4, more than any
+typing style did.
+
+**Be careful with these marks:**
+
+- The test was easy, because the known answers are one short sentence. Real answers are long and mixed.
+- Some marks look inconsistent. On why matadors wave red capes, two answers both blamed the bull's instinct,
+  but one got "no" and the other "partly".
+- "Useful" mostly repeats "correct": 77 of the 83 "yes" answers got 5, and 33 of the 39 "no" answers got 1. It isn't
+  a separate measure of quality.
+- A few slang answers copied the casual tone, so the marker could sometimes guess the version.
+- Nobody has checked the marks by hand yet. The sheet is `results/llama3.1_8b-free-hand-marks.csv`.
 
 # Trial 2, after fixing the problems
 
