@@ -103,8 +103,17 @@ def load_replies(path):
 
 
 def run(path, questions, service):
+    def reply(kind, q, version, letter):
+        if service is None:
+            return practice_reply(kind, q, letter)
+        return ask(prompt_for(kind, q, version, letter), service)
+    collect(path, make_jobs(questions), reply, service)
+
+
+def collect(path, jobs, get_reply, service):
+    """Do every job that isn't saved yet, saving each reply as it arrives."""
     saved = load_replies(path)
-    todo = [j for j in make_jobs(questions) if (j[0], j[1]["id"], j[2], j[3]) not in saved]
+    todo = [j for j in jobs if (j[0], j[1]["id"], j[2], j[3]) not in saved]
     online = service is not None and not service.get("local")
     print(f"{len(todo)} AI calls to go." + (f" At least {len(todo) * SECONDS_BETWEEN / 60:.0f} minutes." if online else ""))
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -115,8 +124,7 @@ def run(path, questions, service):
         for n, (kind, q, version, letter) in enumerate(todo, 1):
             started = time.monotonic()
             try:
-                reply = (practice_reply(kind, q, letter) if service is None
-                         else ask(prompt_for(kind, q, version, letter), service))
+                reply = get_reply(kind, q, version, letter)
             except StopAsking:
                 raise
             except AskError as problem:
