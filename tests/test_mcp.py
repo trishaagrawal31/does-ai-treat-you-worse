@@ -74,7 +74,7 @@ def test_cancelling_stops_the_questions(tool, monkeypatch):
 
     def slow_answer(question, service, stop):
         asked.append(question)
-        stop.wait(2)
+        stop.wait(1)  # all 15 would take 5 seconds, three at a time
         return "One short answer."
     monkeypatch.setattr(site, "ask", slow_answer)
 
@@ -84,6 +84,6 @@ def test_cancelling_stops_the_questions(tool, monkeypatch):
                 await asyncio.wait_for(client.call_tool("compare_versions", {"question": "Hi there?", "repeats": 5}), 1.5)
             except (TimeoutError, asyncio.TimeoutError):
                 pass
-            await asyncio.sleep(2.5)
+            await asyncio.sleep(5)  # long enough for all 15 if cancelling did nothing
     asyncio.run(give_up_early())
     assert 0 < len(asked) < 15
