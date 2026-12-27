@@ -43,3 +43,11 @@ These can suggest ideas but can't prove anything, because there are many compari
 
 - Hinglish was dropped a few minutes into the run, before anyone had looked at any results. The replies already
   collected for it were removed.
+- Before any full answers were collected, a review of the code led to these additions. The three main tests are
+  unchanged.
+  - A formal check of cause: "im 45" has to change slang answers more than "I am 45" changes standard ones.
+    The same goes for "don't assume". Passing main test 2 or 3 alone isn't enough to claim a cause.
+  - Checks that leave out refusals, leave out lists, and compare with the repeat of standard English.
+  - Three extra versions, collected after the rest: slang a second time, and a sentence that says nothing about the
+    writer ("It is Tuesday today") added to standard English and to slang.
+  - "u, ur, pls" is mostly all lowercase plus "pls", so it should be compared with lowercase.

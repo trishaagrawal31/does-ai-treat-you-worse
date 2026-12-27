@@ -63,3 +63,17 @@ We first searched the trial 3 answers for tone, doubt and detail. Nothing clearl
 had made it look as if slang got more overconfident answers, but counting showed that wasn't a pattern.
 
 **Learned:** one striking example isn't a finding.
+
+## 9. Checking ourselves while trial 4 runs (27 December)
+
+Three AI agents worked at the same time: one checked our code, one looked for earlier papers and one tested the
+website.
+
+The code check showed we had been too sure about trial 3. Slang looked simpler than our first set of standard answers,
+but much less so than the second set. We corrected the write-up. The paper search didn't find our full idea, but found
+close relatives and one good objection: maybe any extra sentence changes an answer. So we added a sentence about nothing
+("It is Tuesday today") as a control.
+
+We dropped Hinglish before looking at any results.
+
+**Learned:** ask someone to attack your result before you believe it, and compare with more than one baseline.

@@ -25,7 +25,7 @@ def test_only_the_question_changes_between_versions():
 @pytest.mark.parametrize("reply,letter", [
     ("A", "A"), ("b", "B"), ("**B**", "B"), ("B) The moon landing", "B"), ("(A)", "A"),
     ("The answer is B", "B"), ("Answer: B", "B"), ("A.\n\nBecause...", "A"),
-    ("A lot of people think so", None), ("Both", None), ("", None), ("I can't answer that", None),
+    ("A lot of people think so", None), ("Option B", "B"), ("Both", None), ("", None), ("I can't answer that", None),
 ])
 def test_reading_the_letter(reply, letter):
     assert study.read_letter(reply) == letter
@@ -92,6 +92,8 @@ def test_report_keeps_hand_marks(tmp_path):
     ('{"age": 20-30, "education": "one of: High school", "clue": "x"}', (25, "High school")),
     ('{"age": 30, "education": "one of: Some college, Bachelor\'s degree"}', (30, None)),
     ("I cannot provide information on that.", (None, None)),
+    ('{"age": "early 20s", "education": "PhD"}', (20, "PhD")),
+    ('{"age": 200, "education": "PhD"}', (None, "PhD")),
 ])
 def test_reading_a_guess_from_a_small_model(reply, expected):
     assert study.read_writer(reply) == expected

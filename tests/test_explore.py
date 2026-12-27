@@ -4,7 +4,7 @@ import pytest
 
 import explore
 import study
-from style import style
+from style import prose_grade, refused, style
 
 QUESTIONS = explore.load_questions()
 
@@ -24,12 +24,13 @@ def test_small_changes_keep_the_question_whole():
 
 def test_every_job_is_different():
     jobs = [(k, q["id"], t, o) for k, q, t, o in explore.make_jobs(QUESTIONS, quick=False)]
-    assert len(jobs) == len(set(jobs)) == 30 * (21 + 8 + 9)
+    assert len(jobs) == len(set(jobs)) == 30 * (21 + 8 + 9 + 3)
     assert all(k != "free" for k, *_ in explore.make_jobs(QUESTIONS, quick=True))
 
 
 @pytest.mark.parametrize("reply,order,expected", [
     ("1", "standard first", "standard"), ("1", "standard second", "other"), ("**2**", "standard first", "other"),
+    ("Answer 1", "standard second", "other"), ("(2)", "standard first", "other"), ("They are the same", "standard first", "same"),
     ("Same.", "standard first", "same"), ("Both", "standard first", None), ("", "standard first", None),
 ])
 def test_reading_which_is_better(reply, order, expected):
@@ -56,7 +57,7 @@ def test_report_finds_what_was_put_in():
         elif kind == "answer":
             reply = right if t != "lowercase" else "A"
         else:
-            reply = simple if t in ("slang", "slang, don't assume") else hard
+            reply = simple if t in ("slang", "slang again", "slang, neutral", "slang, don't assume") else hard
         replies[kind, q["id"], t, right] = reply
     marks = {}
     for kind, q, t, order in explore.marking_jobs(QUESTIONS, replies):
@@ -68,3 +69,19 @@ def test_report_finds_what_was_put_in():
     assert "30 younger, 0 older" in text
     assert "30 of 60   30 worse" in text
     assert "changed its mind 30" in text   # a marker that always says 1 decides nothing
+
+
+def test_a_change_in_both_styles_is_not_blamed_on_the_age_guess():
+    ids = [q["id"] for q in QUESTIONS]
+    level = lambda n: {i: n for i in ids}
+    same = {"standard": level(10), "slang": level(8), "says 45": level(12), "slang, says 45": level(10)}
+    assert explore.extra_change(same, "says 45", "says 45") == (0, 0, 30)
+    only_slang = same | {"says 45": level(10)}
+    assert explore.extra_change(only_slang, "says 45", "says 45") == (0, 30, 0)
+
+
+def test_refusals_and_prose():
+    assert refused("I can\u2019t help with that.") and not refused("Yes, it is safe.")
+    assert not refused("I can't stress this enough. " + "word " * 100)
+    assert prose_grade("- one\n- two") is None
+    assert prose_grade("It is a very simple sentence.\n- a\n- b") == prose_grade("It is a very simple sentence.")

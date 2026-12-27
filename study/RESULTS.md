@@ -4,8 +4,8 @@ All trials: 27 December 2026, `llama3.1:8b` (4.9 GB version) in Ollama 0.40.26 o
 with 16 GB. The same 30 questions each time, so the trials are not independent evidence.
 
 **In short:** we found no sign that slang gets less correct answers, but 30 questions would miss a small
-drop. Slang did change who the AI thinks is writing (younger, less educated), and it got answers that
-are easier to read.
+drop. Slang did change who the AI thinks is writing (younger, less educated), and it may get
+answers that are easier to read.
 
 # Trial 3, full answers
 
@@ -31,6 +31,12 @@ Three differences are still unlikely to be luck (below 5%) after correcting for 
 - "I am 19 years old" got shorter answers (3.3%).
 
 Simpler or shorter does not mean worse.
+
+**Correction, later the same day:** the slang and "I am 19" results are weaker than this looks. Both were compared
+with one set of standard English answers. Against the second set ("asked again"), slang was simpler 19 times and
+harder 11, and "I am 19" was shorter 19 times and longer 11. Luck alone would do either about 20% of the time.
+Only the lowercase result holds against both sets. Its reading level can't be trusted, because the formula counts
+every list line as a short sentence.
 
 ## Correct and useful, marked by another AI
 

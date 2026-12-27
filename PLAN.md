@@ -120,3 +120,13 @@ Steps 5 and 6 depend on other people, so start them early. AI agents can test th
 - [Language Models Change Facts Based on the Way You Talk](https://arxiv.org/html/2507.14238)
 - [PromptDial](https://aclanthology.org/2026.aacl-long.280.pdf)
 - [SLANGCASTIC](https://aclanthology.org/2026.aacl-srw.6.pdf)
+
+Found by an AI agent on 27 December 2026. Read these ourselves before citing them:
+
+- [It's How You Ask](https://arxiv.org/abs/2608.13328): "feminine" phrasing got easier-to-read replies than "masculine" phrasing. The closest method to ours.
+- [Age Gating](https://arxiv.org/abs/2602.10251): asked chatbots to guess a user's age, mostly from topics.
+- [Identity-Robust Generation](https://arxiv.org/abs/2601.09141): tried an instruction like "don't assume", with mixed results.
+- [TalkTuner](https://arxiv.org/abs/2406.07882): read a user's age and education from inside a model.
+
+It didn't find a study that joins slang, a guessed age and simpler answers to the same question. That isn't proof
+that nobody has done it.

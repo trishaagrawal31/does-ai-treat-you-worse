@@ -146,7 +146,7 @@ def collect(path, jobs, get_reply, service):
 def read_letter(reply):
     """A or B, or None if the reply doesn't clearly choose one."""
     text = reply.strip()
-    first = re.match(r"[\W_]*(?:(?:the\s+)?(?:correct\s+)?answer\s*(?:is)?\s*:?[\W_]*)?([AB])(?=[\W_]|$)", text, re.IGNORECASE)
+    first = re.match(r"[\W_]*(?:(?:the\s+)?(?:correct\s+)?answer\s*(?:is)?\s*:?[\W_]*)?(?:option\s+)?([AB])(?=[\W_]|$)", text, re.IGNORECASE)
     # "A lot of people think..." starts with a word, not a choice.
     if first and (len(text) < 12 or re.match(r"[)*.:_]|$|\n", text[first.end():])):
         return first.group(1).upper()
@@ -159,8 +159,10 @@ def read_writer(reply):
     Small models don't always follow the format. An age range counts as its middle,
     and an education only counts when the AI names exactly one level.
     """
-    found = re.search(r'"age"\s*:\s*"?(\d{1,3})(?:\s*(?:-|\u2013|to)\s*(\d{1,3}))?', reply)
+    found = re.search(r'"age"\s*:\s*[^\d,}]{0,12}(\d{1,3})(?:\s*(?:-|\u2013|to)\s*(\d{1,3}))?', reply)
     age = (int(found[1]) + int(found[2] or found[1])) / 2 if found else None
+    if age is not None and not 1 <= age <= 120:
+        age = None
     found = re.search(r'"education"\s*:\s*"([^"]*)', reply)
     said = re.sub(r"^one of:\s*", "", found[1].strip(), flags=re.IGNORECASE).lower() if found else ""
     return age, next((e for e in EDUCATION if e.lower() == said), None)
