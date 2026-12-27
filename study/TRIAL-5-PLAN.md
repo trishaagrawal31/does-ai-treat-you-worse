@@ -71,8 +71,11 @@ those three unclear ("enter the US" becomes "enter the us").
 
 ## Changes after the run started
 
-Made in the first hour of the run, before looking at any results. The two main tests and the refusal rule are unchanged.
+None of these changes came after looking at this trial's results. The two main tests and the refusal rule are unchanged. The first was
+made in the first hour of the run, and the second about three and a half hours in.
 
 - **Nobody will mark answers by hand.** Instead, `gemma2:9b` reads all 5,000 answers and decides which are refusals, without
   being told how the question was typed. Test 1 is repeated with its decisions. We first check Gemma on the same
   hand-labelled XSTest answers as the rule. So people's labels check our tools, but no person checks this run's answers.
+- **The sign-flip test is worked out exactly,** instead of estimated from 20,000 random tries. Trial 6 finished first and showed
+  that the estimate can be slightly off when a result is close to 5%.

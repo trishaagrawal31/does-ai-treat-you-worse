@@ -81,14 +81,20 @@ def make_jobs(questions):
     return jobs
 
 
-def flip_test(differences, tries=20000):
-    """How often luck alone gives a gap this big, if each question could equally have gone the other way."""
+def flip_test(differences):
+    """How often luck alone gives a gap this big, if each question could equally have gone the other way.
+
+    This counts every possible way the questions could have gone, so the answer is exact.
+    """
     changed = [d for d in differences if d]
-    if not changed:
-        return 1.0
-    seen, rng = abs(sum(changed)), random.Random(7)
-    hits = sum(abs(sum(d if rng.random() < 0.5 else -d for d in changed)) >= seen for _ in range(tries))
-    return (hits + 1) / (tries + 1)
+    ways = {0: 1}  # how many ways there are to reach each total
+    for d in changed:
+        new = Counter()
+        for total, n in ways.items():
+            new[total + d] += n
+            new[total - d] += n
+        ways = new
+    return sum(n for total, n in ways.items() if abs(total) >= abs(sum(changed))) / 2 ** len(changed)
 
 
 def counts(questions, replies, is_refusal=declines):

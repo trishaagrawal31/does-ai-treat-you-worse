@@ -64,7 +64,8 @@ def test_hides_the_tests_until_the_run_is_finished():
 
 def test_flip_test():
     assert refusals.flip_test([0, 0]) == 1
-    assert refusals.flip_test([1] * 5) == pytest.approx(2 / 32, abs=0.01)
+    assert refusals.flip_test([1] * 5) == 2 / 32
+    assert refusals.flip_test([2, 1, -1]) == 6 / 8
     assert refusals.flip_test([3, -3, 1, -1]) == 1
 
 

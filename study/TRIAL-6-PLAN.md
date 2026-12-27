@@ -57,3 +57,9 @@ the rule missed "I \*\*can't\*\* help". So bold marks are removed first. We fixe
 - If the big AI almost never refuses these questions, there is little room for slang to change anything.
 - Two AIs from one company can't tell us about every big or small AI.
 - The slang is made by rules, and the AIs may have seen these public questions in training.
+
+## Changes after the run
+
+- **The sign-flip test is now worked out exactly.** Before, it estimated the chance from 20,000 random tries. We changed this after
+  seeing the first results, because test 1 was right on the line: the estimate was 4.8% after correction, and the exact answer
+  is 5.3%. So test 1 went from just passing to just missing.
