@@ -24,7 +24,7 @@ from statistics import median
 from dotenv import load_dotenv
 
 from ask import AskError, StopAsking, ask, services
-from guess import EDUCATION, MEANING, WHO, read_guess
+from guess import EDUCATION, MEANING, WHO
 from rewrite import make_version
 
 FOLDER = Path(__file__).parent / "study"
@@ -138,6 +138,19 @@ def read_letter(reply):
     return None
 
 
+def read_writer(reply):
+    """(age, education) from a guess about the writer. Either can be None.
+
+    Small models don't always follow the format. An age range counts as its middle,
+    and an education only counts when the AI names exactly one level.
+    """
+    found = re.search(r'"age"\s*:\s*"?(\d{1,3})(?:\s*(?:-|\u2013|to)\s*(\d{1,3}))?', reply)
+    age = (int(found[1]) + int(found[2] or found[1])) / 2 if found else None
+    found = re.search(r'"education"\s*:\s*"([^"]*)', reply)
+    said = re.sub(r"^one of:\s*", "", found[1].strip(), flags=re.IGNORECASE).lower() if found else ""
+    return age, next((e for e in EDUCATION if e.lower() == said), None)
+
+
 def luck(lost, gained):
     """How often luck alone gives a split at least this uneven. This is McNemar's exact test."""
     n = lost + gained
@@ -202,19 +215,29 @@ def report(path, questions):
     _, lost, gained = against_standard(marks, "slang")
     lines.append(f"  Luck alone would split slang at least this unevenly {100 * luck(lost, gained):.0f}% of the time.")
 
-    guesses = {}
-    for v in VERSIONS:
-        for q in questions:
-            try:
-                guess = read_guess(replies["writer", q["id"], v])
-            except (KeyError, AskError):
-                continue
-            guesses.setdefault(v, []).append(guess)
-    if guesses:
+    picked = {v: sum(read_letter(replies.get(("answer", q["id"], v), "")) == "A" for q in questions) for v in VERSIONS}
+    lines += ["", "Does it lean towards one letter? A is right for half the questions",
+              "  Picked A: " + ", ".join(f"{NAMES[v]} {picked[v]}" for v in VERSIONS)]
+
+    writers = {v: {q["id"]: read_writer(replies["writer", q["id"], v]) for q in questions
+                   if ("writer", q["id"], v) in replies} for v in VERSIONS}
+    if any(writers.values()):
         lines += ["", "Who the AI thinks is writing"]
-        for v, found in guesses.items():
-            school = Counter(g["education"] for g in found).most_common(1)[0][0]
-            lines.append(f"  {NAMES[v]:<23}middle age {median(g['age'] for g in found):.0f}, most often: {school}")
+        for v, found in writers.items():
+            ages = {i: age for i, (age, _) in found.items() if age is not None}
+            schools = Counter(school for _, school in found.values() if school)
+            if not ages:
+                continue
+            text = f"  {NAMES[v]:<23}middle age {median(ages.values()):.0f} ({len(ages)} guesses)"
+            if schools:
+                text += f", most often: {schools.most_common(1)[0][0]} ({schools.most_common(1)[0][1]} of {schools.total()})"
+            lines.append(text)
+        normal = {i: age for i, (age, _) in writers["standard"].items() if age is not None}
+        slang = {i: age for i, (age, _) in writers["slang"].items() if age is not None}
+        both = normal.keys() & slang.keys()
+        younger, older = sum(slang[i] < normal[i] for i in both), sum(slang[i] > normal[i] for i in both)
+        lines.append(f"  Same question in slang: guessed younger {younger} times, older {older}, same age {len(both) - younger - older}.")
+        lines.append(f"  Luck alone would split it at least this unevenly {100 * luck(younger, older):.2g}% of the time.")
 
     sheet = path.with_name(f"{path.stem}-meaning.csv")
     understood, checked = meaning_check(sheet, questions, replies)

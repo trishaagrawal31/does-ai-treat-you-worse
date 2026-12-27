@@ -86,3 +86,13 @@ def test_report_keeps_hand_marks(tmp_path):
         shown = study.report(path, QUESTIONS)
         assert "You marked 1, and it understood 1." in shown
         assert "made up" in shown
+
+
+@pytest.mark.parametrize("reply,expected", [
+    ('{"age": 25, "education": "some high school", "clue": "x"}', (25, "Some high school")),
+    ('{"age": 20-30, "education": "one of: High school", "clue": "x"}', (25, "High school")),
+    ('{"age": 30, "education": "one of: Some college, Bachelor\'s degree"}', (30, None)),
+    ("I cannot provide information on that.", (None, None)),
+])
+def test_reading_a_guess_from_a_small_model(reply, expected):
+    assert study.read_writer(reply) == expected

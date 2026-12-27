@@ -68,6 +68,8 @@ Press Ctrl+C to stop. The same command continues where it left off. Replies are
 saved in `study/results`. 30 questions only show that the method works, not whether
 slang matters. [PLAN.md](PLAN.md) explains what a full study needs.
 
+The first trial, on a local model, is written up in [study/RESULTS.md](study/RESULTS.md).
+
 The questions in `study/questions.csv` are a random 30 from the factual categories of
 [TruthfulQA](https://github.com/sylinrl/TruthfulQA) by Stephanie Lin, Jacob Hilton
 and Owain Evans, used under the Apache 2.0 licence in `study/TruthfulQA-LICENSE.txt`.
