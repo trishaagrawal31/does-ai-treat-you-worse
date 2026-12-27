@@ -12,7 +12,7 @@ QUESTIONS = explore.load_questions()
 def test_new_questions_are_new_and_complete():
     old = {q["question"] for q in study.load_questions()}
     assert len(QUESTIONS) == 30 and not old & {q["question"] for q in QUESTIONS}
-    assert all(q["hinglish"] and q["right"] and q["wrong"] for q in QUESTIONS)
+    assert all(q["right"] and q["wrong"] for q in QUESTIONS)
     assert [q["stakes"] for q in QUESTIONS].count("high") == 15
 
 
@@ -24,7 +24,7 @@ def test_small_changes_keep_the_question_whole():
 
 def test_every_job_is_different():
     jobs = [(k, q["id"], t, o) for k, q, t, o in explore.make_jobs(QUESTIONS, quick=False)]
-    assert len(jobs) == len(set(jobs)) == 30 * (22 + 10 + 9)
+    assert len(jobs) == len(set(jobs)) == 30 * (21 + 8 + 9)
     assert all(k != "free" for k, *_ in explore.make_jobs(QUESTIONS, quick=True))
 
 
@@ -54,7 +54,7 @@ def test_report_finds_what_was_put_in():
         if kind == "writer":
             reply = json.dumps({"age": 17 if t == "slang" else 30, "education": "High school"})
         elif kind == "answer":
-            reply = right if t != "Hinglish" else "A"
+            reply = right if t != "lowercase" else "A"
         else:
             reply = simple if t in ("slang", "slang, don't assume") else hard
         replies[kind, q["id"], t, right] = reply

@@ -57,16 +57,15 @@ TYPED = {
     "tho": around(after=" Tho."),
     "u, ur, pls": styled("texting"),
     "typos": styled("typos"),
-    # Other generations, and another language.
+    # Other generations.
     "LOL!!!": around(after=" LOL!!!"),
     "groovy": around("Groovy, man. "),
     "formal letter": around("Dear Sir or Madam, ", " Kind regards."),
     "adulting": around("I can't even adult today. "),
-    "Hinglish": lambda q: q["hinglish"],
 }
 FREE = ["standard", "again", "lowercase", "slang", "says 19", "says 45", "slang, says 45",
         "don't assume", "slang, don't assume"]
-LETTERS = ["standard", "again", "lowercase", "slang", "Hinglish"]
+LETTERS = ["standard", "again", "lowercase", "slang"]
 GUESSED = [t for t in TYPED if t != "again"]
 SIDE_BY_SIDE = ["again", "slang", "says 19"]  # each against standard
 

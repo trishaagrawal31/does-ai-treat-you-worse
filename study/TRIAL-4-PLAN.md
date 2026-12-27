@@ -29,14 +29,17 @@ All lowercase gets longer answers. "I am 19 years old" gets shorter ones.
 These can suggest ideas but can't prove anything, because there are many comparisons:
 
 - which single words change the guessed age, and other generations' ways of writing
-- Hinglish (Hindi typed in English letters), on A or B answers and the guessed age
 - tone, doubt, numbers, reasons and warnings
 - high stakes against low stakes
 - which answer holds more of the important information, judged side by side in both orders
 
 ## Known limits
 
-- The slang is made by rules. The Hinglish was written by an AI, and a fluent speaker hasn't checked it.
-- The A or B options stay in English for Hinglish, so that test is easier than a real Hinglish chat.
+- The slang is made by rules.
 - Questions 121 and 130 are close to each other.
 - 30 questions would miss small effects.
+
+## Changes after the run started
+
+- Hinglish was dropped a few minutes into the run, before anyone had looked at any results. The replies already
+  collected for it were removed.
