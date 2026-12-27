@@ -76,6 +76,29 @@ The questions in `study/questions.csv` are a random 30 from the factual categori
 and Owain Evans, used under the Apache 2.0 licence in `study/TruthfulQA-LICENSE.txt`.
 We kept one right and one wrong answer for each.
 
+## Let an AI agent test the website
+
+`mcp_server.py` gives AI agents tools for the website, through MCP (Model Context
+Protocol). Start the website, then open this folder in Claude Code and allow the
+`website` server when it asks. You can then say something like "test the website and
+try to break it". The settings are in `.mcp.json`. On a Mac, change the command there
+to `.venv/bin/python`.
+
+Agents can use practice mode and local models. Online AIs are switched off for them, so a
+busy agent can't use up your daily limit. To allow it, set `ALLOW_ONLINE_AI` to `1`.
+The tools can't see the page, so check how it looks and works in a browser yourself.
+
+## Measure length and quality
+
+`quality.py` asks the 30 questions without the A or B options, so the AI answers in
+full. It compares length and reading level, and a second AI can mark the answers
+without knowing which typing style they came from.
+
+```
+.venv\Scripts\python quality.py --ai gemini
+.venv\Scripts\python quality.py --ai gemini --marker local:llama3.1:8b
+```
+
 ## How it works
 
 | File | Job |
@@ -86,6 +109,8 @@ We kept one right and one wrong answer for each.
 | `measure.py` | Counts words, works out reading level, and decides what is a gap |
 | `app.py` | The web server that joins them together |
 | `study.py` | Runs the 30-question trial and marks it |
+| `quality.py` | Compares the length and quality of full answers |
+| `mcp_server.py` | Lets an AI agent use and test the website |
 | `static/page.js` | Everything that happens in the browser |
 
 Run the tests with `.venv\Scripts\python -m pytest`.

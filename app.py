@@ -26,6 +26,11 @@ def bad_request(message):
     return jsonify(error=message), 400
 
 
+@app.errorhandler(413)
+def too_large(_):
+    return jsonify(error="That is too much text."), 413
+
+
 def read_json():
     data = request.get_json(silent=True)
     return data if isinstance(data, dict) else {}
@@ -46,6 +51,16 @@ def describe(service):
         "id": service["id"], "model": service["model"], "local": local,
         "label": f"{service['model']}, " + ("on this computer" if local else service["name"]),
     }
+
+
+@app.get("/api/options")
+def options():
+    """The typing styles and AIs on offer, for programs that can't read the page."""
+    return jsonify(
+        styles=[{"id": key, "name": name} for _, group in style_choices() for key, name in group],
+        ais=[*(describe(s) for s in services()),
+             {"id": "practice", "model": None, "local": True, "label": "Practice, made-up answers"}],
+    )
 
 
 @app.post("/api/rewrite")
@@ -71,7 +86,8 @@ def ask_all():
         return bad_request("Fill in all three versions first.")
     if any(len(v) > MAX_QUESTION + 100 for v in versions):
         return bad_request(f"Keep each version under {MAX_QUESTION} characters.")
-    if repeats not in REPEATS:
+    # 3.0 == 3 in Python, but only a whole number can be counted up to.
+    if type(repeats) is not int or repeats not in REPEATS:
         return bad_request("Choose 3 or 5 answers each.")
     try:
         service = chosen_service(data)

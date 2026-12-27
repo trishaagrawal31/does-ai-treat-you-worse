@@ -147,6 +147,8 @@ def make_version(question, style):
     if style in ("original", "same", "own"):
         return question
     if style in WRITING_STYLES:
+        if not re.search(r"\w", question):
+            return question  # no words to restyle
         return WRITING_STYLES[style][1](question)
     if style in SENTENCE_BACKGROUNDS:
         return f"{SENTENCE_BACKGROUNDS[style][1]} {question}"

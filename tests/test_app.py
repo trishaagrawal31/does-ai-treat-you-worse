@@ -239,3 +239,19 @@ def test_unknown_ai_is_refused_instead_of_using_another(client):
     assert client.post("/api/ask", json=body).status_code == 400
     assert client.post("/api/ask", json={**body, "ai": "local:gone"}).status_code == 400
     assert client.post("/api/guess", json={"text": "hi", "ai": "local:gone"}).status_code == 400
+
+
+# Found by testing the website through mcp_server.py.
+def test_repeats_must_be_a_whole_number():
+    body = {"versions": ["a", "b", "c"], "repeats": 3.0, "ai": "practice"}
+    assert site.app.test_client().post("/api/ask", json=body).status_code == 400
+
+
+def test_too_much_text_gets_a_readable_error():
+    reply = site.app.test_client().post("/api/guess", json={"text": "x" * 30_000, "ai": "practice"})
+    assert reply.status_code == 413 and "too much" in reply.get_json()["error"]
+
+
+def test_text_without_words_is_left_alone():
+    assert make_version("?", "slang") == "?"
+    assert make_version("", "texting") == ""
