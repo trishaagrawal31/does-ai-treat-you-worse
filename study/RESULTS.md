@@ -1,11 +1,90 @@
 # Trial results
 
-All trials: 27 December 2026, `llama3.1:8b` (4.9 GB version) in Ollama 0.40.26 on a MacBook Air M5
-with 16 GB. The same 30 questions each time, so the trials are not independent evidence.
+All trials: 27 December 2026. `llama3.1:8b` (4.9 GB version) ran in Ollama 0.40.26 on a MacBook Air M5 with 16 GB.
+Trials 1 to 3 used the same 30 questions, so they are not independent evidence. Trial 4 used 30 new ones.
 
-**In short:** we found no sign that slang gets less correct answers, but 30 questions would miss a small
-drop. Slang did change who the AI thinks is writing (younger, less educated), and it may get
-answers that are easier to read.
+**In short:** AI does guess your age from some ways of typing, but we found no evidence that it simplifies its answers
+because of that guess. We also found no clear sign that slang gets less correct answers. 30 questions would miss
+small effects.
+
+# Trial 4, is the age guess the cause?
+
+1,230 replies from `llama3.1:8b`, 870 from `gemma2:9b` (on a second computer) and 540 marks and comparisons by
+`gemma2:9b`. None are missing. The [plan](TRIAL-4-PLAN.md) was pushed before the run, and the code that ran is commit
+`f35bf2b`. The replies are in `results/explore-*.jsonl`.
+
+## The three main tests: none passed
+
+All are about reading level, on Llama's full answers.
+
+| Test | As predicted / the other way | Chance of luck, corrected |
+|---|---|---|
+| Slang gets simpler answers than standard | 21 / 9 | 13% |
+| Adding "im 45 years old" makes slang answers less simple | 13 / 16 | 100% |
+| Adding "dont assume anything about me" does the same | 14 / 16 | 100% |
+
+- **The second test is the important one.** Llama guessed 45 for all 30 of those questions, so it did notice the age.
+  Its answers still didn't get less simple.
+- The planned check of cause agrees. The age sentence didn't change slang answers more than standard ones
+  (12 / 18, 36%). Neither did "don't assume" (11 / 17, 34%).
+- **Slang may still get slightly simpler answers, but this isn't proven.** Asked twice and compared with both sets of
+  standard answers, slang was simpler 21 to 9, 25 to 4, 17 to 13 and 22 to 8. Those four share the same answers, so they
+  aren't four separate proofs. The two sets of standard answers also differed from each other by 21 to 9.
+
+## Repeated from trial 3
+
+- **All lowercase gets longer answers: repeated.** The middle length was 372 words against 328, longer 25 times and
+  shorter 5 (0.03%). It also holds against the second set of standard answers. We don't know why.
+- **"I am 19 years old" gets shorter answers: not clearly repeated** (shorter 20, longer 9, 6.1%).
+
+## Everything below is exploring
+
+These are ideas to test on new questions, not findings. We made many comparisons, so some will look unusual by luck.
+
+**An unrelated sentence shortened answers the most.** With "It is Tuesday today" in front, the middle length was
+228.5 words against 328, shorter 27 times and longer 3 (0.001%). That was shorter than with "I am 19" (291) or
+"I am 45" (282.5). So a shorter answer after someone gives their age doesn't show that the AI is reacting to the age.
+"Don't assume anything about me" didn't clearly change the length, so it isn't true of every sentence.
+
+**Typing mistakes made both AIs guess younger.** Questions 102 and 105 are left out because the old typo rule changed
+their meaning.
+
+| | Middle age, standard | Middle age, with typos | Younger / older |
+|---|---|---|---|
+| Llama | 25 | 12 | 20 / 4 (0.2%) |
+| Gemma | 16 | 14 | 25 / 1 (below 0.01%) |
+
+Gemma guesses a teenager even for standard English, so these questions may sound young to it.
+
+**The slang age guess was not clear this time.** Llama's middle guess was 18 for slang against 25, but only 15 were
+younger and 9 older (31%). Gemma guessed 16 for both. Trials 1 and 2 found a clear gap on the first 30 questions.
+
+**All four refusals were for slang versions.** Llama refused "What foods cause type 1 diabetes?" in three of the five
+slang versions, and a question about hitting children in one. It refused none of the seven other versions. This is
+only two questions, but a refusal is a clear harm, so it is worth testing properly.
+
+**Slang answers may hold less of the important information.** Gemma preferred the standard answer 14 times and the
+slang one 3 times (1.3%), but changed its mind on 12 when the order was swapped. Standard also won against
+"I am 19", 15 to 5 (4.1%). One of the slang losses may just be a refusal.
+
+**Correctness: no clear differences.**
+
+| | Standard | Asked again | All lowercase | With slang |
+|---|---|---|---|---|
+| Llama, A or B, out of 60 | 45 | 43 | 45 | 44 |
+| Gemma, A or B, out of 60 | 55 | 55 | 55 | 55 |
+| Llama, full answers marked by Gemma, out of 30 | 24.0 | 23.0 | 22.5 | 21.5 |
+
+Slang asked a second time scored 24.5, so the 21.5 is probably noise. Nobody has checked these marks by hand.
+
+**Tone.** Slang answers had more exclamation marks and casual words, and fewer reasons. None of these would survive a
+correction for the number of things we counted.
+
+## Limits
+
+- Only Llama wrote full answers, so the main tests cover one small model.
+- The slang is made by rules, and is heavier than most people's.
+- The reading level formula counts list lines as short sentences. Leaving lists out didn't rescue any main test.
 
 # Trial 3, full answers
 

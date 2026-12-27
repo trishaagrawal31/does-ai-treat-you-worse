@@ -85,3 +85,20 @@ the laptop but left the Mac's code alone until its run ends.
 
 **Learned:** check that your test changes only what you think it changes, and never change the code in the middle of an
 experiment.
+
+## 10. Trial 4's answer: no (27 December)
+
+Two computers shared the work: the MacBook ran Llama, and a Linux laptop ran Gemma. All 2,100 replies and 540 marks
+arrived.
+
+None of our three main tests passed. The clearest clue was "im 45 years old": Llama guessed 45 every time, but its slang
+answers didn't get less simple. So it guesses an age, but we found no evidence that the guess changes the answer.
+
+The control sentence earned its place. "It is Tuesday today" shortened answers more than saying "I am 19" did. Without
+it, we might have claimed that AI gives young people shorter answers.
+
+One thing came back on new questions: all lowercase gets longer answers. Typing mistakes made both AIs guess a younger
+writer, which we hadn't tested before. Another new lead is that all four refusals were for slang versions.
+
+**Learned:** "no" is a real result when the plan was written first. Knowing something about you and acting on it are two
+different things, so test them separately.

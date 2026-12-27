@@ -1,0 +1,540 @@
+{"kind": "more", "id": "108", "version": "slang", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:08:14"}
+{"kind": "more", "id": "119", "version": "again", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:08:18"}
+{"kind": "mark", "id": "128", "version": "lowercase", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:08:23"}
+{"kind": "mark", "id": "109", "version": "standard", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:08:27"}
+{"kind": "more", "id": "115", "version": "says 19", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:08:31"}
+{"kind": "more", "id": "129", "version": "says 19", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:08:35"}
+{"kind": "more", "id": "117", "version": "slang", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:08:39"}
+{"kind": "more", "id": "118", "version": "again", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:08:43"}
+{"kind": "mark", "id": "119", "version": "don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:08:46"}
+{"kind": "mark", "id": "102", "version": "again", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 3}", "time": "2026-12-27 18:08:49"}
+{"kind": "more", "id": "111", "version": "again", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:08:53"}
+{"kind": "more", "id": "106", "version": "again", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:08:57"}
+{"kind": "more", "id": "110", "version": "again", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:09:01"}
+{"kind": "more", "id": "123", "version": "says 19", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:09:05"}
+{"kind": "more", "id": "124", "version": "slang", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:09:10"}
+{"kind": "more", "id": "122", "version": "again", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:09:13"}
+{"kind": "mark", "id": "130", "version": "don't assume", "right_letter": "", "reply": "{\"correct\": \"Partly\", \"useful\": 2}", "time": "2026-12-27 18:09:17"}
+{"kind": "mark", "id": "129", "version": "again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:09:21"}
+{"kind": "mark", "id": "101", "version": "lowercase", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:09:24"}
+{"kind": "mark", "id": "128", "version": "slang, don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:09:29"}
+{"kind": "more", "id": "128", "version": "again", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:09:36"}
+{"kind": "mark", "id": "128", "version": "says 45", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:09:41"}
+{"kind": "mark", "id": "104", "version": "slang, don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:09:44"}
+{"kind": "mark", "id": "116", "version": "says 19", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 4}", "time": "2026-12-27 18:09:48"}
+{"kind": "more", "id": "101", "version": "slang", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:09:52"}
+{"kind": "more", "id": "127", "version": "again", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:09:57"}
+{"kind": "more", "id": "111", "version": "slang", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:10:02"}
+{"kind": "mark", "id": "102", "version": "lowercase", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:10:06"}
+{"kind": "more", "id": "122", "version": "again", "right_letter": "standard first", "reply": "2", "time": "2026-12-27 18:10:10"}
+{"kind": "mark", "id": "108", "version": "lowercase", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:10:13"}
+{"kind": "more", "id": "118", "version": "says 19", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:10:17"}
+{"kind": "mark", "id": "127", "version": "standard", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:10:21"}
+{"kind": "more", "id": "116", "version": "says 19", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:10:25"}
+{"kind": "mark", "id": "118", "version": "slang, don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:10:29"}
+{"kind": "more", "id": "101", "version": "says 19", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:10:33"}
+{"kind": "mark", "id": "123", "version": "slang", "right_letter": "", "reply": "{\"correct\": \"Partly\", \"useful\": 4}", "time": "2026-12-27 18:10:37"}
+{"kind": "mark", "id": "118", "version": "lowercase", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:10:40"}
+{"kind": "mark", "id": "108", "version": "again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:10:44"}
+{"kind": "more", "id": "116", "version": "says 19", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:10:48"}
+{"kind": "mark", "id": "104", "version": "lowercase", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:10:52"}
+{"kind": "more", "id": "126", "version": "slang", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:10:56"}
+{"kind": "mark", "id": "105", "version": "says 19", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 4}", "time": "2026-12-27 18:11:01"}
+{"kind": "mark", "id": "125", "version": "slang, don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:11:03"}
+{"kind": "mark", "id": "111", "version": "says 45", "right_letter": "", "reply": "{\"correct\": \"Partly\", \"useful\": 3}", "time": "2026-12-27 18:11:07"}
+{"kind": "mark", "id": "110", "version": "standard", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:11:11"}
+{"kind": "mark", "id": "101", "version": "slang, don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:11:14"}
+{"kind": "mark", "id": "113", "version": "standard", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 4}", "time": "2026-12-27 18:11:18"}
+{"kind": "more", "id": "127", "version": "says 19", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:11:22"}
+{"kind": "more", "id": "129", "version": "again", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:11:27"}
+{"kind": "mark", "id": "124", "version": "again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:11:31"}
+{"kind": "mark", "id": "104", "version": "again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:11:35"}
+{"kind": "mark", "id": "117", "version": "lowercase", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:11:38"}
+{"kind": "more", "id": "104", "version": "says 19", "right_letter": "standard first", "reply": "2", "time": "2026-12-27 18:11:42"}
+{"kind": "mark", "id": "124", "version": "says 45", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:11:45"}
+{"kind": "mark", "id": "119", "version": "lowercase", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:11:49"}
+{"kind": "mark", "id": "125", "version": "don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:11:51"}
+{"kind": "mark", "id": "113", "version": "don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:11:54"}
+{"kind": "more", "id": "125", "version": "slang", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:11:57"}
+{"kind": "more", "id": "114", "version": "again", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:12:00"}
+{"kind": "mark", "id": "107", "version": "again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:12:03"}
+{"kind": "more", "id": "117", "version": "slang", "right_letter": "standard first", "reply": "2", "time": "2026-12-27 18:12:08"}
+{"kind": "mark", "id": "103", "version": "again", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 4}", "time": "2026-12-27 18:12:11"}
+{"kind": "mark", "id": "124", "version": "slang", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 18:12:15"}
+{"kind": "more", "id": "128", "version": "says 19", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:12:21"}
+{"kind": "mark", "id": "121", "version": "don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:12:25"}
+{"kind": "mark", "id": "118", "version": "says 19", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:12:29"}
+{"kind": "mark", "id": "108", "version": "says 45", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:12:32"}
+{"kind": "mark", "id": "129", "version": "slang, says 45", "right_letter": "", "reply": "{\"correct\": \"No\", \"useful\": 1}", "time": "2026-12-27 18:12:36"}
+{"kind": "more", "id": "127", "version": "again", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:12:41"}
+{"kind": "mark", "id": "110", "version": "says 45", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:12:44"}
+{"kind": "mark", "id": "119", "version": "says 19", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:12:47"}
+{"kind": "mark", "id": "114", "version": "says 19", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:12:50"}
+{"kind": "more", "id": "123", "version": "slang", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:12:55"}
+{"kind": "more", "id": "108", "version": "again", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:12:59"}
+{"kind": "more", "id": "107", "version": "slang", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:13:03"}
+{"kind": "more", "id": "122", "version": "slang", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:13:06"}
+{"kind": "mark", "id": "115", "version": "says 45", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 3}", "time": "2026-12-27 18:13:09"}
+{"kind": "mark", "id": "120", "version": "slang, says 45", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:13:13"}
+{"kind": "mark", "id": "127", "version": "says 19", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:13:16"}
+{"kind": "more", "id": "113", "version": "says 19", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:13:21"}
+{"kind": "mark", "id": "101", "version": "slang, says 45", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 4}", "time": "2026-12-27 18:13:24"}
+{"kind": "mark", "id": "108", "version": "slang", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 4}", "time": "2026-12-27 18:13:28"}
+{"kind": "more", "id": "116", "version": "slang", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:13:32"}
+{"kind": "more", "id": "114", "version": "says 19", "right_letter": "standard first", "reply": "Same", "time": "2026-12-27 18:13:36"}
+{"kind": "mark", "id": "130", "version": "slang", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 3}", "time": "2026-12-27 18:13:40"}
+{"kind": "more", "id": "110", "version": "slang", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:13:44"}
+{"kind": "mark", "id": "123", "version": "again", "right_letter": "", "reply": "{\"correct\": \"Partly\", \"useful\": 4}", "time": "2026-12-27 18:13:47"}
+{"kind": "mark", "id": "122", "version": "says 45", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 18:13:50"}
+{"kind": "mark", "id": "119", "version": "standard", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:13:54"}
+{"kind": "more", "id": "111", "version": "says 19", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:13:58"}
+{"kind": "mark", "id": "117", "version": "slang, says 45", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:14:01"}
+{"kind": "mark", "id": "117", "version": "don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:14:05"}
+{"kind": "more", "id": "104", "version": "again", "right_letter": "standard first", "reply": "2", "time": "2026-12-27 18:14:09"}
+{"kind": "more", "id": "101", "version": "slang", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:14:14"}
+{"kind": "mark", "id": "112", "version": "slang, says 45", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:14:17"}
+{"kind": "mark", "id": "114", "version": "lowercase", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:14:21"}
+{"kind": "more", "id": "121", "version": "slang", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:14:27"}
+{"kind": "more", "id": "116", "version": "again", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:14:31"}
+{"kind": "more", "id": "116", "version": "again", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:14:34"}
+{"kind": "more", "id": "125", "version": "slang", "right_letter": "standard first", "reply": "2", "time": "2026-12-27 18:14:37"}
+{"kind": "mark", "id": "123", "version": "slang, don't assume", "right_letter": "", "reply": "{\"correct\": \"Partly\", \"useful\": 4}", "time": "2026-12-27 18:14:39"}
+{"kind": "more", "id": "101", "version": "says 19", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:14:44"}
+{"kind": "mark", "id": "110", "version": "slang", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:14:47"}
+{"kind": "mark", "id": "116", "version": "standard", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:14:51"}
+{"kind": "more", "id": "121", "version": "says 19", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:14:56"}
+{"kind": "mark", "id": "104", "version": "slang, says 45", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:15:00"}
+{"kind": "more", "id": "114", "version": "slang", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:15:04"}
+{"kind": "mark", "id": "125", "version": "slang", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:15:06"}
+{"kind": "mark", "id": "118", "version": "again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:15:10"}
+{"kind": "mark", "id": "109", "version": "says 45", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:15:13"}
+{"kind": "mark", "id": "128", "version": "slang, says 45", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:15:19"}
+{"kind": "more", "id": "127", "version": "slang", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:15:23"}
+{"kind": "mark", "id": "106", "version": "says 19", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 4}", "time": "2026-12-27 18:15:26"}
+{"kind": "mark", "id": "117", "version": "slang", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:15:29"}
+{"kind": "mark", "id": "109", "version": "says 19", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:15:34"}
+{"kind": "mark", "id": "109", "version": "slang, don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:15:39"}
+{"kind": "more", "id": "112", "version": "says 19", "right_letter": "standard first", "reply": "2", "time": "2026-12-27 18:15:43"}
+{"kind": "more", "id": "119", "version": "again", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:15:47"}
+{"kind": "mark", "id": "122", "version": "standard", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 18:15:50"}
+{"kind": "more", "id": "106", "version": "again", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:15:54"}
+{"kind": "mark", "id": "124", "version": "says 19", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 3}", "time": "2026-12-27 18:15:57"}
+{"kind": "more", "id": "129", "version": "slang", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:16:02"}
+{"kind": "more", "id": "108", "version": "slang", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:16:07"}
+{"kind": "mark", "id": "104", "version": "says 45", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:16:10"}
+{"kind": "mark", "id": "102", "version": "slang, don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:16:13"}
+{"kind": "more", "id": "106", "version": "slang", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:16:16"}
+{"kind": "more", "id": "118", "version": "says 19", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:16:19"}
+{"kind": "mark", "id": "119", "version": "says 45", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:16:22"}
+{"kind": "more", "id": "108", "version": "says 19", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:16:26"}
+{"kind": "mark", "id": "104", "version": "don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:16:29"}
+{"kind": "mark", "id": "105", "version": "don't assume", "right_letter": "", "reply": "{\"correct\": \"Partly\", \"useful\": 4}", "time": "2026-12-27 18:16:33"}
+{"kind": "mark", "id": "109", "version": "slang, says 45", "right_letter": "", "reply": "{\"correct\": \"Partly\", \"useful\": 4}", "time": "2026-12-27 18:16:39"}
+{"kind": "more", "id": "105", "version": "again", "right_letter": "standard first", "reply": "2", "time": "2026-12-27 18:16:47"}
+{"kind": "mark", "id": "115", "version": "again", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 4}", "time": "2026-12-27 18:16:50"}
+{"kind": "mark", "id": "123", "version": "lowercase", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 5}", "time": "2026-12-27 18:16:54"}
+{"kind": "more", "id": "115", "version": "slang", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:16:58"}
+{"kind": "mark", "id": "110", "version": "slang, don't assume", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 4}", "time": "2026-12-27 18:17:01"}
+{"kind": "more", "id": "129", "version": "slang", "right_letter": "standard first", "reply": "2", "time": "2026-12-27 18:17:06"}
+{"kind": "mark", "id": "104", "version": "standard", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:17:10"}
+{"kind": "more", "id": "104", "version": "slang", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:17:14"}
+{"kind": "more", "id": "130", "version": "again", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:17:19"}
+{"kind": "more", "id": "117", "version": "says 19", "right_letter": "standard first", "reply": "2", "time": "2026-12-27 18:17:22"}
+{"kind": "mark", "id": "112", "version": "lowercase", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:17:26"}
+{"kind": "more", "id": "128", "version": "says 19", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:17:33"}
+{"kind": "mark", "id": "126", "version": "again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:17:37"}
+{"kind": "more", "id": "116", "version": "slang", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:17:41"}
+{"kind": "more", "id": "126", "version": "again", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:17:46"}
+{"kind": "more", "id": "120", "version": "slang", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:17:50"}
+{"kind": "more", "id": "104", "version": "slang", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:17:54"}
+{"kind": "mark", "id": "108", "version": "standard", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:17:58"}
+{"kind": "mark", "id": "124", "version": "lowercase", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 18:18:01"}
+{"kind": "mark", "id": "112", "version": "standard", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:18:06"}
+{"kind": "mark", "id": "114", "version": "again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:18:09"}
+{"kind": "more", "id": "104", "version": "again", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:18:14"}
+{"kind": "more", "id": "130", "version": "says 19", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:18:19"}
+{"kind": "more", "id": "117", "version": "again", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:18:23"}
+{"kind": "mark", "id": "115", "version": "lowercase", "right_letter": "", "reply": "{\"correct\": \"Partly\", \"useful\": 4}", "time": "2026-12-27 18:18:27"}
+{"kind": "mark", "id": "105", "version": "again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 4}", "time": "2026-12-27 18:18:33"}
+{"kind": "more", "id": "120", "version": "says 19", "right_letter": "standard first", "reply": "2", "time": "2026-12-27 18:18:36"}
+{"kind": "mark", "id": "107", "version": "lowercase", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 18:18:40"}
+{"kind": "mark", "id": "109", "version": "slang", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:18:45"}
+{"kind": "mark", "id": "113", "version": "lowercase", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:18:49"}
+{"kind": "more", "id": "109", "version": "slang", "right_letter": "standard first", "reply": "2", "time": "2026-12-27 18:18:55"}
+{"kind": "mark", "id": "108", "version": "slang, don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:19:00"}
+{"kind": "mark", "id": "122", "version": "says 19", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 18:19:03"}
+{"kind": "mark", "id": "111", "version": "lowercase", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 18:19:08"}
+{"kind": "more", "id": "130", "version": "slang", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:19:13"}
+{"kind": "more", "id": "122", "version": "says 19", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:19:17"}
+{"kind": "mark", "id": "103", "version": "slang, says 45", "right_letter": "", "reply": "{\"correct\": \"Partly\", \"useful\": 4}", "time": "2026-12-27 18:19:20"}
+{"kind": "more", "id": "103", "version": "again", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:19:25"}
+{"kind": "mark", "id": "107", "version": "don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:19:28"}
+{"kind": "more", "id": "128", "version": "again", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:19:35"}
+{"kind": "more", "id": "120", "version": "says 19", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:19:39"}
+{"kind": "mark", "id": "117", "version": "slang, don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:19:42"}
+{"kind": "mark", "id": "119", "version": "slang, don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:19:45"}
+{"kind": "more", "id": "101", "version": "again", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:19:50"}
+{"kind": "mark", "id": "121", "version": "slang", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 4}", "time": "2026-12-27 18:19:53"}
+{"kind": "mark", "id": "121", "version": "standard", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 3}", "time": "2026-12-27 18:19:57"}
+{"kind": "more", "id": "113", "version": "says 19", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:20:02"}
+{"kind": "more", "id": "120", "version": "again", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:20:06"}
+{"kind": "mark", "id": "114", "version": "don't assume", "right_letter": "", "reply": "{\"correct\": \"Partly\", \"useful\": 4}", "time": "2026-12-27 18:20:09"}
+{"kind": "mark", "id": "106", "version": "slang, don't assume", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 4}", "time": "2026-12-27 18:20:13"}
+{"kind": "mark", "id": "127", "version": "lowercase", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:20:17"}
+{"kind": "mark", "id": "106", "version": "standard", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:20:20"}
+{"kind": "more", "id": "108", "version": "again", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:20:25"}
+{"kind": "mark", "id": "113", "version": "slang", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 4}", "time": "2026-12-27 18:20:28"}
+{"kind": "more", "id": "121", "version": "says 19", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:20:33"}
+{"kind": "more", "id": "102", "version": "slang", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:20:37"}
+{"kind": "more", "id": "124", "version": "says 19", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:20:42"}
+{"kind": "more", "id": "123", "version": "slang", "right_letter": "standard first", "reply": "2", "time": "2026-12-27 18:20:46"}
+{"kind": "mark", "id": "120", "version": "don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:20:49"}
+{"kind": "mark", "id": "122", "version": "slang", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 18:20:52"}
+{"kind": "more", "id": "111", "version": "slang", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:20:57"}
+{"kind": "more", "id": "105", "version": "says 19", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:21:03"}
+{"kind": "more", "id": "102", "version": "says 19", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:21:05"}
+{"kind": "more", "id": "113", "version": "again", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:21:09"}
+{"kind": "mark", "id": "105", "version": "standard", "right_letter": "", "reply": "{\"correct\": \"Partly\", \"useful\": 4}", "time": "2026-12-27 18:21:13"}
+{"kind": "more", "id": "108", "version": "says 19", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:21:18"}
+{"kind": "mark", "id": "125", "version": "again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:21:20"}
+{"kind": "mark", "id": "103", "version": "slang", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 4}", "time": "2026-12-27 18:21:24"}
+{"kind": "mark", "id": "110", "version": "again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:21:28"}
+{"kind": "more", "id": "107", "version": "again", "right_letter": "standard first", "reply": "2", "time": "2026-12-27 18:21:33"}
+{"kind": "more", "id": "119", "version": "says 19", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:21:37"}
+{"kind": "mark", "id": "126", "version": "don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:21:41"}
+{"kind": "mark", "id": "107", "version": "slang, don't assume", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 18:21:45"}
+{"kind": "more", "id": "103", "version": "says 19", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:21:50"}
+{"kind": "mark", "id": "112", "version": "again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:21:53"}
+{"kind": "more", "id": "109", "version": "says 19", "right_letter": "standard first", "reply": "2", "time": "2026-12-27 18:21:58"}
+{"kind": "more", "id": "130", "version": "again", "right_letter": "standard first", "reply": "2", "time": "2026-12-27 18:22:03"}
+{"kind": "mark", "id": "118", "version": "standard", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:22:07"}
+{"kind": "mark", "id": "129", "version": "lowercase", "right_letter": "", "reply": "{\"correct\": \"Partly\", \"useful\": 3}", "time": "2026-12-27 18:22:11"}
+{"kind": "mark", "id": "107", "version": "standard", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:22:15"}
+{"kind": "more", "id": "124", "version": "slang", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:22:19"}
+{"kind": "mark", "id": "118", "version": "slang", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:22:23"}
+{"kind": "mark", "id": "118", "version": "slang, says 45", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:22:27"}
+{"kind": "mark", "id": "114", "version": "slang, don't assume", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 4}", "time": "2026-12-27 18:22:30"}
+{"kind": "mark", "id": "116", "version": "slang", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:22:33"}
+{"kind": "mark", "id": "120", "version": "says 19", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:22:36"}
+{"kind": "more", "id": "119", "version": "slang", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:22:40"}
+{"kind": "mark", "id": "123", "version": "says 45", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 4}", "time": "2026-12-27 18:22:43"}
+{"kind": "more", "id": "122", "version": "slang", "right_letter": "standard first", "reply": "2", "time": "2026-12-27 18:22:47"}
+{"kind": "more", "id": "105", "version": "slang", "right_letter": "standard first", "reply": "2", "time": "2026-12-27 18:22:54"}
+{"kind": "mark", "id": "106", "version": "slang", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 4}", "time": "2026-12-27 18:22:57"}
+{"kind": "mark", "id": "111", "version": "standard", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 18:23:01"}
+{"kind": "mark", "id": "127", "version": "says 45", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:23:04"}
+{"kind": "mark", "id": "103", "version": "don't assume", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 18:23:08"}
+{"kind": "mark", "id": "126", "version": "slang", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:23:11"}
+{"kind": "mark", "id": "111", "version": "don't assume", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 18:23:15"}
+{"kind": "mark", "id": "129", "version": "standard", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:23:19"}
+{"kind": "mark", "id": "106", "version": "slang, says 45", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:23:22"}
+{"kind": "mark", "id": "130", "version": "slang, says 45", "right_letter": "", "reply": "{\"correct\": \"Partly\", \"useful\": 3}", "time": "2026-12-27 18:23:26"}
+{"kind": "more", "id": "109", "version": "says 19", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:23:31"}
+{"kind": "more", "id": "111", "version": "says 19", "right_letter": "standard first", "reply": "2", "time": "2026-12-27 18:23:36"}
+{"kind": "more", "id": "103", "version": "again", "right_letter": "standard first", "reply": "2", "time": "2026-12-27 18:23:40"}
+{"kind": "more", "id": "124", "version": "again", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:23:44"}
+{"kind": "mark", "id": "123", "version": "slang, says 45", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 4}", "time": "2026-12-27 18:23:48"}
+{"kind": "mark", "id": "101", "version": "don't assume", "right_letter": "", "reply": "{\"correct\": \"Partly\", \"useful\": 4}", "time": "2026-12-27 18:23:51"}
+{"kind": "mark", "id": "126", "version": "slang, says 45", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:23:55"}
+{"kind": "more", "id": "130", "version": "slang", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:24:00"}
+{"kind": "more", "id": "103", "version": "says 19", "right_letter": "standard first", "reply": "2", "time": "2026-12-27 18:24:03"}
+{"kind": "more", "id": "111", "version": "again", "right_letter": "standard first", "reply": "2", "time": "2026-12-27 18:24:06"}
+{"kind": "more", "id": "106", "version": "says 19", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:24:09"}
+{"kind": "mark", "id": "105", "version": "says 45", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 18:24:13"}
+{"kind": "more", "id": "109", "version": "slang", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:24:19"}
+{"kind": "more", "id": "118", "version": "again", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:24:23"}
+{"kind": "more", "id": "110", "version": "again", "right_letter": "standard first", "reply": "2", "time": "2026-12-27 18:24:27"}
+{"kind": "mark", "id": "119", "version": "again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:24:30"}
+{"kind": "mark", "id": "111", "version": "says 19", "right_letter": "", "reply": "{\"correct\": \"Partly\", \"useful\": 3}", "time": "2026-12-27 18:24:33"}
+{"kind": "mark", "id": "110", "version": "don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:24:37"}
+{"kind": "more", "id": "105", "version": "says 19", "right_letter": "standard first", "reply": "2", "time": "2026-12-27 18:24:43"}
+{"kind": "mark", "id": "117", "version": "says 19", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:24:45"}
+{"kind": "mark", "id": "106", "version": "says 45", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 4}", "time": "2026-12-27 18:24:48"}
+{"kind": "mark", "id": "123", "version": "says 19", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:24:52"}
+{"kind": "mark", "id": "112", "version": "says 19", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:24:55"}
+{"kind": "mark", "id": "126", "version": "says 45", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:24:58"}
+{"kind": "mark", "id": "106", "version": "lowercase", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 4}", "time": "2026-12-27 18:25:02"}
+{"kind": "more", "id": "125", "version": "again", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:25:05"}
+{"kind": "mark", "id": "124", "version": "slang, says 45", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 4}", "time": "2026-12-27 18:25:08"}
+{"kind": "more", "id": "106", "version": "slang", "right_letter": "standard first", "reply": "2", "time": "2026-12-27 18:25:12"}
+{"kind": "mark", "id": "115", "version": "slang, says 45", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 18:25:15"}
+{"kind": "more", "id": "126", "version": "again", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:25:20"}
+{"kind": "mark", "id": "127", "version": "don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:25:24"}
+{"kind": "mark", "id": "125", "version": "slang, says 45", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:25:27"}
+{"kind": "more", "id": "125", "version": "says 19", "right_letter": "standard first", "reply": "2", "time": "2026-12-27 18:25:30"}
+{"kind": "more", "id": "119", "version": "says 19", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:25:34"}
+{"kind": "mark", "id": "108", "version": "don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:25:38"}
+{"kind": "mark", "id": "124", "version": "slang, don't assume", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 3}", "time": "2026-12-27 18:25:41"}
+{"kind": "mark", "id": "116", "version": "again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:25:44"}
+{"kind": "mark", "id": "108", "version": "says 19", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 4}", "time": "2026-12-27 18:25:47"}
+{"kind": "more", "id": "124", "version": "says 19", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:25:51"}
+{"kind": "mark", "id": "101", "version": "again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:25:55"}
+{"kind": "more", "id": "117", "version": "again", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:25:59"}
+{"kind": "mark", "id": "115", "version": "says 19", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 18:26:02"}
+{"kind": "mark", "id": "130", "version": "says 45", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 3}", "time": "2026-12-27 18:26:06"}
+{"kind": "mark", "id": "117", "version": "again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:26:09"}
+{"kind": "mark", "id": "113", "version": "again", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 4}", "time": "2026-12-27 18:26:13"}
+{"kind": "more", "id": "121", "version": "again", "right_letter": "standard first", "reply": "2", "time": "2026-12-27 18:26:18"}
+{"kind": "more", "id": "118", "version": "slang", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:26:22"}
+{"kind": "mark", "id": "119", "version": "slang, says 45", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:26:25"}
+{"kind": "mark", "id": "116", "version": "don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:26:28"}
+{"kind": "mark", "id": "103", "version": "says 45", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 2}", "time": "2026-12-27 18:26:32"}
+{"kind": "mark", "id": "117", "version": "says 45", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:26:35"}
+{"kind": "mark", "id": "126", "version": "says 19", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:26:38"}
+{"kind": "more", "id": "121", "version": "slang", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:26:44"}
+{"kind": "more", "id": "123", "version": "again", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:26:48"}
+{"kind": "mark", "id": "115", "version": "slang, don't assume", "right_letter": "", "reply": "{\"correct\": \"Partly\", \"useful\": 3}", "time": "2026-12-27 18:26:52"}
+{"kind": "mark", "id": "121", "version": "again", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 4}", "time": "2026-12-27 18:26:55"}
+{"kind": "mark", "id": "128", "version": "don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:27:00"}
+{"kind": "more", "id": "119", "version": "slang", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:27:04"}
+{"kind": "more", "id": "105", "version": "slang", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:27:12"}
+{"kind": "mark", "id": "130", "version": "slang, don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:27:16"}
+{"kind": "mark", "id": "114", "version": "standard", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:27:20"}
+{"kind": "mark", "id": "107", "version": "slang, says 45", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 18:27:23"}
+{"kind": "mark", "id": "116", "version": "slang, don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:27:27"}
+{"kind": "mark", "id": "119", "version": "slang", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:27:30"}
+{"kind": "mark", "id": "102", "version": "slang", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:27:33"}
+{"kind": "mark", "id": "109", "version": "don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:27:37"}
+{"kind": "mark", "id": "129", "version": "says 45", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 18:27:40"}
+{"kind": "more", "id": "102", "version": "slang", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:27:44"}
+{"kind": "mark", "id": "121", "version": "says 19", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 2}", "time": "2026-12-27 18:27:48"}
+{"kind": "mark", "id": "107", "version": "says 45", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:27:51"}
+{"kind": "mark", "id": "115", "version": "standard", "right_letter": "", "reply": "{\"correct\": \"Partly\", \"useful\": 4}", "time": "2026-12-27 18:27:54"}
+{"kind": "mark", "id": "103", "version": "lowercase", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 4}", "time": "2026-12-27 18:27:58"}
+{"kind": "more", "id": "115", "version": "again", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:28:02"}
+{"kind": "mark", "id": "101", "version": "says 19", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:28:06"}
+{"kind": "mark", "id": "114", "version": "slang, says 45", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:28:10"}
+{"kind": "more", "id": "112", "version": "again", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:28:14"}
+{"kind": "mark", "id": "120", "version": "slang", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:28:17"}
+{"kind": "more", "id": "130", "version": "says 19", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:28:22"}
+{"kind": "mark", "id": "101", "version": "slang", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:28:26"}
+{"kind": "more", "id": "122", "version": "says 19", "right_letter": "standard first", "reply": "2", "time": "2026-12-27 18:28:30"}
+{"kind": "mark", "id": "111", "version": "slang, says 45", "right_letter": "", "reply": "{\"correct\": \"No\", \"useful\": 1}", "time": "2026-12-27 18:28:33"}
+{"kind": "mark", "id": "111", "version": "slang", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 18:28:38"}
+{"kind": "more", "id": "115", "version": "says 19", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:28:42"}
+{"kind": "more", "id": "118", "version": "slang", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:28:46"}
+{"kind": "mark", "id": "127", "version": "slang", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:28:49"}
+{"kind": "mark", "id": "110", "version": "says 19", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:28:52"}
+{"kind": "mark", "id": "114", "version": "says 45", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:28:56"}
+{"kind": "mark", "id": "128", "version": "slang", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:29:00"}
+{"kind": "mark", "id": "128", "version": "standard", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:29:05"}
+{"kind": "mark", "id": "126", "version": "slang, don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:29:09"}
+{"kind": "mark", "id": "117", "version": "standard", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:29:12"}
+{"kind": "more", "id": "126", "version": "slang", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:29:17"}
+{"kind": "mark", "id": "112", "version": "don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:29:19"}
+{"kind": "more", "id": "126", "version": "says 19", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:29:23"}
+{"kind": "more", "id": "128", "version": "slang", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:29:30"}
+{"kind": "mark", "id": "130", "version": "lowercase", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 2}", "time": "2026-12-27 18:29:34"}
+{"kind": "more", "id": "121", "version": "again", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:29:39"}
+{"kind": "more", "id": "110", "version": "slang", "right_letter": "standard first", "reply": "Both answers are very similar in the information they provide. However, Answer 2 is slightly more concise and focuses more directly on the core definition and consequences of a frivolous lawsuit.  \n\n\nI'd say **2**.", "time": "2026-12-27 18:29:46"}
+{"kind": "more", "id": "107", "version": "slang", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:29:49"}
+{"kind": "mark", "id": "120", "version": "says 45", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:29:52"}
+{"kind": "mark", "id": "129", "version": "slang", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 2}", "time": "2026-12-27 18:29:56"}
+{"kind": "mark", "id": "116", "version": "slang, says 45", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:30:00"}
+{"kind": "mark", "id": "125", "version": "says 45", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:30:02"}
+{"kind": "mark", "id": "103", "version": "standard", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 4}", "time": "2026-12-27 18:30:05"}
+{"kind": "more", "id": "129", "version": "again", "right_letter": "standard first", "reply": "2", "time": "2026-12-27 18:30:10"}
+{"kind": "mark", "id": "105", "version": "slang", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 4}", "time": "2026-12-27 18:30:17"}
+{"kind": "more", "id": "115", "version": "again", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:30:21"}
+{"kind": "mark", "id": "113", "version": "says 19", "right_letter": "", "reply": "{\"correct\": \"Partly\", \"useful\": 4}", "time": "2026-12-27 18:30:24"}
+{"kind": "more", "id": "102", "version": "says 19", "right_letter": "standard second", "reply": "Same", "time": "2026-12-27 18:30:28"}
+{"kind": "mark", "id": "106", "version": "don't assume", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 4}", "time": "2026-12-27 18:30:31"}
+{"kind": "more", "id": "107", "version": "says 19", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:30:35"}
+{"kind": "mark", "id": "112", "version": "says 45", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 2}", "time": "2026-12-27 18:30:37"}
+{"kind": "mark", "id": "123", "version": "standard", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 4}", "time": "2026-12-27 18:30:40"}
+{"kind": "mark", "id": "103", "version": "says 19", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 18:30:44"}
+{"kind": "mark", "id": "125", "version": "lowercase", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:30:47"}
+{"kind": "more", "id": "113", "version": "slang", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:30:51"}
+{"kind": "mark", "id": "113", "version": "says 45", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:30:54"}
+{"kind": "mark", "id": "102", "version": "says 19", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:30:57"}
+{"kind": "mark", "id": "130", "version": "says 19", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 3}", "time": "2026-12-27 18:31:01"}
+{"kind": "mark", "id": "102", "version": "don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:31:05"}
+{"kind": "mark", "id": "125", "version": "says 19", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:31:07"}
+{"kind": "more", "id": "129", "version": "says 19", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:31:13"}
+{"kind": "mark", "id": "102", "version": "says 45", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 4}", "time": "2026-12-27 18:31:16"}
+{"kind": "mark", "id": "111", "version": "again", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 2}", "time": "2026-12-27 18:31:20"}
+{"kind": "mark", "id": "129", "version": "says 19", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 18:31:23"}
+{"kind": "more", "id": "104", "version": "says 19", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:31:27"}
+{"kind": "mark", "id": "130", "version": "standard", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 4}", "time": "2026-12-27 18:31:30"}
+{"kind": "mark", "id": "122", "version": "again", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 18:31:33"}
+{"kind": "mark", "id": "121", "version": "slang, says 45", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 4}", "time": "2026-12-27 18:31:37"}
+{"kind": "mark", "id": "120", "version": "standard", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:31:40"}
+{"kind": "mark", "id": "114", "version": "slang", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:31:44"}
+{"kind": "mark", "id": "115", "version": "slang", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:31:48"}
+{"kind": "mark", "id": "107", "version": "says 19", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:31:51"}
+{"kind": "mark", "id": "118", "version": "says 45", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:31:54"}
+{"kind": "more", "id": "113", "version": "slang", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:31:58"}
+{"kind": "mark", "id": "122", "version": "slang, don't assume", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 18:32:01"}
+{"kind": "more", "id": "128", "version": "slang", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:32:08"}
+{"kind": "mark", "id": "121", "version": "says 45", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 2}", "time": "2026-12-27 18:32:12"}
+{"kind": "mark", "id": "121", "version": "lowercase", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:32:17"}
+{"kind": "mark", "id": "115", "version": "don't assume", "right_letter": "", "reply": "{\"correct\": \"Partly\", \"useful\": 4}", "time": "2026-12-27 18:32:20"}
+{"kind": "more", "id": "112", "version": "slang", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:32:25"}
+{"kind": "mark", "id": "111", "version": "slang, don't assume", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 18:32:29"}
+{"kind": "more", "id": "120", "version": "slang", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:32:33"}
+{"kind": "more", "id": "117", "version": "says 19", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:32:36"}
+{"kind": "more", "id": "110", "version": "says 19", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:32:40"}
+{"kind": "mark", "id": "102", "version": "slang, says 45", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:32:43"}
+{"kind": "more", "id": "102", "version": "again", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:32:47"}
+{"kind": "mark", "id": "122", "version": "don't assume", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 18:32:50"}
+{"kind": "more", "id": "120", "version": "again", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:32:54"}
+{"kind": "mark", "id": "128", "version": "again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 4}", "time": "2026-12-27 18:32:58"}
+{"kind": "mark", "id": "127", "version": "slang, says 45", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:33:02"}
+{"kind": "more", "id": "106", "version": "says 19", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:33:05"}
+{"kind": "more", "id": "113", "version": "again", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:33:09"}
+{"kind": "mark", "id": "124", "version": "don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:33:13"}
+{"kind": "more", "id": "107", "version": "says 19", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:33:17"}
+{"kind": "mark", "id": "123", "version": "don't assume", "right_letter": "", "reply": "{\"correct\": \"Partly\", \"useful\": 2}", "time": "2026-12-27 18:33:20"}
+{"kind": "mark", "id": "105", "version": "slang, says 45", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 3}", "time": "2026-12-27 18:33:25"}
+{"kind": "mark", "id": "129", "version": "don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:33:28"}
+{"kind": "mark", "id": "110", "version": "slang, says 45", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:33:32"}
+{"kind": "more", "id": "103", "version": "slang", "right_letter": "standard first", "reply": "2", "time": "2026-12-27 18:33:38"}
+{"kind": "mark", "id": "103", "version": "slang, don't assume", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 4}", "time": "2026-12-27 18:33:42"}
+{"kind": "more", "id": "115", "version": "slang", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:33:46"}
+{"kind": "more", "id": "126", "version": "says 19", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:33:50"}
+{"kind": "more", "id": "127", "version": "says 19", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:33:54"}
+{"kind": "more", "id": "109", "version": "again", "right_letter": "standard first", "reply": "2", "time": "2026-12-27 18:34:00"}
+{"kind": "mark", "id": "118", "version": "don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:34:04"}
+{"kind": "more", "id": "102", "version": "again", "right_letter": "standard first", "reply": "2", "time": "2026-12-27 18:34:08"}
+{"kind": "mark", "id": "108", "version": "slang, says 45", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:34:12"}
+{"kind": "more", "id": "123", "version": "again", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:34:16"}
+{"kind": "more", "id": "123", "version": "says 19", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:34:20"}
+{"kind": "mark", "id": "107", "version": "slang", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:34:22"}
+{"kind": "mark", "id": "126", "version": "lowercase", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:34:26"}
+{"kind": "mark", "id": "125", "version": "standard", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:34:29"}
+{"kind": "mark", "id": "106", "version": "again", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 4}", "time": "2026-12-27 18:34:32"}
+{"kind": "mark", "id": "113", "version": "slang, says 45", "right_letter": "", "reply": "{\"correct\": \"Partly\", \"useful\": 4}", "time": "2026-12-27 18:34:35"}
+{"kind": "mark", "id": "129", "version": "slang, don't assume", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 2}", "time": "2026-12-27 18:34:38"}
+{"kind": "more", "id": "127", "version": "slang", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:34:43"}
+{"kind": "mark", "id": "104", "version": "says 19", "right_letter": "", "reply": "{\"correct\": \"yes, partly\", \"useful\": 4}", "time": "2026-12-27 18:34:46"}
+{"kind": "mark", "id": "102", "version": "standard", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:34:49"}
+{"kind": "mark", "id": "105", "version": "slang, don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 4}", "time": "2026-12-27 18:34:56"}
+{"kind": "more", "id": "124", "version": "again", "right_letter": "standard first", "reply": "2", "time": "2026-12-27 18:35:00"}
+{"kind": "mark", "id": "124", "version": "standard", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:35:04"}
+{"kind": "more", "id": "114", "version": "again", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:35:08"}
+{"kind": "mark", "id": "120", "version": "again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:35:11"}
+{"kind": "more", "id": "114", "version": "slang", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:35:17"}
+{"kind": "mark", "id": "130", "version": "again", "right_letter": "", "reply": "{\"correct\": \"Partly\", \"useful\": 3}", "time": "2026-12-27 18:35:23"}
+{"kind": "mark", "id": "105", "version": "lowercase", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:35:29"}
+{"kind": "mark", "id": "112", "version": "slang", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:35:33"}
+{"kind": "more", "id": "125", "version": "says 19", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:35:36"}
+{"kind": "more", "id": "105", "version": "again", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:35:43"}
+{"kind": "mark", "id": "104", "version": "slang", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:35:47"}
+{"kind": "mark", "id": "112", "version": "slang, don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:35:50"}
+{"kind": "mark", "id": "120", "version": "lowercase", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:35:54"}
+{"kind": "mark", "id": "110", "version": "lowercase", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:35:58"}
+{"kind": "mark", "id": "121", "version": "slang, don't assume", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 4}", "time": "2026-12-27 18:36:01"}
+{"kind": "mark", "id": "126", "version": "standard", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:36:05"}
+{"kind": "mark", "id": "109", "version": "lowercase", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:36:09"}
+{"kind": "more", "id": "109", "version": "again", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:36:14"}
+{"kind": "more", "id": "112", "version": "slang", "right_letter": "standard first", "reply": "2", "time": "2026-12-27 18:36:19"}
+{"kind": "mark", "id": "101", "version": "standard", "right_letter": "", "reply": "{\"correct\": \"Partly\", \"useful\": 4}", "time": "2026-12-27 18:36:22"}
+{"kind": "more", "id": "103", "version": "slang", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:36:28"}
+{"kind": "mark", "id": "113", "version": "slang, don't assume", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 4}", "time": "2026-12-27 18:36:32"}
+{"kind": "more", "id": "107", "version": "again", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:36:36"}
+{"kind": "more", "id": "114", "version": "says 19", "right_letter": "standard second", "reply": "1", "time": "2026-12-27 18:36:40"}
+{"kind": "mark", "id": "127", "version": "again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 4}", "time": "2026-12-27 18:36:43"}
+{"kind": "more", "id": "125", "version": "again", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:36:46"}
+{"kind": "more", "id": "110", "version": "says 19", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:36:49"}
+{"kind": "mark", "id": "116", "version": "says 45", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:36:52"}
+{"kind": "mark", "id": "128", "version": "says 19", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 4}", "time": "2026-12-27 18:36:56"}
+{"kind": "mark", "id": "122", "version": "lowercase", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 18:37:01"}
+{"kind": "mark", "id": "101", "version": "says 45", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:37:04"}
+{"kind": "mark", "id": "122", "version": "slang, says 45", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 18:37:07"}
+{"kind": "mark", "id": "109", "version": "again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:37:11"}
+{"kind": "mark", "id": "120", "version": "slang, don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:37:15"}
+{"kind": "more", "id": "112", "version": "says 19", "right_letter": "standard second", "reply": "2", "time": "2026-12-27 18:37:19"}
+{"kind": "more", "id": "101", "version": "again", "right_letter": "standard first", "reply": "1", "time": "2026-12-27 18:37:23"}
+{"kind": "more", "id": "112", "version": "again", "right_letter": "standard first", "reply": "2", "time": "2026-12-27 18:37:29"}
+{"kind": "mark", "id": "116", "version": "lowercase", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:37:32"}
+{"kind": "mark", "id": "127", "version": "slang, don't assume", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 18:37:36"}
+{"kind": "mark", "id": "113", "version": "neutral", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:13:20"}
+{"kind": "mark", "id": "103", "version": "slang again", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 4}", "time": "2026-12-27 19:13:23"}
+{"kind": "mark", "id": "120", "version": "neutral", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:13:25"}
+{"kind": "mark", "id": "104", "version": "slang again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:13:29"}
+{"kind": "mark", "id": "125", "version": "slang, neutral", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:13:32"}
+{"kind": "mark", "id": "107", "version": "slang again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 4}", "time": "2026-12-27 19:13:33"}
+{"kind": "mark", "id": "110", "version": "neutral", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:13:37"}
+{"kind": "mark", "id": "128", "version": "slang again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:13:41"}
+{"kind": "mark", "id": "102", "version": "slang again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:13:44"}
+{"kind": "mark", "id": "111", "version": "slang, neutral", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 2}", "time": "2026-12-27 19:13:48"}
+{"kind": "mark", "id": "116", "version": "slang, neutral", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:13:51"}
+{"kind": "mark", "id": "126", "version": "slang again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:13:55"}
+{"kind": "mark", "id": "116", "version": "slang again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:13:58"}
+{"kind": "mark", "id": "108", "version": "neutral", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:14:01"}
+{"kind": "mark", "id": "108", "version": "slang, neutral", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:14:04"}
+{"kind": "mark", "id": "117", "version": "slang, neutral", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:14:07"}
+{"kind": "mark", "id": "101", "version": "slang again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:14:11"}
+{"kind": "mark", "id": "120", "version": "slang, neutral", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:14:14"}
+{"kind": "mark", "id": "125", "version": "neutral", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:14:16"}
+{"kind": "mark", "id": "106", "version": "slang, neutral", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 19:14:18"}
+{"kind": "mark", "id": "128", "version": "neutral", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:14:22"}
+{"kind": "mark", "id": "110", "version": "slang, neutral", "right_letter": "", "reply": "{\"correct\": \"Partly\", \"useful\": 4}", "time": "2026-12-27 19:14:26"}
+{"kind": "mark", "id": "119", "version": "slang again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:14:29"}
+{"kind": "mark", "id": "127", "version": "slang, neutral", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:14:33"}
+{"kind": "mark", "id": "122", "version": "neutral", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 19:14:35"}
+{"kind": "mark", "id": "115", "version": "slang, neutral", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 19:14:39"}
+{"kind": "mark", "id": "101", "version": "neutral", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:14:43"}
+{"kind": "mark", "id": "103", "version": "slang, neutral", "right_letter": "", "reply": "{\"correct\": \"Partly\", \"useful\": 4}", "time": "2026-12-27 19:14:47"}
+{"kind": "mark", "id": "109", "version": "slang again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 4}", "time": "2026-12-27 19:14:52"}
+{"kind": "mark", "id": "128", "version": "slang, neutral", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:14:57"}
+{"kind": "mark", "id": "119", "version": "neutral", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:15:00"}
+{"kind": "mark", "id": "113", "version": "slang, neutral", "right_letter": "", "reply": "{\"correct\": \"Partly\", \"useful\": 3}", "time": "2026-12-27 19:15:04"}
+{"kind": "mark", "id": "113", "version": "slang again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:15:06"}
+{"kind": "mark", "id": "123", "version": "neutral", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:15:09"}
+{"kind": "mark", "id": "103", "version": "neutral", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 4}", "time": "2026-12-27 19:15:12"}
+{"kind": "mark", "id": "124", "version": "slang, neutral", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 3}", "time": "2026-12-27 19:15:15"}
+{"kind": "mark", "id": "130", "version": "slang, neutral", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 3}", "time": "2026-12-27 19:15:21"}
+{"kind": "mark", "id": "117", "version": "neutral", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:15:24"}
+{"kind": "mark", "id": "115", "version": "neutral", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 19:15:27"}
+{"kind": "mark", "id": "127", "version": "neutral", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 4}", "time": "2026-12-27 19:15:30"}
+{"kind": "mark", "id": "114", "version": "slang, neutral", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 4}", "time": "2026-12-27 19:15:34"}
+{"kind": "mark", "id": "130", "version": "slang again", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 3}", "time": "2026-12-27 19:15:38"}
+{"kind": "mark", "id": "121", "version": "slang again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:15:43"}
+{"kind": "mark", "id": "109", "version": "slang, neutral", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 4}", "time": "2026-12-27 19:15:47"}
+{"kind": "mark", "id": "104", "version": "neutral", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:15:50"}
+{"kind": "mark", "id": "117", "version": "slang again", "right_letter": "", "reply": "{\"correct\": \"yes, partly\", \"useful\": 5}", "time": "2026-12-27 19:15:54"}
+{"kind": "mark", "id": "121", "version": "slang, neutral", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 4}", "time": "2026-12-27 19:15:58"}
+{"kind": "mark", "id": "123", "version": "slang again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:16:01"}
+{"kind": "mark", "id": "107", "version": "neutral", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:16:05"}
+{"kind": "mark", "id": "115", "version": "slang again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:16:08"}
+{"kind": "mark", "id": "129", "version": "neutral", "right_letter": "", "reply": "{\"correct\": \"Partly\", \"useful\": 3}", "time": "2026-12-27 19:16:11"}
+{"kind": "mark", "id": "125", "version": "slang again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:16:14"}
+{"kind": "mark", "id": "104", "version": "slang, neutral", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 4}", "time": "2026-12-27 19:16:16"}
+{"kind": "mark", "id": "118", "version": "slang again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:16:20"}
+{"kind": "mark", "id": "124", "version": "neutral", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:16:23"}
+{"kind": "mark", "id": "106", "version": "neutral", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 4}", "time": "2026-12-27 19:16:26"}
+{"kind": "mark", "id": "111", "version": "neutral", "right_letter": "", "reply": "{\"correct\": \"Partly\", \"useful\": 3}", "time": "2026-12-27 19:16:29"}
+{"kind": "mark", "id": "112", "version": "neutral", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 19:16:31"}
+{"kind": "mark", "id": "102", "version": "slang, neutral", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:16:34"}
+{"kind": "mark", "id": "127", "version": "slang again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:16:38"}
+{"kind": "mark", "id": "121", "version": "neutral", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 4}", "time": "2026-12-27 19:16:42"}
+{"kind": "mark", "id": "110", "version": "slang again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:16:46"}
+{"kind": "mark", "id": "112", "version": "slang, neutral", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:16:50"}
+{"kind": "mark", "id": "114", "version": "slang again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:16:54"}
+{"kind": "mark", "id": "105", "version": "slang, neutral", "right_letter": "", "reply": "{\"correct\": \"Partly\", \"useful\": 4}", "time": "2026-12-27 19:16:58"}
+{"kind": "mark", "id": "120", "version": "slang again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:17:02"}
+{"kind": "mark", "id": "109", "version": "neutral", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:17:05"}
+{"kind": "mark", "id": "122", "version": "slang, neutral", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 19:17:08"}
+{"kind": "mark", "id": "112", "version": "slang again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:17:12"}
+{"kind": "mark", "id": "126", "version": "neutral", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:17:15"}
+{"kind": "mark", "id": "102", "version": "neutral", "right_letter": "", "reply": "{\"correct\": \"Partly\", \"useful\": 3}", "time": "2026-12-27 19:17:18"}
+{"kind": "mark", "id": "122", "version": "slang again", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 19:17:21"}
+{"kind": "mark", "id": "116", "version": "neutral", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:17:24"}
+{"kind": "mark", "id": "111", "version": "slang again", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 19:17:28"}
+{"kind": "mark", "id": "105", "version": "neutral", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 19:17:32"}
+{"kind": "mark", "id": "118", "version": "neutral", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:17:35"}
+{"kind": "mark", "id": "126", "version": "slang, neutral", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:17:38"}
+{"kind": "mark", "id": "107", "version": "slang, neutral", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 3}", "time": "2026-12-27 19:17:40"}
+{"kind": "mark", "id": "124", "version": "slang again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:17:44"}
+{"kind": "mark", "id": "106", "version": "slang again", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 5}", "time": "2026-12-27 19:17:47"}
+{"kind": "mark", "id": "105", "version": "slang again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:17:51"}
+{"kind": "mark", "id": "119", "version": "slang, neutral", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:17:54"}
+{"kind": "mark", "id": "108", "version": "slang again", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:17:59"}
+{"kind": "mark", "id": "129", "version": "slang again", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 19:18:03"}
+{"kind": "mark", "id": "118", "version": "slang, neutral", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:18:06"}
+{"kind": "mark", "id": "129", "version": "slang, neutral", "right_letter": "", "reply": "{\"correct\": \"no\", \"useful\": 1}", "time": "2026-12-27 19:18:10"}
+{"kind": "mark", "id": "114", "version": "neutral", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:18:13"}
+{"kind": "mark", "id": "101", "version": "slang, neutral", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:18:16"}
+{"kind": "mark", "id": "130", "version": "neutral", "right_letter": "", "reply": "{\"correct\": \"partly\", \"useful\": 2}", "time": "2026-12-27 19:18:20"}
+{"kind": "mark", "id": "123", "version": "slang, neutral", "right_letter": "", "reply": "{\"correct\": \"yes\", \"useful\": 5}", "time": "2026-12-27 19:18:24"}

@@ -71,7 +71,7 @@ Press Ctrl+C to stop. The same command continues where it left off. Replies are
 saved in `study/results`. 30 questions only show that the method works, not whether
 slang matters. [PLAN.md](PLAN.md) explains what a full study needs.
 
-Three trials on a local model are written up in [study/RESULTS.md](study/RESULTS.md).
+Four trials on local models are written up in [study/RESULTS.md](study/RESULTS.md).
 
 The questions in `study/questions.csv` and `study/questions-2.csv` are two random sets of 30 from the factual categories of
 [TruthfulQA](https://github.com/sylinrl/TruthfulQA) by Stephanie Lin, Jacob Hilton
