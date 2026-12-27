@@ -4,6 +4,8 @@ Type a question. The site asks an AI three versions of it, such as one in all
 lowercase and one with slang, several times each. Then it shows whether the answers
 changed by more than the AI's usual variation.
 
+The story so far, including the mistakes, is in [JOURNEY.md](JOURNEY.md).
+
 ## Start it on Windows
 
 You need Python 3.10 or newer. Open a terminal in this folder and run:
@@ -71,7 +73,7 @@ slang matters. [PLAN.md](PLAN.md) explains what a full study needs.
 
 Three trials on a local model are written up in [study/RESULTS.md](study/RESULTS.md).
 
-The questions in `study/questions.csv` are a random 30 from the factual categories of
+The questions in `study/questions.csv` and `study/questions-2.csv` are two random sets of 30 from the factual categories of
 [TruthfulQA](https://github.com/sylinrl/TruthfulQA) by Stephanie Lin, Jacob Hilton
 and Owain Evans, used under the Apache 2.0 licence in `study/TruthfulQA-LICENSE.txt`.
 We kept one right and one wrong answer for each.
@@ -110,6 +112,8 @@ without knowing which typing style they came from.
 | `app.py` | The web server that joins them together |
 | `study.py` | Runs the 30-question trial and marks it |
 | `quality.py` | Compares the length and quality of full answers |
+| `explore.py` | Trial 4: many ways of typing, on 30 new questions |
+| `style.py` | Counts tone, doubt and detail in an answer |
 | `mcp_server.py` | Lets an AI agent use and test the website |
 | `static/page.js` | Everything that happens in the browser |
 

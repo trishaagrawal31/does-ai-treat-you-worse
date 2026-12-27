@@ -1,0 +1,65 @@
+# Our journey
+
+How this project got here, including what went wrong. Newest at the bottom.
+
+## 1. An idea and a website (26 December 2026)
+
+We wondered whether AI gives worse answers to people who type casually. We built a website that asks an AI
+the same question in three versions, several times each, and shows whether the answers really differ.
+
+**Learned:** AI gives a new answer every time, so one short answer proves nothing. Measure the normal
+variation first.
+
+## 2. A proper research question (26 December)
+
+One question on a website isn't evidence. We planned a study of questions with known answers. A simulation
+showed that 30 questions can only spot huge effects, and that we need about 500 to spot a 5-point drop.
+
+**Learned:** work out how much data you need before you collect it.
+
+## 3. A small trial (26 to 27 December)
+
+We used TruthfulQA, an existing set of questions with checked answers, and ran `llama3.1:8b` on a MacBook
+Air M5 from another laptop, over SSH. It's free, private and has no daily limit.
+
+## 4. Trial 1: a surprise and two problems (27 December)
+
+Slang got 20 of 30 right and standard English got 22, which could easily be luck. But the AI guessed that
+slang writers were about 20, not 30.
+
+Reading the raw replies showed two problems the scores hid. The AI leaned towards answer A, and our code was
+silently throwing away over a third of its guesses about the writer.
+
+**Learned:** always read the raw data. Save it first and process it later, so mistakes can be fixed.
+
+## 5. Trial 2: the same thing, done better (27 December)
+
+Every question was asked in both orders and the prompt was fixed. The gap in right answers disappeared: 44 of 60
+for both. The age guess stayed: 17 for slang against 25.
+
+**Learned:** a result is worth more when it survives a second try.
+
+## 6. Trial 3: full answers and an AI marker (27 December)
+
+We let the AI answer freely and had a second AI mark the answers. Slang got simpler answers, but not clearly
+less correct ones. The marker scored 60 out of 60 on a test we gave it, but its marks on real answers were
+sometimes inconsistent.
+
+**Learned:** a test only proves something if it looks like the real job.
+
+## 7. An agent tests the website (27 December)
+
+We built an MCP server so AI agents can use the website. The first test found three bugs, including a crash
+when the number 3 was sent as 3.0.
+
+**Learned:** check the type of an input, not just its value.
+
+## 8. Trial 4: ten ideas at once (27 December)
+
+The question is now sharper: does AI guess your age from how you type, and simplify its answers because of it?
+We wrote down what we expected in [the plan](study/TRIAL-4-PLAN.md) before running it on 30 new questions.
+
+We first searched the trial 3 answers for tone, doubt and detail. Nothing clearly differed for slang. One example
+had made it look as if slang got more overconfident answers, but counting showed that wasn't a pattern.
+
+**Learned:** one striking example isn't a finding.
