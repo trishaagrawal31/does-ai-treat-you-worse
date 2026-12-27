@@ -17,6 +17,8 @@ import re
 import sys
 import time
 from collections import Counter
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from itertools import islice
 from math import comb
 from pathlib import Path
 from statistics import median
@@ -110,26 +112,50 @@ def run(path, questions, service):
     collect(path, make_jobs(questions), reply, service)
 
 
-def collect(path, jobs, get_reply, service):
+def in_order(jobs, call):
+    """Do the jobs one at a time, giving back (job, what it returned or the problem)."""
+    for job in jobs:
+        yield job, _try(call, job)
+
+
+def side_by_side(jobs, call, workers):
+    """The same, but with several jobs waiting for their answers at once."""
+    jobs = iter(jobs)
+    with ThreadPoolExecutor(workers) as pool:
+        waiting = {pool.submit(_try, call, job): job for job in islice(jobs, workers)}
+        while waiting:
+            for done in wait(waiting, return_when=FIRST_COMPLETED).done:
+                # Start the next one only after this one is saved, so stopping loses very little.
+                yield waiting.pop(done), done.result()
+                waiting.update({pool.submit(_try, call, job): job for job in islice(jobs, 1)})
+
+
+def _try(call, job):
+    try:
+        return call(*job)
+    except AskError as problem:
+        return problem
+
+
+def collect(path, jobs, get_reply, service, workers=1):
     """Do every job that isn't saved yet, saving each reply as it arrives."""
     saved = load_replies(path)
     todo = [j for j in jobs if (j[0], j[1]["id"], j[2], j[3]) not in saved]
-    online = service is not None and not service.get("local")
+    online = service is not None and not service.get("local") and workers == 1
     print(f"{len(todo)} AI calls to go." + (f" At least {len(todo) * SECONDS_BETWEEN / 60:.0f} minutes." if online else ""))
     path.parent.mkdir(parents=True, exist_ok=True)
     missed = 0
     with open(path, "a", encoding="utf-8") as file:
         if path.stat().st_size and not path.read_bytes().endswith(b"\n"):
             file.write("\n")
-        for n, (kind, q, version, letter) in enumerate(todo, 1):
-            started = time.monotonic()
-            try:
-                reply = get_reply(kind, q, version, letter)
-            except StopAsking:
-                raise
-            except AskError as problem:
+        results = side_by_side(todo, get_reply, workers) if workers > 1 else in_order(todo, get_reply)
+        started = time.monotonic()
+        for n, ((kind, q, version, letter), reply) in enumerate(results, 1):
+            if isinstance(reply, StopAsking):
+                raise reply
+            if isinstance(reply, AskError):
                 missed += 1
-                print(f"\nMissed one: {problem}")
+                print(f"\nMissed one: {reply}")
             else:
                 file.write(json.dumps({"kind": kind, "id": q["id"], "version": version, "right_letter": letter,
                                        "reply": reply,
@@ -138,6 +164,7 @@ def collect(path, jobs, get_reply, service):
             print(f"\r{n} of {len(todo)}", end="", flush=True)
             if online:
                 time.sleep(max(0, SECONDS_BETWEEN - (time.monotonic() - started)))
+                started = time.monotonic()
     print(f"\n{missed} calls failed. Run the same command again to retry them." if missed else "\nAll done.")
 
 

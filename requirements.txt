@@ -3,3 +3,4 @@ requests>=2.32
 python-dotenv>=1.0
 pytest>=8.0
 mcp>=2.4
+boto3[crt]>=1.45

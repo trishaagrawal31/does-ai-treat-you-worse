@@ -83,6 +83,14 @@ Trial 5 asks whether slang gets refused more often ([the plan](study/TRIAL-5-PLA
 and others ([paper](https://aclanthology.org/2024.naacl-long.301/)), used under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We renamed the kinds and left out the unsafe prompts.
 
+Trial 6 asks the same thing of a small and a very large AI ([the plan](study/TRIAL-6-PLAN.md)). They run on Amazon
+Bedrock, so you need an AWS account and `aws login`, and **it spends AWS credits or money**. The website never uses AWS.
+
+```
+.venv\Scripts\python bigger.py --practice
+.venv\Scripts\python bigger.py
+```
+
 ## Let an AI agent test the website
 
 `mcp_server.py` gives AI agents tools for the website, through MCP (Model Context
@@ -120,6 +128,8 @@ without knowing which typing style they came from.
 | `quality.py` | Compares the length and quality of full answers |
 | `explore.py` | Trial 4: many ways of typing, on 30 new questions |
 | `refusals.py` | Trial 5: does slang get refused more often? |
+| `bigger.py` | Trial 6: is a much bigger AI any different? |
+| `bedrock.py` | Sends trial 6's questions to Amazon Bedrock |
 | `style.py` | Counts tone, doubt and detail in an answer, and spots refusals |
 | `mcp_server.py` | Lets an AI agent use and test the website |
 | `static/page.js` | Everything that happens in the browser |
