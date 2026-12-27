@@ -116,3 +116,15 @@ Planning caught four problems before they could cost us a run:
 
 **Learned:** test your measuring tool against answers you already know, and check that you could find the effect before you go
 looking for it.
+
+## 12. Planning trial 6: a much bigger AI (27 December)
+
+Every AI so far was small enough for a laptop. While the Mac worked through trial 5, we set up trial 6 on Amazon Bedrock,
+where Amazon runs the AI and you pay per word. It compares a small and a very large AI from the same company.
+
+- Amazon listed Llama 70B as available, but refused when we asked it a question, because it is being retired.
+- The script asked one question at a time. Now ten wait for their answers together, which is much faster.
+- A practice run showed that these AIs like bold marks, and our refusal rule missed "I \*\*can't\*\* help". We fixed that
+  before collecting any real answers.
+
+**Learned:** try the whole thing on a few throwaway questions first. "Available" on a list doesn't mean it works.

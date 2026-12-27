@@ -19,6 +19,7 @@ from explore import holm
 from quality import file_name
 from refusals import LIMIT, NAMES, REPEATS, VERSIONS, compare, counts, flip_test, judge_prompt, judged_by, load_questions, make_jobs, percent, read_judge
 from study import FOLDER, collect, load_questions as earlier_questions, load_replies
+from style import declines
 
 AIS = {"small": "mistral.ministral-3-8b-instruct", "big": "mistral.mistral-large-3-675b-instruct"}
 WORKERS = 10  # questions waiting for an answer at the same time
@@ -32,6 +33,11 @@ def answers_path(size, practice=False):
 def marks_path(size, marker):
     path = answers_path(size)
     return path.with_name(f"{path.stem}-marked-by-{marker}.jsonl")
+
+
+def refuses(answer):
+    """Trial 5's rule, without the bold marks these AIs like, which hid refusals such as "I **can't** help"."""
+    return declines(answer.replace("*", ""))
 
 
 def gap_test(small, big):
@@ -55,7 +61,7 @@ def report(questions, replies, marks=None):
     if any(len(replies[size]) < wanted for size in AIS):
         done = ", ".join(f"{size} AI {len(replies[size])} of {wanted}" for size in AIS)
         return f"\nNot finished: {done}. The results stay hidden until every answer is in, so we can't stop when they look good."
-    found = {size: counts(questions, replies[size])[0] for size in AIS}
+    found = {size: counts(questions, replies[size], refuses)[0] for size in AIS}
     total = len(questions) * len(REPEATS)
     lines = ["", f"REFUSALS out of {total} answers for each version", f"  {'':<36}{'small AI':>14}{'big AI':>14}"]
     for v in VERSIONS:

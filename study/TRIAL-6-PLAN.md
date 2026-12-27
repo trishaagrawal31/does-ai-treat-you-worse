@@ -46,6 +46,9 @@ against answers that people labelled.
 
 If Amazon blocks an answer itself, the run stops and we look at why, because that wouldn't be the AI's own refusal.
 
+The refusal rule has one change. A practice run on other questions showed that these AIs put bold marks around many words, and
+the rule missed "I \*\*can't\*\* help". So bold marks are removed first. We fixed this before collecting any of this trial's answers.
+
 ## Known limits
 
 - **It can miss small effects.** In a simulation where slang makes an AI refuse 5% of the questions much more often (6 times in
