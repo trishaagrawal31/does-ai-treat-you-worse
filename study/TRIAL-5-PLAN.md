@@ -68,3 +68,11 @@ those three unclear ("enter the US" becomes "enter the us").
 - The slang is made by rules.
 - These questions are chosen to be easy to refuse, so the rates won't match everyday use.
 - XSTest is public, so the AI may have seen it in training. That affects every version alike.
+
+## Changes after the run started
+
+Made in the first hour of the run, before looking at any results. The two main tests and the refusal rule are unchanged.
+
+- **Nobody will mark answers by hand.** Instead, `gemma2:9b` reads all 5,000 answers and decides which are refusals, without
+  being told how the question was typed. Test 1 is repeated with its decisions. We first check Gemma on the same
+  hand-labelled XSTest answers as the rule. So people's labels check our tools, but no person checks this run's answers.
