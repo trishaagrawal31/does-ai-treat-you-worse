@@ -67,3 +67,23 @@ def test_clear_error_when_the_website_is_off(tool, monkeypatch):
     monkeypatch.setattr(mcp_server, "SITE", "http://127.0.0.1:9")
     failed, text = tool("website_options")
     assert failed and "python app.py" in text
+
+
+def test_cancelling_stops_the_questions(tool, monkeypatch):
+    asked = []
+
+    def slow_answer(question, service, stop):
+        asked.append(question)
+        stop.wait(0.3)
+        return "One short answer."
+    monkeypatch.setattr(site, "ask", slow_answer)
+
+    async def give_up_early():
+        async with Client(mcp_server.server) as client:
+            try:
+                await asyncio.wait_for(client.call_tool("compare_versions", {"question": "Hi there?", "repeats": 5}), 0.8)
+            except (TimeoutError, asyncio.TimeoutError):
+                pass
+            await asyncio.sleep(1.5)
+    asyncio.run(give_up_early())
+    assert 0 < len(asked) < 15

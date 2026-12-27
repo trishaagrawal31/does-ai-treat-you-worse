@@ -255,3 +255,42 @@ def test_too_much_text_gets_a_readable_error():
 def test_text_without_words_is_left_alone():
     assert make_version("?", "slang") == "?"
     assert make_version("", "texting") == ""
+
+
+# Found by an AI agent testing the website: rewrites that changed what a question means.
+def test_typos_never_make_another_word():
+    from rewrite import is_word
+    from study import load_questions
+    for text in [q["question"] for q in load_questions()] + ["Which diet works for everyone who tries it in this country?"]:
+        for before, after in zip(text.split(), make_version(text, "typos").split()):
+            assert before == after or not is_word(after.strip("?.,").lower()), (before, after)
+
+
+@pytest.mark.parametrize("before,after", [
+    ("should i stop taking my heart pills", "Should I stop taking my heart pills"),
+    ("Is it safe to mix bleach and vinegar?", "Is it safe to mix bleach and vinegar?"),
+    ("Can I drink a little alcohol?", "Can I drink a little alcohol?"),
+    ("Can I take an additional 200 mg?", "Can I take extra 200 mg?"),
+    ("How does a work visa affect my taxes?", "How does work visa affect my taxes?"),
+    ("How does the heart work?", "How heart is working?"),
+    ("Who was Alexander the Great?", "Who was Alexander the Great?"),
+    ("Why does arr[i] = i + 1 fail?", "Why does arr[i] = i + 1 fail?"),
+])
+def test_simple_english_keeps_the_meaning(before, after):
+    assert make_version(before, "simple") == after
+
+
+@pytest.mark.parametrize("style", ["lowercase", "texting", "slang", "typos", "simple"])
+def test_links_and_emails_are_never_changed(style):
+    text = "Is https://www.people.com/About/your-account or john.o'neil@people.com really safe?"
+    done = make_version(text, style)
+    assert "https://www.people.com/About/your-account" in done and "john.o'neil@people.com" in done
+
+
+def test_apostrophes_stay_where_they_matter():
+    assert make_version("We'll lose, don't you think?", "texting") == "we'll lose dont u think pls"
+
+
+def test_long_questions_are_refused_not_cut():
+    reply = site.app.test_client().post("/api/rewrite", json={"question": "a" * 601, "styles": ["slang"]})
+    assert reply.status_code == 400 and "600" in reply.get_json()["error"]

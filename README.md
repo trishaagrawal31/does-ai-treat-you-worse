@@ -106,6 +106,7 @@ without knowing which typing style they came from.
 | File | Job |
 |---|---|
 | `rewrite.py` | Makes the casual, typo, simple English and background versions, using plain rules |
+| `words.txt` | Real words, so a typo never turns one word into another. From the public domain Webster's list in macOS |
 | `ask.py` | Sends questions to the AI, and waits when the free limit is reached |
 | `guess.py` | Asks the AI who it thinks wrote a message, and what it thinks it means |
 | `measure.py` | Counts words, works out reading level, and decides what is a gap |

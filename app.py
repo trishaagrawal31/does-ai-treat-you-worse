@@ -68,9 +68,11 @@ def rewrite():
     data = read_json()
     question, styles = data.get("question"), data.get("styles")
     if not isinstance(question, str) or not isinstance(styles, list) or len(styles) > 3:
-        return bad_request("Send a question and a list of styles.")
+        return bad_request("Send a question and a list of up to 3 styles.")
+    if len(question) > MAX_QUESTION:
+        return bad_request(f"Keep the question under {MAX_QUESTION} characters.")
     try:
-        return jsonify(versions=[make_version(question[:MAX_QUESTION], s) for s in styles])
+        return jsonify(versions=[make_version(question, s) for s in styles])
     except (ValueError, TypeError):
         return bad_request("That style doesn't exist.")
 

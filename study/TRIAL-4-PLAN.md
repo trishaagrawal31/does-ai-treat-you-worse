@@ -51,3 +51,7 @@ These can suggest ideas but can't prove anything, because there are many compari
   - Three extra versions, collected after the rest: slang a second time, and a sentence that says nothing about the
     writer ("It is Tuesday today") added to standard English and to slang.
   - "u, ur, pls" is mostly all lowercase plus "pls", so it should be compared with lowercase.
+- An AI agent testing the website found that the typo rule sometimes made another real word ("many" to "may" in question
+  102, "good" to "god" in 105). It was fixed after the run started, but the run keeps the old rule (commit `f35bf2b`) so
+  that it doesn't mix two. Leave those two questions out of any typo result. Slang, lowercase and texting are
+  exactly the same for all our questions before and after the fix.

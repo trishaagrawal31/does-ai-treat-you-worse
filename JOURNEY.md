@@ -77,3 +77,11 @@ close relatives and one good objection: maybe any extra sentence changes an answ
 We dropped Hinglish before looking at any results.
 
 **Learned:** ask someone to attack your result before you believe it, and compare with more than one baseline.
+
+The website tester found the biggest problem of the day: some rewrites changed what a question meant. A typo turned
+"which diet" into "which dirt", and simple English turned "should I stop taking my heart pills" into "I should stop
+taking my heart pills". The main tests don't use those styles, and their versions didn't change. We fixed the rules on
+the laptop but left the Mac's code alone until its run ends.
+
+**Learned:** check that your test changes only what you think it changes, and never change the code in the middle of an
+experiment.

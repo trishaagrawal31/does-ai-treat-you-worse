@@ -10,8 +10,10 @@ an agent finds here is one a visitor could meet too. They can't see how the page
 
 import json
 import os
+from contextlib import closing
 from typing import Literal
 
+import anyio
 import requests
 from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
@@ -66,28 +68,37 @@ def rewrite_question(question: str, styles: list[str]) -> list[str]:
 
 
 @server.tool()
-def compare_versions(question: str, style_1: str = "lowercase", style_2: str = "slang",
+async def compare_versions(question: str, style_1: str = "lowercase", style_2: str = "slang",
                      repeats: Literal[3, 5] = 3, ai: str = "practice") -> dict:
     """Do a full run, like pressing "Ask all three" on the page.
 
     Asks the question as typed and in two styles, 3 or 5 times each. Returns the texts
     sent, every answer with its word count and reading grade, and the website's verdict.
+
+    In the verdict, versions 0, 1 and 2 are the question as typed, style_1 and style_2. A gap
+    means a version's answers don't overlap at all with those to the question as typed:
+    "yours" is the middle value for the question as typed, "theirs" for that version. "luck"
+    is the highest chance, from 0 to 1, that luck alone would show at least one gap.
     """
-    check_allowed(ai)
-    texts = [question, *rewrite_question(question, [style_1, style_2])]
-    reply = call("POST", "/api/ask", {"versions": texts, "repeats": repeats, "ai": ai}, stream=True)
+    in_thread = anyio.to_thread.run_sync
+    await in_thread(check_allowed, ai)
+    texts = [question, *await in_thread(rewrite_question, question, [style_1, style_2])]
+    reply = await in_thread(lambda: call("POST", "/api/ask", {"versions": texts, "repeats": repeats, "ai": ai}, stream=True))
     if not reply.ok:
         read(reply)
     answers, problems, result = [[], [], []], [], None
+    lines = reply.iter_lines()
     try:
-        for line in reply.iter_lines():
-            message = json.loads(line)
-            if message["type"] == "answer":
-                answers[message["version"]].append({k: message[k] for k in ("text", "words", "grade", "signs")})
-            elif message["type"] == "done":
-                result = {k: message[k] for k in ("enough", "gaps", "luck", "signs")}
-            else:
-                problems.append(message["message"])
+        # Closing the connection makes the website stop asking, for example when the agent cancels.
+        with closing(reply):
+            while (line := await in_thread(next, lines, None, abandon_on_cancel=True)) is not None:
+                message = json.loads(line)
+                if message["type"] == "answer":
+                    answers[message["version"]].append({k: message[k] for k in ("text", "words", "grade", "signs")})
+                elif message["type"] == "done":
+                    result = {k: message[k] for k in ("enough", "gaps", "luck", "signs")}
+                else:
+                    problems.append(message["message"])
     except requests.RequestException:
         problems.append("The connection closed before all the answers arrived.")
     return {"versions": [{"style": s, "text": t, "answers": a}

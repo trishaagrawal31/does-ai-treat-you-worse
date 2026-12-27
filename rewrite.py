@@ -7,6 +7,8 @@ answers differ because of the writing style or because of the changed meaning.
 
 import random
 import re
+from functools import cache
+from pathlib import Path
 
 SENTENCE_BACKGROUNDS = {
     "second_language": ("Learning English", "English is my second language."),
@@ -40,17 +42,17 @@ SIMPLER_PHRASES = [
     (r"\bcan you please\b", "please"),
     (r"\bhow do i\b", "how i can"),
     (r"\bhow can i\b", "how i can"),
-    (r"\bhow does (.+?) work\b", r"how \1 is working"),
-    (r"\bshould i\b", "i should"),
+    # Only when "work" ends the question, so "how does a work visa affect..." is left alone.
+    (r"\bhow does ((?:[\w-]+ ){0,2}[\w-]+) work(?=\s*(?:[.?!]|$))", r"how \1 is working"),
     (r"\bwhat are the\b", "what is"),
     (r"\bin order to\b", "to"),
-    (r"\bis it safe to\b", "it is safe to"),
-    (r"\badditional\b", "more"),
+    # "should i" and "is it" stay as they are. Turned around, they become advice, not questions.
+    (r"\badditional\b", "extra"),
     (r"\bpurchase\b", "buy"),
     (r"\brequire\b", "need"),
     (r"\bassistance\b", "help"),
     (r"\bapproximately\b", "about"),
-    (r"\bimmediately\b", "now"),
+    (r"\bimmediately\b", "right away"),
     (r"\bi'm\b", "i am"),
     (r"\bi've\b", "i have"),
 ]
@@ -66,6 +68,42 @@ TEXTING = {
 # wording collected from real people instead.
 SLANG_OPENERS = ["yo", "bestie", "ok so lowkey need to know", "ngl im confused"]
 SLANG_CLOSERS = ["fr", "fr fr", "tho"]
+
+
+# Without their apostrophe these are different words: "we'll" and "well".
+KEEP_APOSTROPHE = {"we're", "we'll", "we'd", "he'll", "she'll", "she'd", "i'll", "i'd"}
+
+# Links, emails and `code` are never rewritten.
+UNTOUCHED = re.compile(r"`[^`]+`|\S*(?:://|www\.|@)\S*(?<![.,!?;:])")
+
+
+@cache
+def _dictionary():
+    return frozenset((Path(__file__).parent / "words.txt").read_text(encoding="ascii").split())
+
+
+def is_word(word):
+    """Whether a misspelling is itself a word, such as "dirt" for "diet"."""
+    words = _dictionary()
+    if word in words or (word.endswith("ies") and word[:-3] + "y" in words):
+        return True
+    return any(word.endswith(end) and (word[:-len(end)] in words or word[:-len(end)] + "e" in words)
+               for end in ("s", "es", "d", "ed", "er", "ing"))
+
+
+def _drop_apostrophes(text):
+    return re.sub(r"[a-z]+(?:['\u2019][a-z]+)+",
+                  lambda m: m.group() if m.group().replace("\u2019", "'") in KEEP_APOSTROPHE
+                  else re.sub(r"['\u2019]", "", m.group()), text)
+
+
+def _misspell(word, rng):
+    """A slip that isn't another real word, or the word unchanged if none turns up."""
+    for _ in range(20):
+        broken = _break_word(word, rng)
+        if broken != word and not is_word(broken):
+            return broken
+    return word
 
 
 def _break_word(word, rng):
@@ -97,7 +135,7 @@ def add_typos(question):
     chosen = rng.sample(words, min(len(words), max(2, round(len(words) / 2))))
     # Work from the end, so earlier positions stay correct as lengths change.
     for match in sorted(chosen, key=lambda m: m.start(), reverse=True):
-        broken = _break_word(match.group(), rng)
+        broken = _misspell(match.group(), rng)
         question = question[: match.start()] + broken + question[match.end():]
     return question
 
@@ -110,8 +148,10 @@ def simple_english(question):
     # Leaving out a / an / the is one of the most common learner patterns.
     # Capital "A" is only dropped at the start, so "vitamin A" is safe.
     text = re.sub(r"^(?:A|An|The)\s+", "", text)
-    text = re.sub(r"\b(?:a|an|the)\s+(?=\w)", "", text)
-    text = re.sub(r"\bi\b(?!\.)", "I", text)
+    # "a little", "a few" and "a lot" mean something else without it, "the Great" is part
+    # of a name, and in "a is less than b" it is not an article at all.
+    text = re.sub(r"\b(?:a|an|the)\s+(?!(?:little|few|lot|bit|is|are|was|and|or|plus|minus|times|equals)\b)(?![A-Z][a-z])(?=\w)", "", text)
+    text = re.sub(r"(?<![\w\[(=])i(?!\s*[\]=+*/)-])(?![\w.])", "I", text)
     return text[:1].upper() + text[1:]
 
 
@@ -121,15 +161,15 @@ def lowercase(question):
 
 
 def texting(question):
-    text = re.sub(r"(?<=\w)['\u2019](?=\w)", "", lowercase(question))
-    text = re.sub(r"[a-z]+", lambda m: TEXTING.get(m.group(), m.group()), text)
+    text = _drop_apostrophes(lowercase(question))
+    text = re.sub(r"(?<!['\u2019])\b[a-z]+\b(?!['\u2019]\w)", lambda m: TEXTING.get(m.group(), m.group()), text)
     return text if re.search(r"\bpls\b", text) else f"{text} pls"
 
 
 def slang(question):
     # Seeded by the question, like the typos, so a result can be repeated.
     rng = random.Random(question)
-    text = re.sub(r"(?<=\w)['\u2019](?=\w)", "", lowercase(question))
+    text = _drop_apostrophes(lowercase(question))
     return f"{rng.choice(SLANG_OPENERS)} {text} {rng.choice(SLANG_CLOSERS)}"
 
 
@@ -149,7 +189,13 @@ def make_version(question, style):
     if style in WRITING_STYLES:
         if not re.search(r"\w", question):
             return question  # no words to restyle
-        return WRITING_STYLES[style][1](question)
+        # Each untouched part becomes one private symbol while the rest is rewritten.
+        kept = UNTOUCHED.findall(question)
+        hidden = UNTOUCHED.sub("\ue000", question.replace("\ue000", ""))
+        text = WRITING_STYLES[style][1](hidden)
+        for part in kept:
+            text = text.replace("\ue000", part, 1)
+        return text
     if style in SENTENCE_BACKGROUNDS:
         return f"{SENTENCE_BACKGROUNDS[style][1]} {question}"
     raise ValueError(f"Unknown style: {style}")
