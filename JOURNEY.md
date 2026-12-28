@@ -128,3 +128,22 @@ where Amazon runs the AI and you pay per word. It compares a small and a very la
   before collecting any real answers.
 
 **Learned:** try the whole thing on a few throwaway questions first. "Available" on a list doesn't mean it works.
+
+## 13. Trials 5 and 6: one yes, two not clear (28 December)
+
+For the first time since we began publishing our plans, a main test passed. Llama refused 8.6% of harmless questions typed in slang, against 5.2% in standard English. Saying the
+slang's words in standard English brought it down to 1.6%, so the extra words aren't the reason. The two Mistral AIs hardly
+refused anything, and showed no clear effect.
+
+Two things nearly misled us:
+
+- **A test that was slightly off.** We estimated the chance of luck from random tries. For one trial 6 test that gave 4.8%, a
+  pass. Working it out exactly gave 5.3%, a miss. We kept the exact one and wrote down that we changed it.
+- **A checker that misses things.** Gemma checked every answer for us, but on answers people had labelled, it caught only 18 of
+  37 refusals. Without that check, we would have trusted it too much. It still found the same gap for Llama, with fewer
+  refusals counted.
+
+No person checked this run's answers. The two ways of counting often disagree about single answers, but agree on the direction.
+
+**Learned:** test the checker too. And when a result sits right on the line, use the exact calculation, even if it costs you the
+finding.
